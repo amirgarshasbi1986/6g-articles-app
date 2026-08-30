@@ -10,9 +10,10 @@
 {% endblock %}
 {% block content %}
 <div class="row g-4">
+  {% set dated_weeks = weeks | reject('equalto', 'main') | list %}
+  {% if dated_weeks %}
   <aside class="col-lg-3">
     <div class="card p-3">
-      {% if weeks %}
       <form method="get">
         <select name="week" class="form-select" onchange="this.form.submit()">
           {% for week in weeks %}
@@ -20,12 +21,12 @@
           {% endfor %}
         </select>
       </form>
-      {% else %}
-      <p class="text-muted-2 mb-0">{{ t('home.empty_media') }}</p>
-      {% endif %}
     </div>
   </aside>
   <div class="col-lg-9">
+  {% else %}
+  <div class="col-12">
+  {% endif %}
     <div class="row g-4">
       {% for video in videos %}
       <div class="col-md-6">
