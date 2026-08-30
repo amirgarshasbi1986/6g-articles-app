@@ -12,26 +12,16 @@
 <div class="row g-4">
   <div class="col-lg-8">
     {% if podcast.path %}
-    <audio controls class="mb-4" onplay="incrementPlay('podcast', '{{ podcast.id }}')">
+    <audio controls class="mb-4" onplay="incrementPlay('podcast', '{{ podcast.id }}', this)">
       <source src="/podcasts/{{ media_week }}/{{ podcast.path }}" type="audio/mpeg">
     </audio>
     {% endif %}
     <div class="card p-4">
-      <h2 class="h5">Summary</h2>
+      <h2 class="h5">{{ t('article.brief') }}</h2>
       <p>{{ podcast.summary_long or podcast.summary }}</p>
-      <div class="d-flex flex-wrap gap-2">
-        {% if podcast.article_link %}
-        <a class="btn btn-primary" href="{{ podcast.article_link }}" target="_blank" rel="noopener">Source paper</a>
-        {% endif %}
-        {% if podcast.pdf_path %}
-        <a class="btn btn-outline-primary" href="/podcasts/{{ media_week }}/{{ podcast.pdf_path }}">PDF</a>
-        {% endif %}
-        <span class="align-self-center small text-muted-2"><i class="fas fa-play"></i> {{ podcast.play_count }}</span>
-        <button class="like-btn btn btn-outline-primary" data-type="podcast" data-id="{{ podcast.id }}">
-          <i class="{{ 'fas' if podcast.user_liked else 'far' }} fa-thumbs-up"></i>
-          <span class="like-count">{{ podcast.likes }}</span>
-        </button>
-      </div>
+      {% set media_item = podcast %}
+      {% set media_kind = 'podcast' %}
+      {% include "partials/media_stats.html" %}
     </div>
   </div>
   <aside class="col-lg-4">

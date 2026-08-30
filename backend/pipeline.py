@@ -8,12 +8,13 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any, Optional
 
-from backend.config import MEDIA_COUNT, ROOT_DIR, SELECTED_COUNT
+from backend.config import MEDIA_COUNT, NEWS_COUNT, ROOT_DIR, SELECTED_COUNT
 from backend.db import ensure_schema, session
 from backend.media import write_briefs
 from backend.models import Article
 from backend.scoring import pick_media_candidates, score_article, select_diverse
-from backend.searcher import weekly_search
+from backend.searcher import industry_search, weekly_search
+from backend.social import announce_week
 from backend.summarizer import generate_summary
 from backend.textutil import article_slug, iso_week, safe_str
 
@@ -69,6 +70,11 @@ def _persist(articles: list[dict[str, Any]], week: str) -> None:
                 summary_method=article.get("summary_method"),
                 doi=article.get("doi"),
                 slug=article.get("slug"),
+                category=article.get("category") or "academic",
+                operator_takeaway=article.get("operator_takeaway"),
+                summary_fa=article.get("summary_fa"),
+                operator_takeaway_fa=article.get("operator_takeaway_fa"),
+                key_points_fa=json.dumps(article.get("key_points_fa") or []),
             )
             session.add(row)
             saved += 1
@@ -100,6 +106,10 @@ def summarize_selected(articles: list[dict[str, Any]]) -> list[dict[str, Any]]:
         result = generate_summary(source_text)
         article["summary"] = result["summary"]
         article["key_points"] = result["key_points"]
+        article["operator_takeaway"] = result.get("operator_takeaway") or ""
+        article["summary_fa"] = result.get("summary_fa") or ""
+        article["operator_takeaway_fa"] = result.get("operator_takeaway_fa") or ""
+        article["key_points_fa"] = result.get("key_points_fa") or []
         article["summary_method"] = result.get("method")
         article["slug"] = article.get("slug") or article_slug(article.get("title", ""), article.get("link", ""))
     return articles
@@ -131,20 +141,37 @@ def run_weekly_job(
 ) -> list[dict[str, Any]]:
     logger.info("Starting weekly 6G curation job")
     week = week or iso_week()
-    if candidates is None:
+    live = candidates is None
+    if live:
         candidates = weekly_search()
     logger.info("Ranking %s candidates; selecting %s", len(candidates), limit)
     selected = select_from_candidates(candidates, limit=limit)
     selected = summarize_selected(selected)
-    _persist(selected, week)
+    for article in selected:
+        article.setdefault("category", "academic")
+    news: list[dict[str, Any]] = []
+    if live:
+        news = select_from_candidates(industry_search(), limit=NEWS_COUNT)
+        for item in news:
+            item["category"] = "industry"
+            item["selected_for_media"] = False
+        news = summarize_selected(news)
+    _persist(selected + news, week)
     _export_json(selected, week)
+    news_path = ROOT_DIR / "backend" / f"news_week_{week}.json"
+    news_path.write_text(json.dumps(news, indent=2, ensure_ascii=False, default=str), encoding="utf-8")
+    logger.info("Exported %s industry items to %s", len(news), news_path)
     media_articles = [a for a in selected if a.get("selected_for_media")]
     if len(media_articles) < MEDIA_COUNT:
         media_articles = pick_media_candidates(selected, limit=MEDIA_COUNT)
         for article in selected:
             article["selected_for_media"] = article in media_articles
     write_briefs(media_articles, week)
-    logger.info("Week %s ready: %s articles, %s media briefs", week, len(selected), len(media_articles))
+    try:
+        announce_week(selected, news)
+    except Exception as exc:
+        logger.warning("Social announce skipped: %s", exc)
+    logger.info("Week %s ready: %s papers, %s news, %s media briefs", week, len(selected), len(news), len(media_articles))
     return selected
 
 

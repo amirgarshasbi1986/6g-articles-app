@@ -27,6 +27,11 @@ class Article(Base):
     summary_method = Column(String(50))
     doi = Column(String(200))
     slug = Column(String(220))
+    category = Column(String(20), default="academic")
+    operator_takeaway = Column(Text)
+    summary_fa = Column(Text)
+    operator_takeaway_fa = Column(Text)
+    key_points_fa = Column(Text)
     __table_args__ = (UniqueConstraint("link", "week", name="unique_link_week"),)
 
     def to_dict(self):
@@ -56,6 +61,11 @@ class Article(Base):
             "summary_method": self.summary_method,
             "doi": self.doi,
             "slug": self.slug,
+            "category": self.category or "academic",
+            "operator_takeaway": self.operator_takeaway,
+            "summary_fa": self.summary_fa,
+            "operator_takeaway_fa": self.operator_takeaway_fa,
+            "key_points_fa": _loads(self.key_points_fa, []),
         }
 
 
@@ -90,7 +100,19 @@ class ArticleClick(Base):
     last_updated = Column(DateTime, default=datetime.now)
 
 
+class Vote(Base):
+    __tablename__ = "votes"
+    id = Column(Integer, primary_key=True)
+    item_type = Column(String(20), nullable=False)
+    item_id = Column(String(500), nullable=False)
+    user_session = Column(String(100), nullable=False)
+    value = Column(Integer, nullable=False)  # 1 like, -1 dislike
+    created_at = Column(DateTime, default=datetime.now)
+    __table_args__ = (UniqueConstraint("item_type", "item_id", "user_session", name="unique_vote"),)
+
+
 class Like(Base):
+    """Legacy likes; new UI writes Vote rows."""
     __tablename__ = "likes"
     id = Column(Integer, primary_key=True)
     item_type = Column(String(20), nullable=False)

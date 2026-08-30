@@ -1,0 +1,9 @@
+<div class="media-stats">
+  <span class="stat-pill play-stat"><i class="fas fa-play"></i> <span class="play-count">{{ media_item.play_count or 0 }}</span> {{ t('article.plays') }}</span>
+  <button class="vote-btn {% if media_item.user_vote == 1 %}on{% endif %}" data-type="{{ media_kind }}" data-id="{{ media_item.id }}" data-value="1" type="button">
+    <i class="fas fa-thumbs-up"></i> <span class="like-count">{{ media_item.likes or 0 }}</span>
+  </button>
+  <button class="vote-btn down {% if media_item.user_vote == -1 %}on{% endif %}" data-type="{{ media_kind }}" data-id="{{ media_item.id }}" data-value="-1" type="button">
+    <i class="fas fa-thumbs-down"></i> <span class="dislike-count">{{ media_item.dislikes or 0 }}</span>
+  </button>
+</div>

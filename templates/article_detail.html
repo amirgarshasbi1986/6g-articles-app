@@ -1,10 +1,10 @@
 {% extends "base.html" %}
 {% block title %}{{ article.title }} — {{ app_name }}{% endblock %}
-{% block description %}{{ article.summary }}{% endblock %}
+{% block description %}{{ article.display_summary or article.summary }}{% endblock %}
 {% block hero %}
 <div class="page-banner">
   <div class="container">
-    <p class="section-kicker">{{ selected_week }}</p>
+    <p class="section-kicker">{{ selected_week }} · {{ t('article.academic') if article.category != 'industry' else t('article.industry') }}</p>
     <h1>{{ article.title }}</h1>
   </div>
 </div>
@@ -12,46 +12,49 @@
 {% block content %}
 <div class="row g-4">
   <article class="col-lg-8">
-    <p class="text-muted-2">{{ article.authors }} · {{ article.publish_date or "Date unknown" }} · {{ article.source or "source n/a" }}</p>
+    <p class="text-muted-2">{{ article.authors }} · {{ article.publish_date or "—" }} · {{ article.source or t('article.source') }}</p>
     <div class="mb-3">
       {% for label in article.topic_labels %}
         <span class="topic-chip">{{ label }}</span>
       {% endfor %}
-      {% if article.relevance_score %}<span class="score-pill">score {{ '%.0f'|format(article.relevance_score) }}</span>{% endif %}
-      {% if article.selected_for_media %}<span class="topic-chip">Studio pick</span>{% endif %}
+      <span class="stat-pill"><i class="fas fa-eye"></i> <span class="click-count">{{ article.click_count or 0 }}</span> {{ t('article.reads') }}</span>
     </div>
     <div class="card p-4 mb-4">
-      <h2 class="h4">Brief</h2>
-      <p>{{ article.summary }}</p>
-      {% if article.key_points %}
-      <h3 class="h5">Key points</h3>
+      <h2 class="h4">{{ t('article.brief') }}</h2>
+      <p>{{ article.display_summary or article.summary }}</p>
+      {% if article.display_points %}
+      <h3 class="h5">{{ t('article.key_points') }}</h3>
       <ul>
-        {% for point in article.key_points %}
+        {% for point in article.display_points %}
           <li>{{ point }}</li>
         {% endfor %}
       </ul>
       {% endif %}
     </div>
+    {% if article.display_takeaway %}
+    <div class="card p-4 mb-4 operator-card">
+      <h2 class="h4">{{ t('article.operator') }}</h2>
+      <p class="mb-0">{{ article.display_takeaway }}</p>
+    </div>
+    {% endif %}
     <div class="article-actions d-flex flex-wrap gap-2">
       {% if article.link %}
       <a class="btn btn-primary" href="{{ article.link }}" target="_blank" rel="noopener"
-         onclick="incrementArticleClick(event, {{ article.title | tojson }}, this.href)">Read the paper</a>
+         onclick="incrementArticleClick(event, {{ article.title | tojson }}, this.href)">{{ t('article.paper') }}</a>
       {% endif %}
-      <span class="align-self-center small text-muted-2"><i class="fas fa-eye"></i> <span class="click-count">{{ article.click_count or 0 }}</span></span>
-      <button class="like-btn btn btn-outline-primary" data-type="article" data-id="{{ article.title }}">
-        <i class="{{ 'fas' if article.user_liked else 'far' }} fa-thumbs-up"></i>
-        <span class="like-count">{{ article.likes or 0 }}</span>
+      <button class="vote-btn {% if article.user_vote == 1 %}on{% endif %}" data-type="article" data-id="{{ article.title }}" data-value="1" type="button">
+        <i class="fas fa-thumbs-up"></i> <span class="like-count">{{ article.likes or 0 }}</span>
       </button>
     </div>
   </article>
   <aside class="col-lg-4">
     <div class="card p-3">
-      <h2 class="h5">Also this week</h2>
+      <h2 class="h5">{{ t('article.also') }}</h2>
       <ul class="list-unstyled mb-0">
         {% for other in other_articles %}
           <li class="mb-3"><a href="/articles/{{ selected_week }}/{{ other.slug }}">{{ other.title }}</a></li>
         {% else %}
-          <li class="text-muted-2">No other papers this week.</li>
+          <li class="text-muted-2">—</li>
         {% endfor %}
       </ul>
     </div>

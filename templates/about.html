@@ -1,45 +1,39 @@
 {% extends "base.html" %}
-{% block title %}About — {{ app_name }}{% endblock %}
+{% block title %}{{ t('about.title') }}{% endblock %}
 {% block hero %}
 <div class="page-banner">
   <div class="container">
-    <p class="section-kicker">Who we are</p>
-    <h1>About {{ app_name }}</h1>
+    <p class="section-kicker">{{ t('about.kicker') }}</p>
+    <h1>{{ t('about.title') }}</h1>
   </div>
 </div>
 {% endblock %}
 {% block content %}
 <div class="row justify-content-center">
   <div class="col-lg-8">
-    <p class="lead">A Sunday newsroom for 6G: we pull new papers, rank five of them, summarize with a local Llama model, and turn two into video and podcast explainers.</p>
+    <p class="lead">{{ t('about.lead') }}</p>
     <div class="row g-4 mb-4">
       <div class="col-md-6">
         <div class="card p-4 h-100">
-          <h2 class="h5">Mission</h2>
-          <p class="mb-0">Make next-generation wireless research readable — terahertz, ISAC, AI-native networks, RIS, and the standards path to IMT-2030.</p>
+          <h2 class="h5">{{ t('about.mission') }}</h2>
+          <p class="mb-0">{{ t('about.mission_body') }}</p>
         </div>
       </div>
       <div class="col-md-6">
         <div class="card p-4 h-100">
-          <h2 class="h5">How a week works</h2>
+          <h2 class="h5">{{ t('about.how') }}</h2>
           <ol class="mb-0">
-            <li>Search arXiv, OpenAlex, Crossref, Europe PMC, Semantic Scholar, CORE, IEEE, Elsevier.</li>
-            <li>Score topic fit, ideas, recency, source, completeness.</li>
-            <li>Keep 5 papers. Summarize with Ollama Llama (extractive fallback).</li>
-            <li>Write NotebookLM prompts for the best 2. Upload media by hand.</li>
+            <li>{{ t('about.how_1') }}</li>
+            <li>{{ t('about.how_2') }}</li>
+            <li>{{ t('about.how_3') }}</li>
+            <li>{{ t('about.how_4') }}</li>
           </ol>
         </div>
       </div>
     </div>
-    <div class="card p-4 mb-4">
-      <h2 class="h5">Contact</h2>
-      <p>Email: <a href="mailto:garshasbi.amir86@gmail.com">garshasbi.amir86@gmail.com</a></p>
-      <p>Phone: +98 912 505 2348</p>
-      <p class="mb-0">Address: Tehran, Vanak</p>
-    </div>
-    <a class="btn btn-primary me-2" href="/articles">Articles</a>
-    <a class="btn btn-outline-primary me-2" href="/studio">Studio</a>
-    <a class="btn btn-outline-primary" href="/topics">Topics</a>
+    <a class="btn btn-primary me-2" href="/articles">{{ t('nav.papers') }}</a>
+    <a class="btn btn-ghost me-2" href="/glossary">{{ t('nav.glossary') }}</a>
+    <a class="btn btn-ghost" href="/imt-2030">{{ t('nav.imt') }}</a>
   </div>
 </div>
 {% endblock %}

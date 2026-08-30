@@ -45,6 +45,11 @@ def ensure_schema() -> None:
             "summary_method": "VARCHAR(50)",
             "doi": "VARCHAR(200)",
             "slug": "VARCHAR(220)",
+            "category": "VARCHAR(20)",
+            "operator_takeaway": "TEXT",
+            "summary_fa": "TEXT",
+            "operator_takeaway_fa": "TEXT",
+            "key_points_fa": "TEXT",
         }
     }
     inspector = inspect(engine)

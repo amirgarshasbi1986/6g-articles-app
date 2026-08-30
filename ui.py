@@ -1,4 +1,4 @@
-"""Public website for 6G Workgroup MCI."""
+"""Public website for 6G Newsroom."""
 from __future__ import annotations
 
 import glob
@@ -14,15 +14,20 @@ from flask import (
     abort,
     jsonify,
     make_response,
+    redirect,
     render_template,
     request,
     send_from_directory,
     session,
+    url_for,
 )
 
-from backend.config import APP_NAME, ROOT_DIR, SECRET_KEY, SITE_URL, TOPICS
+from backend.config import ADMIN_PASSWORD, APP_NAME, ROOT_DIR, SECRET_KEY, SITE_URL, TOPICS
 from backend.db import ensure_schema, session as db_session
-from backend.models import ArticleClick, Like, PodcastPlay, VideoPlay, WebsiteView
+from backend.glossary import TERMS, get_term
+from backend.i18n import current_lang, is_rtl, t
+from backend.imt2030 import SCENARIOS, match_scenarios
+from backend.models import ArticleClick, PodcastPlay, VideoPlay, Vote, WebsiteView
 from backend.routes import api, health
 from backend.scoring import infer_topics, score_article
 from backend.scheduler import init_scheduler
@@ -96,6 +101,19 @@ def user_id() -> str:
     return uid
 
 
+def is_admin() -> bool:
+    return bool(session.get("is_admin"))
+
+
+def require_admin(func):
+    @wraps(func)
+    def wrapper(*args, **kwargs):
+        if not is_admin():
+            return redirect(url_for("admin_login", next=request.path))
+        return func(*args, **kwargs)
+    return wrapper
+
+
 def load_json(path: str, default=None):
     if default is None:
         default = []
@@ -132,6 +150,11 @@ def get_latest_week(folder: str = "backend") -> str:
             os.path.basename(path).split("articles_week_")[-1].replace(".json", "")
             for path in glob.glob(os.path.join(BASE_DIR, "backend/articles_week_*.json"))
         ]
+    elif folder == "news":
+        weeks = [
+            os.path.basename(path).split("news_week_")[-1].replace(".json", "")
+            for path in glob.glob(os.path.join(BASE_DIR, "backend/news_week_*.json"))
+        ]
     else:
         weeks = [w for w in get_weeks_from_folder(folder) if w != "main"]
     if weeks:
@@ -149,35 +172,92 @@ def article_weeks() -> list[str]:
     return weeks
 
 
-def load_articles(week: str) -> list[dict]:
-    path = os.path.join(BASE_DIR, f"backend/articles_week_{week}.json")
-    articles = load_json(path, [])
-    clicks = db_call(lambda: {ac.article_title: ac.click_count for ac in db_session.query(ArticleClick).all()}, {}) or {}
+def news_weeks() -> list[str]:
+    weeks = [
+        os.path.basename(path).split("news_week_")[-1].replace(".json", "")
+        for path in glob.glob(os.path.join(BASE_DIR, "backend/news_week_*.json"))
+    ]
+    weeks.sort(reverse=True)
+    return weeks
+
+
+def _topic_labels(item: dict) -> list[str]:
+    lang = current_lang()
+    labels = []
+    for slug in item.get("topics") or []:
+        meta = TOPICS.get(slug)
+        if not meta:
+            continue
+        labels.append(meta.get("label_fa") if lang == "fa" else meta["label"])
+    return labels
+
+
+def _localized_text(item: dict, en_key: str, fa_key: str) -> str:
+    if current_lang() == "fa" and item.get(fa_key):
+        return item[fa_key]
+    return item.get(en_key) or ""
+
+
+def _vote_stats(item_type: str, item_id: str, uid: str) -> dict:
+    def _q():
+        rows = db_session.query(Vote).filter_by(item_type=item_type, item_id=item_id).all()
+        likes = sum(1 for r in rows if r.value == 1)
+        dislikes = sum(1 for r in rows if r.value == -1)
+        mine = next((r.value for r in rows if r.user_session == uid), 0)
+        return {"likes": likes, "dislikes": dislikes, "user_vote": mine}
+    return db_call(_q, {"likes": 0, "dislikes": 0, "user_vote": 0}) or {"likes": 0, "dislikes": 0, "user_vote": 0}
+
+
+def enrich_item(item: dict, kind: str = "article") -> dict:
+    item = dict(item)
+    if not item.get("topics"):
+        item["topics"] = infer_topics(item)
+    if not item.get("relevance_score"):
+        score_article(item)
+    item["slug"] = item.get("slug") or article_slug(item.get("title", ""), item.get("link", ""))
+    item["topic_labels"] = _topic_labels(item)
+    item["category"] = item.get("category") or "academic"
+    item.setdefault("operator_takeaway", "")
+    if not item["operator_takeaway"] and item.get("summary"):
+        item["operator_takeaway"] = "For operators: " + str(item["summary"])[:280]
+    item["display_summary"] = _localized_text(item, "summary", "summary_fa")
+    item["display_takeaway"] = _localized_text(item, "operator_takeaway", "operator_takeaway_fa")
+    points_fa = item.get("key_points_fa") or []
+    if isinstance(points_fa, str):
+        try:
+            points_fa = json.loads(points_fa)
+        except json.JSONDecodeError:
+            points_fa = []
+    points = item.get("key_points") or []
+    if isinstance(points, str):
+        try:
+            points = json.loads(points)
+        except json.JSONDecodeError:
+            points = [points]
+    item["key_points"] = points
+    item["display_points"] = points_fa if current_lang() == "fa" and points_fa else points
+    item["imt_scenarios"] = match_scenarios(item.get("topics") or [])
+    title = item.get("title", "")
     uid = user_id()
-    enriched = []
-    for article in articles:
-        item = dict(article)
-        if not item.get("topics"):
-            item["topics"] = infer_topics(item)
-        if not item.get("relevance_score"):
-            score_article(item)
-        item["slug"] = item.get("slug") or article_slug(item.get("title", ""), item.get("link", ""))
-        item["topic_labels"] = [TOPICS[t]["label"] for t in item.get("topics", []) if t in TOPICS]
-        item["click_count"] = clicks.get(item.get("title"), 0)
-        title = item.get("title", "")
-        item["likes"] = db_call(lambda t=title: db_session.query(Like).filter_by(item_type="article", item_id=t).count(), 0) or 0
-        item["user_liked"] = bool(db_call(
-            lambda t=title: db_session.query(Like).filter_by(item_type="article", item_id=t, user_session=uid).first(),
-            None,
-        ))
-        item["key_points"] = item.get("key_points") or []
-        if isinstance(item["key_points"], str):
-            try:
-                item["key_points"] = json.loads(item["key_points"])
-            except json.JSONDecodeError:
-                item["key_points"] = [item["key_points"]]
-        enriched.append(item)
-    return enriched
+    clicks = db_call(lambda: {ac.article_title: ac.click_count for ac in db_session.query(ArticleClick).all()}, {}) or {}
+    item["click_count"] = clicks.get(title, 0)
+    stats = _vote_stats(kind, title if kind == "article" else str(item.get("id") or title), uid)
+    item.update(stats)
+    return item
+
+
+def load_articles(week: str, category: str = "academic") -> list[dict]:
+    if category == "industry":
+        path = os.path.join(BASE_DIR, f"backend/news_week_{week}.json")
+    else:
+        path = os.path.join(BASE_DIR, f"backend/articles_week_{week}.json")
+    articles = load_json(path, [])
+    if not isinstance(articles, list):
+        articles = []
+    enriched = [enrich_item(a, "article") for a in articles]
+    if category == "industry":
+        return [a for a in enriched if a.get("category") == "industry"] or enriched
+    return [a for a in enriched if a.get("category") != "industry"] or enriched
 
 
 def load_media(kind: str, week: str) -> tuple[list[dict], str]:
@@ -201,11 +281,8 @@ def load_media(kind: str, week: str) -> tuple[list[dict], str]:
         item_id = str(item.get("id") or item.get("title"))
         item["id"] = item_id
         item["play_count"] = plays.get(item_id, 0)
-        item["likes"] = db_call(lambda i=item_id: db_session.query(Like).filter_by(item_type=kind, item_id=i).count(), 0) or 0
-        item["user_liked"] = bool(db_call(
-            lambda i=item_id: db_session.query(Like).filter_by(item_type=kind, item_id=i, user_session=uid).first(),
-            None,
-        ))
+        stats = _vote_stats(kind, item_id, uid)
+        item.update(stats)
         item.setdefault("summary_short", item.get("summary", ""))
         item.setdefault("summary_long", item.get("summary") or item.get("summary_short", ""))
     return items, media_week
@@ -229,69 +306,140 @@ def load_studio(week: str | None = None) -> dict:
 
 @app.context_processor
 def inject_globals():
+    lang = current_lang()
     return {
-        "app_name": APP_NAME,
+        "app_name": t("brand"),
+        "tagline": t("tagline"),
         "total_views": total_views(),
         "current_week": get_latest_week("backend"),
         "topics_catalog": TOPICS,
+        "t": t,
+        "lang": lang,
+        "rtl": is_rtl(lang),
+        "is_admin": is_admin(),
     }
+
+
+@app.route("/set-lang/<code>")
+def set_lang(code):
+    if code in ("en", "fa"):
+        session["lang"] = code
+    return redirect(request.referrer or url_for("dashboard"))
+
+
+@app.route("/admin", methods=["GET", "POST"])
+def admin_login():
+    error = ""
+    if request.method == "POST":
+        password = request.form.get("password", "")
+        if ADMIN_PASSWORD and password == ADMIN_PASSWORD:
+            session["is_admin"] = True
+            return redirect(request.args.get("next") or url_for("studio"))
+        error = "Wrong password" if ADMIN_PASSWORD else "Set ADMIN_PASSWORD in .env"
+    return render_template("admin_login.html", error=error)
+
+
+@app.route("/admin/logout")
+def admin_logout():
+    session.pop("is_admin", None)
+    return redirect(url_for("dashboard"))
 
 
 @app.route("/")
 @increment_website_view
 def dashboard():
     week = request.args.get("week", get_latest_week("backend"))
-    articles = load_articles(week)[:5]
+    papers = load_articles(week, "academic")[:5]
+    news = load_articles(get_latest_week("news") if news_weeks() else week, "industry")[:5]
     videos, video_week = load_media("video", "main")
     podcasts, podcast_week = load_media("podcast", "main")
-    studio = load_studio(week)
     return render_template(
         "dashboard.html",
         videos=videos[:2],
         podcasts=podcasts[:2],
-        articles=articles,
+        articles=papers,
+        news_items=news,
         selected_week=week,
         video_week=video_week,
         podcast_week=podcast_week,
-        studio=studio,
         topic_cards=_topic_counts(),
+        scenarios=SCENARIOS,
     )
+
+
+def _list_items(category: str):
+    if category == "industry":
+        week = request.args.get("week", get_latest_week("news") if news_weeks() else get_latest_week("backend"))
+        weeks = news_weeks() or article_weeks()
+    else:
+        week = request.args.get("week", get_latest_week("backend"))
+        weeks = article_weeks()
+    search_term = request.args.get("search", "").lower().strip()
+    topic = request.args.get("topic", "").strip()
+    items = load_articles(week, category)
+    if search_term:
+        items = [
+            a for a in items
+            if search_term in (a.get("title") or "").lower()
+            or search_term in (a.get("authors") or "").lower()
+            or search_term in (a.get("display_summary") or "").lower()
+        ]
+    if topic:
+        items = [a for a in items if topic in (a.get("topics") or [])]
+    items = sorted(items, key=lambda x: (x.get("relevance_score") or 0, x.get("created_at") or ""), reverse=True)
+    return items, week, weeks, search_term, topic
 
 
 @app.route("/articles")
 @increment_website_view
 def articles():
-    week = request.args.get("week", get_latest_week("backend"))
-    search_term = request.args.get("search", "").lower().strip()
-    topic = request.args.get("topic", "").strip()
-    items = load_articles(week)
-    if search_term:
-        items = [
-            a for a in items
-            if search_term in a.get("title", "").lower()
-            or search_term in a.get("authors", "").lower()
-            or search_term in a.get("summary", "").lower()
-        ]
-    if topic:
-        items = [a for a in items if topic in (a.get("topics") or [])]
-    items = sorted(items, key=lambda x: (x.get("relevance_score") or 0, x.get("created_at") or ""), reverse=True)
+    items, week, weeks, search_term, topic = _list_items("academic")
     return render_template(
         "articles.html",
         articles=items,
         selected_week=week,
-        weeks=article_weeks(),
+        weeks=weeks,
         search_term=search_term,
         selected_topic=topic,
+        desk="academic",
+    )
+
+
+@app.route("/news")
+@increment_website_view
+def news():
+    items, week, weeks, search_term, topic = _list_items("industry")
+    return render_template(
+        "articles.html",
+        articles=items,
+        selected_week=week,
+        weeks=weeks,
+        search_term=search_term,
+        selected_topic=topic,
+        desk="industry",
     )
 
 
 @app.route("/articles/<week>/<slug>")
 @increment_website_view
 def article_detail(week, slug):
-    items = load_articles(week)
+    items = load_articles(week, "academic") + load_articles(week, "industry")
     article = next((a for a in items if a.get("slug") == slug), None)
     if not article:
         abort(404)
+
+    def _inc():
+        title = article.get("title")
+        click = db_session.query(ArticleClick).filter_by(article_title=title).first()
+        if not click:
+            click = ArticleClick(article_title=title, click_count=1)
+            db_session.add(click)
+        else:
+            click.click_count += 1
+        db_session.commit()
+        return click.click_count
+
+    article["click_count"] = db_call(_inc, article.get("click_count") or 1)
     others = [a for a in items if a.get("slug") != slug]
     return render_template("article_detail.html", article=article, selected_week=week, other_articles=others)
 
@@ -314,12 +462,10 @@ def topic_detail(slug):
                 article["week"] = week
                 grouped.append(article)
     grouped.sort(key=lambda a: a.get("publish_date") or "", reverse=True)
-    return render_template(
-        "topic_detail.html",
-        topic=TOPICS[slug],
-        topic_slug=slug,
-        articles=grouped,
-    )
+    topic = dict(TOPICS[slug])
+    if current_lang() == "fa":
+        topic["label"] = topic.get("label_fa") or topic["label"]
+    return render_template("topic_detail.html", topic=topic, topic_slug=slug, articles=grouped)
 
 
 def _topic_counts() -> list[dict]:
@@ -330,9 +476,45 @@ def _topic_counts() -> list[dict]:
             for slug in topics:
                 counts[slug] += 1
     cards = []
+    lang = current_lang()
     for slug, meta in TOPICS.items():
-        cards.append({"slug": slug, "label": meta["label"], "count": counts.get(slug, 0)})
+        label = meta.get("label_fa") if lang == "fa" else meta["label"]
+        cards.append({"slug": slug, "label": label, "count": counts.get(slug, 0)})
     return cards
+
+
+@app.route("/glossary")
+@increment_website_view
+def glossary():
+    return render_template("glossary.html", terms=TERMS)
+
+
+@app.route("/glossary/<slug>")
+@increment_website_view
+def glossary_term(slug):
+    term = get_term(slug)
+    if not term:
+        abort(404)
+    related = []
+    for week in article_weeks()[:8]:
+        for article in load_articles(week):
+            if slug in (article.get("topics") or []) or slug.replace("-", "") in " ".join(article.get("topics") or []):
+                article["week"] = week
+                related.append(article)
+    return render_template("glossary_term.html", term=term, articles=related[:8])
+
+
+@app.route("/imt-2030")
+@increment_website_view
+def imt_page():
+    coverage = []
+    papers = []
+    for week in article_weeks()[:10]:
+        papers.extend(load_articles(week))
+    for scenario in SCENARIOS:
+        matched = [p for p in papers if scenario["slug"] in (p.get("imt_scenarios") or [])]
+        coverage.append({"scenario": scenario, "papers": matched[:6], "count": len(matched)})
+    return render_template("imt2030.html", coverage=coverage)
 
 
 @app.route("/videos")
@@ -362,7 +544,7 @@ def about():
 
 
 @app.route("/studio")
-@increment_website_view
+@require_admin
 def studio():
     week = request.args.get("week", get_latest_week("backend"))
     payload = load_studio(week)
@@ -421,14 +603,14 @@ def feed():
         entries.append(
             f"<item><title>{escape(article.get('title') or '')}</title>"
             f"<link>{escape(link)}</link>"
-            f"<description>{escape(article.get('summary') or '')}</description></item>"
+            f"<description>{escape(article.get('display_summary') or article.get('summary') or '')}</description></item>"
         )
     xml = (
         '<?xml version="1.0" encoding="UTF-8"?>'
         '<rss version="2.0"><channel>'
         f"<title>{escape(APP_NAME)}</title>"
         f"<link>{escape(SITE_URL)}</link>"
-        "<description>Weekly 6G research briefs, videos, and podcasts.</description>"
+        "<description>Weekly 6G papers and industry news.</description>"
         + "".join(entries)
         + "</channel></rss>"
     )
@@ -458,7 +640,7 @@ def increment_play():
         return play.play_count
 
     count = db_call(_inc, 1)
-    return jsonify({"count": count})
+    return jsonify({"count": count, "play_count": count})
 
 
 @app.route("/api/increment_article_click", methods=["POST"])
@@ -481,28 +663,67 @@ def increment_article_click():
     return jsonify({"count": db_call(_inc, 1)})
 
 
+@app.route("/api/vote", methods=["POST"])
+def vote():
+    data = request.get_json(silent=True) or {}
+    item_type = data.get("type")
+    item_id = data.get("id")
+    try:
+        value = int(data.get("value"))
+    except (TypeError, ValueError):
+        return jsonify({"error": "invalid"}), 400
+    if item_type not in {"video", "podcast", "article"} or not item_id or value not in (1, -1):
+        return jsonify({"error": "invalid"}), 400
+    uid = user_id()
+
+    def _vote():
+        row = db_session.query(Vote).filter_by(item_type=item_type, item_id=item_id, user_session=uid).first()
+        if row and row.value == value:
+            db_session.delete(row)
+        elif row:
+            row.value = value
+        else:
+            db_session.add(Vote(item_type=item_type, item_id=item_id, user_session=uid, value=value))
+        db_session.commit()
+        return _vote_stats(item_type, item_id, uid)
+
+    stats = db_call(_vote, {"likes": 1 if value == 1 else 0, "dislikes": 1 if value == -1 else 0, "user_vote": value}) or {}
+    stats["like_count"] = stats.get("likes", 0)
+    stats["dislike_count"] = stats.get("dislikes", 0)
+    stats["my_vote"] = stats.get("user_vote", 0)
+    return jsonify(stats)
+
+
 @app.route("/api/toggle_like", methods=["POST"])
 def toggle_like():
     data = request.get_json(silent=True) or {}
+    uid = user_id()
     item_type = data.get("type")
     item_id = data.get("id")
     if not item_type or not item_id:
         return jsonify({"error": "invalid"}), 400
-    uid = user_id()
 
-    def _toggle():
-        like = db_session.query(Like).filter_by(item_type=item_type, item_id=item_id, user_session=uid).first()
-        if like:
-            db_session.delete(like)
+    def _vote():
+        row = db_session.query(Vote).filter_by(item_type=item_type, item_id=item_id, user_session=uid).first()
+        if row and row.value == 1:
+            db_session.delete(row)
             liked = False
         else:
-            db_session.add(Like(item_type=item_type, item_id=item_id, user_session=uid))
+            if row:
+                row.value = 1
+            else:
+                db_session.add(Vote(item_type=item_type, item_id=item_id, user_session=uid, value=1))
             liked = True
         db_session.commit()
-        total = db_session.query(Like).filter_by(item_type=item_type, item_id=item_id).count()
-        return {"liked": liked, "total": total}
+        stats = _vote_stats(item_type, item_id, uid)
+        stats["liked"] = liked
+        stats["total"] = stats["likes"]
+        stats["like_count"] = stats["likes"]
+        stats["dislike_count"] = stats["dislikes"]
+        stats["my_vote"] = stats["user_vote"]
+        return stats
 
-    return jsonify(db_call(_toggle, {"liked": True, "total": 1}))
+    return jsonify(db_call(_vote, {"liked": True, "total": 1, "likes": 1, "dislikes": 0, "user_vote": 1, "like_count": 1, "dislike_count": 0, "my_vote": 1}))
 
 
 @app.errorhandler(404)

@@ -1,54 +1,33 @@
 {% extends "base.html" %}
-{% block title %}{{ app_name }} — 6G weekly signal{% endblock %}
+{% block title %}{{ app_name }} — {{ tagline }}{% endblock %}
 {% block body_class %}home{% endblock %}
 {% block main_class %}{% endblock %}
 {% block hero %}
-<div id="heroCarousel" class="carousel slide hero-carousel" data-bs-ride="carousel" data-bs-interval="7000">
-  <div class="carousel-indicators">
-    <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" aria-label="Articles"></button>
-    <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" aria-label="Videos"></button>
-    <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2" aria-label="Podcasts"></button>
-  </div>
-  <div class="carousel-inner">
-    <div class="carousel-item active" style="background-image: url('{{ url_for('static', filename='hero-articles.jpg') }}');">
-      <div class="carousel-caption">
-        <p class="section-kicker">Week {{ selected_week }}</p>
-        <h1 class="hero-title">The 6G research brief</h1>
-        <p>Five papers, ranked for topic fit, ideas, and freshness — then two of them turned into explainers.</p>
-        <a href="/articles" class="btn btn-primary btn-lg">Read this week's five</a>
-      </div>
+<section class="hero-stage">
+  <div class="hero-photo" style="background-image:url('{{ url_for('static', filename='hero-6g-mesh.png') }}')"></div>
+  <div class="hero-shade"></div>
+  <div class="container hero-copy">
+    <p class="section-kicker">{{ t('hero.kicker').replace('{week}', selected_week) }}</p>
+    <h1 class="hero-title">{{ t('hero.title') }}</h1>
+    <p class="hero-lead">{{ t('hero.lead') }}</p>
+    <div class="d-flex flex-wrap gap-2">
+      <a href="/articles" class="btn btn-primary btn-lg">{{ t('hero.cta_papers') }}</a>
+      <a href="/news" class="btn btn-ghost btn-lg">{{ t('hero.cta_news') }}</a>
     </div>
-    <div class="carousel-item" style="background-image: url('{{ url_for('static', filename='hero-videos.jpg') }}');">
-      <div class="carousel-caption">
-        <h1 class="hero-title">See the idea, not just the PDF</h1>
-        <p>NotebookLM video briefs for the two most teachable papers of the week.</p>
-        <a href="/videos" class="btn btn-primary btn-lg">Watch videos</a>
-      </div>
-    </div>
-    <div class="carousel-item" style="background-image: url('{{ url_for('static', filename='hero-podcasts.jpg') }}');">
-      <div class="carousel-caption">
-        <h1 class="hero-title">Listen on the way to the lab</h1>
-        <p>Hosted walkthroughs of methods, limits, and why the work matters for IMT-2030.</p>
-        <a href="/podcasts" class="btn btn-primary btn-lg">Listen now</a>
-      </div>
+    <div class="spectrum-bar" aria-hidden="true">
+      <span>FR1</span><span>FR3</span><span>mmWave</span><span>sub-THz</span><span>THz</span>
     </div>
   </div>
-  <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
-    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-  </button>
-  <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
-    <span class="carousel-control-next-icon" aria-hidden="true"></span>
-  </button>
-</div>
+</section>
 {% endblock %}
 
 {% block content %}
 <div class="container page-main">
   <section class="mb-5">
-    <p class="section-kicker">This week</p>
+    <p class="section-kicker">{{ t('home.papers') }}</p>
     <div class="d-flex justify-content-between align-items-end flex-wrap gap-2 mb-3">
-      <h2>Top 5 papers</h2>
-      <a href="/articles">All articles →</a>
+      <h2>{{ t('home.papers') }}</h2>
+      <a href="/articles">{{ t('home.all_papers') }} →</a>
     </div>
     <div class="row g-4">
       {% for article in articles %}
@@ -56,19 +35,54 @@
         {% include "partials/article_card.html" %}
       </div>
       {% else %}
-      <div class="col-12"><div class="empty-state">No articles for this week yet. Run the Sunday pipeline.</div></div>
+      <div class="col-12"><div class="empty-state">{{ t('home.empty_papers') }}</div></div>
       {% endfor %}
     </div>
   </section>
 
   <section class="mb-5">
-    <p class="section-kicker">Map of the field</p>
-    <h2 class="mb-3">Topics</h2>
+    <p class="section-kicker">{{ t('home.news') }}</p>
+    <div class="d-flex justify-content-between align-items-end flex-wrap gap-2 mb-3">
+      <h2>{{ t('home.news') }}</h2>
+      <a href="/news">{{ t('home.all_news') }} →</a>
+    </div>
+    <div class="row g-4">
+      {% for article in news_items %}
+      <div class="col-md-6 col-xl-4">
+        {% include "partials/article_card.html" %}
+      </div>
+      {% else %}
+      <div class="col-12"><div class="empty-state">{{ t('home.empty_news') }}</div></div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="mb-5">
+    <p class="section-kicker">IMT-2030</p>
+    <div class="d-flex justify-content-between align-items-end flex-wrap gap-2 mb-3">
+      <h2>{{ t('nav.imt') }}</h2>
+      <a href="/imt-2030">{{ t('nav.imt') }} →</a>
+    </div>
+    <div class="row g-3">
+      {% for scenario in scenarios %}
+      <div class="col-6 col-lg-4">
+        <a class="card h-100 p-3 d-block scenario-card" href="/imt-2030">
+          <div class="topic-chip">{{ scenario.slug }}</div>
+          <h3 class="h5 mt-2 mb-0">{% if lang == 'fa' %}{{ scenario.name_fa }}{% else %}{{ scenario.name }}{% endif %}</h3>
+        </a>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="mb-5">
+    <p class="section-kicker">{{ t('home.topics') }}</p>
+    <h2 class="mb-3">{{ t('home.topics') }}</h2>
     <div class="row g-3">
       {% for topic in topic_cards %}
       <div class="col-6 col-md-4 col-lg-3">
         <a class="card h-100 p-3 d-block" href="/topics/{{ topic.slug }}">
-          <div class="topic-chip">{{ topic.count }} papers</div>
+          <div class="topic-chip">{{ topic.count }}</div>
           <h3 class="h5 mt-2 mb-0">{{ topic.label }}</h3>
         </a>
       </div>
@@ -77,13 +91,8 @@
   </section>
 
   <section class="mb-5">
-    <div class="d-flex justify-content-between align-items-end flex-wrap gap-2 mb-3">
-      <div>
-        <p class="section-kicker mb-1">Studio</p>
-        <h2>Videos & podcasts</h2>
-      </div>
-      <a href="/studio">Open NotebookLM studio →</a>
-    </div>
+    <p class="section-kicker">{{ t('home.media') }}</p>
+    <h2 class="mb-3">{{ t('home.media') }}</h2>
     <div class="row g-4">
       <div class="col-lg-7">
         {% if videos %}
@@ -94,17 +103,20 @@
               <p class="card-text">{{ video.summary_short or video.summary }}</p>
               {% if video.video_path %}
               <div class="video-container mb-3">
-                <video controls onplay="incrementPlay('video', '{{ video.id }}')">
+                <video controls onplay="incrementPlay('video', '{{ video.id }}', this)">
                   <source src="/videos/{{ video_week }}/{{ video.video_path }}" type="video/mp4">
                 </video>
               </div>
               {% endif %}
-              <a class="btn btn-primary" href="/videos/{{ video_week }}/{{ video.id }}">Open episode</a>
+              {% set media_item = video %}
+              {% set media_kind = 'video' %}
+              {% include "partials/media_stats.html" %}
+              <a class="btn btn-primary mt-2" href="/videos/{{ video_week }}/{{ video.id }}">{{ t('media.episode') }}</a>
             </div>
           </div>
           {% endfor %}
         {% else %}
-          <div class="empty-state">Upload the two NotebookLM videos to <code>videos/&lt;week&gt;/</code> after Sunday's run.</div>
+          <div class="empty-state">{{ t('home.empty_media') }}</div>
         {% endif %}
       </div>
       <div class="col-lg-5">
@@ -115,16 +127,19 @@
               <h3 class="h5">{{ podcast.title }}</h3>
               <p class="card-text">{{ podcast.summary_short or podcast.summary }}</p>
               {% if podcast.path %}
-              <audio controls class="mb-3" onplay="incrementPlay('podcast', '{{ podcast.id }}')">
+              <audio controls class="mb-3" onplay="incrementPlay('podcast', '{{ podcast.id }}', this)">
                 <source src="/podcasts/{{ podcast_week }}/{{ podcast.path }}" type="audio/mpeg">
               </audio>
               {% endif %}
-              <a class="btn btn-primary" href="/podcasts/{{ podcast_week }}/{{ podcast.id }}">Open episode</a>
+              {% set media_item = podcast %}
+              {% set media_kind = 'podcast' %}
+              {% include "partials/media_stats.html" %}
+              <a class="btn btn-primary mt-2" href="/podcasts/{{ podcast_week }}/{{ podcast.id }}">{{ t('media.episode') }}</a>
             </div>
           </div>
           {% endfor %}
         {% else %}
-          <div class="empty-state">No podcasts yet. Use Studio prompts, then drop mp3 files into <code>podcasts/&lt;week&gt;/</code>.</div>
+          <div class="empty-state">{{ t('home.empty_media') }}</div>
         {% endif %}
       </div>
     </div>

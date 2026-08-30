@@ -78,7 +78,10 @@ def get_articles_json():
 
 
 @api.route("/studio")
+@_authorized
 def studio_payload():
+    if not TRIGGER_TOKEN:
+        return jsonify({"status": "error", "message": "unauthorized"}), 401
     week = request.args.get("week") or iso_week()
     path = ROOT_DIR / "backend" / f"media_briefs_{week}.json"
     latest = ROOT_DIR / "data" / "studio_latest.json"

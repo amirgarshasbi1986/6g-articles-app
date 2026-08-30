@@ -1,48 +1,34 @@
-# Product notes, ideas, and questions
+# Product notes
 
-This project was improved without a live Q&A, so defaults were chosen from the existing codebase (6G Workgroup MCI, Sunday-style weekly JSON, Ollama Llama, NotebookLM media). Answer the questions below whenever you want to steer the next iteration.
+Brand default: **6G Newsroom** / اتاق خبر ۶جی. Shorter than “6G Workgroup MCI”, still accurate, and a `.com` is easy to remember.
 
-## Decisions already made
+## Locked in this version
 
-| Topic | Default |
+| Topic | Choice |
 | --- | --- |
-| Stack | Keep Flask + Jinja (no React rewrite) |
-| Database | SQLite default; PostgreSQL still supported |
-| Weekly count | 5 papers |
-| Media | 2 papers → NotebookLM (manual) |
-| Schedule | Sunday 06:00 local |
-| Summaries | Ollama llama3.2, extractive fallback |
-| Language | English |
-| Extra topics besides 6G | Related 6G building blocks only (THz, ISAC, RIS, AI-native, quantum, edge, URLLC, standards) |
+| Brand | 6G Newsroom |
+| Audiences | Researchers, operators, students |
+| Desks | Academic papers vs industry news (separate routes) |
+| Languages | English + Persian (EN / فا switch, RTL) |
+| Media | ~12 min podcast, ~5 min video; studio is private |
+| Social | Telegram when tokens exist; LinkedIn opt-in (`ENABLE_LINKEDIN`) |
+| Extra sections | IMT-2030 tracker, glossary, 60-second operator takeaway |
+| Engagement | Article reads, media plays, video/podcast like + dislike |
 
-## Ideas for a stronger 6G site
+## Visual defaults (change if you want)
 
-1. **IMT-2030 / 3GPP tracker** — a living page of usage scenarios (immersive comms, ISAC, ubiquitous intelligence) mapped to papers.
-2. **Paper → 60-second “why it matters”** — already started via Llama summaries; add a one-line operator takeaway.
-3. **Spectrum globe** — simple map of THz / FR3 / FR2 experiments mentioned in the week.
-4. **Glossary** — hover definitions for RIS, ISAC, URLLC, UM-MIMO.
-5. **Compare two papers** — “this week’s THz paper vs last month’s”.
-6. **Author graph** — recurring labs (6G-RIC, Hexa-X, NEXT G Alliance).
-7. **Newsletter** — RSS is live at `/feed.xml`; add email later with Buttondown or Listmonk (free self-host).
-8. **Persian / bilingual** — useful if the Tehran workgroup wants a local audience.
-9. **Standards desk** — 3GPP RAN plenary notes next to academic papers.
-10. **Open datasets** — highlight papers that release code or traces.
-11. **Dark/light toggle** and a “reading mode” for long briefs.
-12. **Guest explainers** — invite one researcher quote per month.
+Dark theme, cyan/violet spectrum bar, animated radio mesh, IBM Plex + Syne + Vazirmatn. Still open if you want:
 
-## Questions to answer next
+- Keep the current logo vs a new wordmark
+- Cyan accent vs another colour
+- Photography vs the abstract mesh hero (mesh is live now)
+- Persian as the **default** language for a `.ir` audience
+- Extra glossary terms you want on day one beyond RIS, ISAC, URLLC, UM-MIMO, THz, NTN, FR3, IMT-2030, O-RAN, JCAS, holographic MIMO, cell-free MIMO
 
-1. Public brand: keep “6G Workgroup MCI” or a shorter name + domain?
-2. Audience: researchers, operators, students, or all three?
-3. Must every paper mention “6G”, or are strong THz/ISAC papers without the word OK?
-4. Include industry news (Light Reading, IEEE Spectrum) or academic only?
-5. Preferred domain (`.com` / `.org` / `.ir`) and hosting country?
-6. Should the Sunday job auto-post to Telegram / LinkedIn / X?
-7. Are IEEE/Elsevier keys available on the new machine?
-8. Do you want Persian summaries as a second field?
-9. Keep likes/views, or drop them for a calmer editorial look?
-10. Who uploads NotebookLM files — you only, or a small team?
-11. Any papers/topics that must **never** be shown?
-12. Target length for podcasts (10 min vs 20 min) and videos (4 min vs 8 min)?
+## Add a glossary term later
 
-When you answer these, the next change set can lock brand, language, and posting channels without guessing.
+Append a dict to `TERMS` in `backend/glossary.py` (`slug`, `term`, `term_fa`, `expand`, `en`, `fa`, `topics`). No template change.
+
+## Ideas still on the shelf
+
+Spectrum globe, compare-two-papers, author graph, email newsletter, guest explainers.

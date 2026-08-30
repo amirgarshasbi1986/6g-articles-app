@@ -1,10 +1,10 @@
 {% extends "base.html" %}
-{% block title %}Articles — {{ app_name }}{% endblock %}
+{% block title %}{{ t('nav.papers') if desk != 'industry' else t('nav.news') }} — {{ app_name }}{% endblock %}
 {% block hero %}
 <div class="page-banner">
   <div class="container">
-    <p class="section-kicker">Curation</p>
-    <h1>Weekly 6G papers</h1>
+    <p class="section-kicker">{{ selected_week }}</p>
+    <h1>{{ t('nav.papers') if desk != 'industry' else t('nav.news') }}</h1>
   </div>
 </div>
 {% endblock %}
@@ -12,7 +12,7 @@
 <div class="row g-4">
   <aside class="col-lg-3 sidebar">
     <div class="card p-3 mb-3">
-      <h2 class="h5">Week</h2>
+      <h2 class="h5">{{ t('hero.kicker').replace('{week}', '') }}</h2>
       <form method="get">
         {% if search_term %}<input type="hidden" name="search" value="{{ search_term }}">{% endif %}
         {% if selected_topic %}<input type="hidden" name="topic" value="{{ selected_topic }}">{% endif %}
@@ -24,30 +24,27 @@
       </form>
     </div>
     <div class="card p-3 mb-3">
-      <h2 class="h5">Search</h2>
       <form method="get">
         <input type="hidden" name="week" value="{{ selected_week }}">
-        <input class="form-control mb-2" type="search" name="search" value="{{ search_term }}" placeholder="Title, author, idea">
+        <input class="form-control mb-2" type="search" name="search" value="{{ search_term }}">
         <button class="btn btn-primary w-100" type="submit">Filter</button>
       </form>
     </div>
     <div class="card p-3">
-      <h2 class="h5">Topics</h2>
-      <a class="d-block mb-1 {% if not selected_topic %}text-white{% endif %}" href="/articles?week={{ selected_week }}">All</a>
+      <a class="d-block mb-2" href="{{ '/news' if desk == 'industry' else '/articles' }}?week={{ selected_week }}">All</a>
       {% for slug, meta in topics_catalog.items() %}
-        <a class="d-block mb-1 {% if selected_topic == slug %}text-white{% endif %}" href="/articles?week={{ selected_week }}&topic={{ slug }}">{{ meta.label }}</a>
+        <a class="d-block mb-1" href="{{ '/news' if desk == 'industry' else '/articles' }}?week={{ selected_week }}&topic={{ slug }}">{% if lang == 'fa' %}{{ meta.label_fa or meta.label }}{% else %}{{ meta.label }}{% endif %}</a>
       {% endfor %}
     </div>
   </aside>
   <div class="col-lg-9">
-    <h2 class="h4 mb-3">Week {{ selected_week }}{% if search_term %} · “{{ search_term }}”{% endif %}</h2>
     <div class="row g-4">
       {% for article in articles %}
       <div class="col-md-6">
         {% include "partials/article_card.html" %}
       </div>
       {% else %}
-      <div class="col-12"><div class="empty-state">No matching articles.</div></div>
+      <div class="col-12"><div class="empty-state">{{ t('home.empty_news') if desk == 'industry' else t('home.empty_papers') }}</div></div>
       {% endfor %}
     </div>
   </div>

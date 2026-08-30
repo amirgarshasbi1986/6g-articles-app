@@ -15,6 +15,7 @@ import requests
 from tenacity import retry, retry_if_exception_type, stop_after_attempt, wait_exponential
 
 from backend.config import (
+    ACADEMIC_FEEDS,
     CONTACT_EMAIL,
     CORE_API_KEY,
     ELSEVIER_API_KEY,
@@ -39,7 +40,7 @@ HEADERS = {
 }
 
 
-def _record(title, authors, publish_date, link, full_text, source, doi="") -> dict[str, Any]:
+def _record(title, authors, publish_date, link, full_text, source, doi="", category="academic") -> dict[str, Any]:
     return {
         "title": safe_str(title),
         "authors": safe_str(authors)[:500],
@@ -48,6 +49,7 @@ def _record(title, authors, publish_date, link, full_text, source, doi="") -> di
         "full_text": safe_str(full_text),
         "source": source,
         "doi": safe_str(doi),
+        "category": category,
     }
 
 
@@ -394,17 +396,21 @@ def scholarly_search(query: str = "6G wireless communication", max_results: int 
         return []
 
 
-def rss_search() -> list[dict]:
+def rss_search(feeds, category: str) -> list[dict]:
     articles = []
-    for url, source in INDUSTRY_FEEDS:
+    for url, source in feeds:
         try:
             feed = feedparser.parse(url)
-            for entry in feed.entries[:20]:
+            for entry in feed.entries[:25]:
                 title = entry.get("title", "")
                 summary = entry.get("summary", "") or entry.get("description", "")
                 blob = f"{title} {summary}".lower()
-                if "6g" not in blob and "terahertz" not in blob and "imt-2030" not in blob:
-                    continue
+                if category == "industry":
+                    if not any(token in blob for token in ("6g", "terahertz", "imt-2030", "imt 2030", "5g-advanced", "5g advanced", "o-ran", "ris ")):
+                        continue
+                else:
+                    if "6g" not in blob and "terahertz" not in blob and "imt-2030" not in blob:
+                        continue
                 articles.append(_record(
                     title,
                     entry.get("author", ""),
@@ -412,10 +418,11 @@ def rss_search() -> list[dict]:
                     entry.get("link", url),
                     summary,
                     source,
+                    category=category,
                 ))
         except Exception as exc:
             logger.warning("RSS failed for %s: %s", url, exc)
-    logger.info("RSS kept %s 6G-related items", len(articles))
+    logger.info("RSS (%s) kept %s items", category, len(articles))
     return articles
 
 
@@ -468,7 +475,7 @@ def weekly_search() -> list[dict]:
         for fn in FREE_SOURCES + OPTIONAL_SOURCES:
             all_articles.extend(fn(query, max_results=MAX_PER_SOURCE))
             time.sleep(0.4)
-    all_articles.extend(rss_search())
+    all_articles.extend(rss_search(ACADEMIC_FEEDS, "academic"))
 
     unique = _dedupe(all_articles)
     now = datetime.now()
@@ -476,6 +483,7 @@ def weekly_search() -> list[dict]:
     fill_cutoff = (now - timedelta(days=FILL_DAYS)).date()
 
     for article in unique:
+        article.setdefault("category", "academic")
         score_article(article, today=now.date())
 
     backup_dir = pathlib.Path("backend/backup")
@@ -502,3 +510,15 @@ def weekly_search() -> list[dict]:
     recent = unpaywall_enrich(recent[:60])
     logger.info("Fetched %s total, %s unique, kept %s scored candidates", len(all_articles), len(unique), len(recent))
     return recent
+
+
+def industry_search() -> list[dict]:
+    """Industry / standards news, kept separate from the academic desk."""
+    items = rss_search(INDUSTRY_FEEDS, "industry")
+    now = datetime.now()
+    for item in items:
+        item["category"] = "industry"
+        score_article(item, today=now.date())
+    items.sort(key=lambda x: x.get("relevance_score", 0), reverse=True)
+    logger.info("Industry desk kept %s items", len(items))
+    return items[:40]

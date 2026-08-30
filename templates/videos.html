@@ -1,10 +1,10 @@
 {% extends "base.html" %}
-{% block title %}Videos — {{ app_name }}{% endblock %}
+{% block title %}{{ t('nav.videos') }} — {{ app_name }}{% endblock %}
 {% block hero %}
-<div class="page-banner" style="background-image:url('{{ url_for('static', filename='hero-videos.jpg') }}')">
+<div class="page-banner">
   <div class="container">
-    <p class="section-kicker">Visual brief</p>
-    <h1>Videos</h1>
+    <p class="section-kicker">{{ t('home.media') }}</p>
+    <h1>{{ t('nav.videos') }}</h1>
   </div>
 </div>
 {% endblock %}
@@ -12,7 +12,6 @@
 <div class="row g-4">
   <aside class="col-lg-3">
     <div class="card p-3">
-      <h2 class="h5">Week</h2>
       {% if weeks %}
       <form method="get">
         <select name="week" class="form-select" onchange="this.form.submit()">
@@ -22,7 +21,7 @@
         </select>
       </form>
       {% else %}
-      <p class="text-muted-2 mb-0">Use <code>videos/main/</code> until weekly folders exist.</p>
+      <p class="text-muted-2 mb-0">{{ t('home.empty_media') }}</p>
       {% endif %}
     </div>
   </aside>
@@ -36,24 +35,20 @@
             <p class="card-text">{{ video.summary_short or video.summary }}</p>
             {% if video.video_path %}
             <div class="video-container mb-3">
-              <video controls onplay="incrementPlay('video', '{{ video.id }}')">
+              <video controls onplay="incrementPlay('video', '{{ video.id }}', this)">
                 <source src="/videos/{{ media_week }}/{{ video.video_path }}" type="video/mp4">
               </video>
             </div>
             {% endif %}
-            <div class="d-flex align-items-center gap-2">
-              <span class="small text-muted-2"><i class="fas fa-play"></i> {{ video.play_count }}</span>
-              <a class="btn btn-primary" href="/videos/{{ media_week }}/{{ video.id }}">Episode</a>
-              <button class="like-btn btn btn-outline-primary btn-sm" data-type="video" data-id="{{ video.id }}">
-                <i class="{{ 'fas' if video.user_liked else 'far' }} fa-thumbs-up"></i>
-                <span class="like-count">{{ video.likes }}</span>
-              </button>
-            </div>
+            {% set media_item = video %}
+            {% set media_kind = 'video' %}
+            {% include "partials/media_stats.html" %}
+            <a class="btn btn-primary mt-2" href="/videos/{{ media_week }}/{{ video.id }}">{{ t('media.episode') }}</a>
           </div>
         </div>
       </div>
       {% else %}
-      <div class="col-12"><div class="empty-state">No videos yet. Generate them from <a href="/studio">Studio</a>.</div></div>
+      <div class="col-12"><div class="empty-state">{{ t('home.empty_media') }}</div></div>
       {% endfor %}
     </div>
   </div>

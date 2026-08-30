@@ -13,27 +13,17 @@
   <div class="col-lg-8">
     {% if video.video_path %}
     <div class="video-container mb-4">
-      <video controls onplay="incrementPlay('video', '{{ video.id }}')">
+      <video controls onplay="incrementPlay('video', '{{ video.id }}', this)">
         <source src="/videos/{{ media_week }}/{{ video.video_path }}" type="video/mp4">
       </video>
     </div>
     {% endif %}
     <div class="card p-4">
-      <h2 class="h5">Summary</h2>
+      <h2 class="h5">{{ t('article.brief') }}</h2>
       <p>{{ video.summary_long or video.summary }}</p>
-      <div class="d-flex flex-wrap gap-2">
-        {% if video.article_link %}
-        <a class="btn btn-primary" href="{{ video.article_link }}" target="_blank" rel="noopener">Source paper</a>
-        {% endif %}
-        {% if video.pdf_path %}
-        <a class="btn btn-outline-primary" href="/videos/{{ media_week }}/{{ video.pdf_path }}">PDF</a>
-        {% endif %}
-        <span class="align-self-center small text-muted-2"><i class="fas fa-play"></i> {{ video.play_count }}</span>
-        <button class="like-btn btn btn-outline-primary" data-type="video" data-id="{{ video.id }}">
-          <i class="{{ 'fas' if video.user_liked else 'far' }} fa-thumbs-up"></i>
-          <span class="like-count">{{ video.likes }}</span>
-        </button>
-      </div>
+      {% set media_item = video %}
+      {% set media_kind = 'video' %}
+      {% include "partials/media_stats.html" %}
     </div>
   </div>
   <aside class="col-lg-4">

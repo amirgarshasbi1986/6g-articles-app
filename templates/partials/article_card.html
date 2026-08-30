@@ -1,7 +1,8 @@
-<div class="card h-100">
+<div class="card h-100 article-card">
   <div class="card-body d-flex flex-column">
     <div class="d-flex justify-content-between gap-2 mb-2">
       <div>
+        <span class="topic-chip">{{ t('article.academic') if article.category != 'industry' else t('article.industry') }}</span>
         {% for label in article.topic_labels[:2] %}
           <span class="topic-chip">{{ label }}</span>
         {% endfor %}
@@ -12,17 +13,19 @@
     </div>
     <h3 class="card-title">{{ article.title }}</h3>
     <p class="card-text small mb-2">{{ article.authors }}</p>
-    <p class="card-text">{{ (article.summary or '')[:180] }}{% if article.summary and article.summary|length > 180 %}…{% endif %}</p>
+    <p class="card-text">{{ (article.display_summary or article.summary or '')[:180] }}{% if (article.display_summary or article.summary or '')|length > 180 %}…{% endif %}</p>
+    {% if article.display_takeaway %}
+    <p class="operator-blurb"><strong>{{ t('article.operator') }}.</strong> {{ article.display_takeaway[:140] }}{% if article.display_takeaway|length > 140 %}…{% endif %}</p>
+    {% endif %}
     <div class="mt-auto d-flex flex-wrap align-items-center gap-2 article-actions">
-      <a class="btn btn-primary" href="/articles/{{ selected_week }}/{{ article.slug }}">Brief</a>
+      <a class="btn btn-primary" href="/articles/{{ selected_week }}/{{ article.slug }}">{{ t('article.brief') }}</a>
       {% if article.link %}
       <a class="btn btn-outline-primary" href="{{ article.link }}" target="_blank" rel="noopener"
-         onclick="incrementArticleClick(event, {{ article.title | tojson }}, this.href)">Paper</a>
+         onclick="incrementArticleClick(event, {{ article.title | tojson }}, this.href)">{{ t('article.paper') }}</a>
       {% endif %}
-      <span class="small text-muted-2"><i class="fas fa-eye"></i> <span class="click-count">{{ article.click_count or 0 }}</span></span>
-      <button class="like-btn btn btn-outline-primary btn-sm" data-type="article" data-id="{{ article.title }}">
-        <i class="{{ 'fas' if article.user_liked else 'far' }} fa-thumbs-up"></i>
-        <span class="like-count">{{ article.likes or 0 }}</span>
+      <span class="stat-pill"><i class="fas fa-eye"></i> <span class="click-count">{{ article.click_count or 0 }}</span> {{ t('article.reads') }}</span>
+      <button class="vote-btn {% if article.user_vote == 1 %}on{% endif %}" data-type="article" data-id="{{ article.title }}" data-value="1" type="button">
+        <i class="fas fa-thumbs-up"></i> <span class="like-count">{{ article.likes or 0 }}</span>
       </button>
     </div>
   </div>

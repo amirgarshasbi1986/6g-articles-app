@@ -16,7 +16,7 @@ def _topic_labels(article: dict[str, Any]) -> str:
 
 
 def podcast_prompt(article: dict[str, Any]) -> str:
-    return f"""You are producing a 12–16 minute NotebookLM Audio Overview for {APP_NAME}.
+    return f"""You are producing a NotebookLM Audio Overview of about 12 minutes for {APP_NAME}.
 
 PAPER
 Title: {article.get('title')}
@@ -26,35 +26,34 @@ Link: {article.get('link')}
 Topics: {_topic_labels(article)}
 Summary: {article.get('summary')}
 Key points: {'; '.join(article.get('key_points') or [])}
+Operator takeaway: {article.get('operator_takeaway') or ''}
 
 GOAL
-Create an informative, attractive conversation that a radio listener could follow without seeing figures.
+A 12-minute conversation a researcher, an operator, and a student could all follow.
 
 HOSTS
-- Host A: curious radio host. Asks "why should I care?" questions. Speaks in plain language.
-- Host B: 6G systems researcher. Explains ideas, trade-offs, and what is still unsolved. Never overclaims.
+- Host A: curious radio host. Asks "why should I care?" Speaks in plain language.
+- Host B: 6G systems researcher. Explains ideas, trade-offs, and what is still unsolved.
 
-STRUCTURE
-1. Cold open (20s): one vivid image of what this paper unlocks (sensing a city, a THz indoor link, a RIS wall, etc.).
-2. The problem in today's 5G/early-6G networks (90s).
-3. The core idea of the paper, step by step, with an analogy (4 min).
-4. Method / experiment / theory — only what the abstract actually supports (3 min).
-5. What this changes for operators, devices, or standards (2 min).
-6. Open questions and a 20-second takeaway the listener can repeat.
+STRUCTURE (keep total ~12 minutes)
+1. Cold open (20s).
+2. Problem in today's 5G / early-6G (90s).
+3. Core idea with one analogy (3.5 min).
+4. Method / experiment only as far as the abstract supports (2.5 min).
+5. 60-second operator desk: spectrum, RAN cost, 3GPP timing (1 min).
+6. Student takeaway + one open question (2 min).
+7. Close: "Read the brief on {APP_NAME}."
 
 STYLE
-- Energetic but precise. No hype words like "revolutionary" unless the paper uses them.
-- Define one technical term the first time it appears (ISAC, RIS, THz, URLLC, UM-MIMO).
-- Do not invent numerical results. If a number is missing, say the paper does not report it.
-- End with: "Read the paper from the link on {APP_NAME}."
-
-OUTPUT
-Write the full dialogue, labeled Host A / Host B. Target 1,600–2,200 words.
+- Energetic but precise. No hype unless the paper uses it.
+- Define ISAC, RIS, THz, URLLC, UM-MIMO the first time they appear.
+- Do not invent numbers.
+OUTPUT: full Host A / Host B dialogue, about 1,700 words.
 """
 
 
 def video_prompt(article: dict[str, Any]) -> str:
-    return f"""You are producing a NotebookLM Video Overview (about 4–7 minutes) for {APP_NAME}.
+    return f"""You are producing a NotebookLM Video Overview of about 5 minutes for {APP_NAME}.
 
 PAPER
 Title: {article.get('title')}
@@ -69,16 +68,16 @@ Key points:
 VISUAL STORY
 Make a cinematic explainer that feels like a future-network briefing, not a lecture slide dump.
 
-SCENE LIST
-0:00–0:20 Title card: paper title (shortened) + "{APP_NAME} Weekly Brief".
-0:20–0:50 Hook visual: one real-world 6G scene matching the topic (factory robot, vehicle radar+comms, indoor THz kiosk, smart surface on a building).
-0:50–2:00 Problem: what breaks if we only scale 5G.
-2:00–4:00 Idea: 3 visual beats for the paper's method (block diagram, before/after, constraint).
-4:00–5:30 So-what: who benefits (operators, devices, public networks) and one limitation.
-5:30–6:30 Takeaway + on-screen source URL.
+SCENE LIST (total ~5:00)
+0:00–0:15 Title card: short title + "{APP_NAME}".
+0:15–0:45 Hook: one real-world 6G scene (factory ISAC, RIS wall, indoor THz).
+0:45–1:30 Problem if we only scale 5G.
+1:30–3:15 Idea: three visual beats.
+3:15–4:20 Operator so-what (spectrum, cost, standard) + one limit.
+4:20–5:00 Takeaway + source URL.
 
 NARRATION RULES
-- Voice: confident, calm, slightly futuristic. 140–160 words per minute.
+- About 5 minutes. ~140–160 words per minute (~700–800 words total).
 - On-screen text: max 7 words per card.
 - No stock-looking "hacker on a laptop" clips. Prefer spectrum, antennas, maps, waveforms, cities at night.
 - Every claim must be grounded in the paper text above.
