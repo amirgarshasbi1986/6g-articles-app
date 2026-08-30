@@ -189,14 +189,8 @@ def load_media(kind: str, week: str) -> tuple[list[dict], str]:
     if not items:
         media_week = "main"
         items = load_json(os.path.join(BASE_DIR, folder, "main", filename), [])
-    if not items:
-        items = load_json(os.path.join(BASE_DIR, filename), [])
-        for item in items:
-            item.setdefault("id", article_slug(item.get("title", kind), item.get("link", "")))
-            item.setdefault("summary_short", item.get("summary", ""))
-            item.setdefault("summary_long", item.get("summary", ""))
-            item.setdefault("video_path", "")
-            item.setdefault("path", "")
+    if not isinstance(items, list):
+        items = []
     plays = {}
     if kind == "video":
         plays = db_call(lambda: {vp.video_id: vp.play_count for vp in db_session.query(VideoPlay).all()}, {}) or {}
