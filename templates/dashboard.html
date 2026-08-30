@@ -1,284 +1,133 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>6G Workgroup MCI - Dashboard</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-  
-  <!-- Favicon – shows logo in browser tab -->
-  <link rel="icon" type="image/png" href="{{ url_for('static', filename='logo.png') }}" sizes="32x32">
-  <link rel="apple-touch-icon" href="{{ url_for('static', filename='logo.png') }}">
-
-  <style>
-    /* Full-screen hero slider */
-    .hero-carousel .carousel-item {
-      height: 100vh;
-      min-height: 600px;
-      background: no-repeat center center/cover;
-      position: relative;
-    }
-    .hero-carousel .carousel-caption {
-      bottom: 25%;
-      text-align: center;
-      color: white;
-      text-shadow: 2px 2px 8px rgba(0,0,0,0.8);
-    }
-    .hero-carousel .carousel-caption h1 {
-      font-size: 4rem;
-      font-weight: bold;
-      margin-bottom: 1rem;
-    }
-    .hero-carousel .carousel-caption p {
-      font-size: 1.6rem;
-      margin-bottom: 2rem;
-    }
-    .hero-carousel .btn {
-      font-size: 1.3rem;
-      padding: 12px 40px;
-    }
-
-    /* Fixed top navigation */
-    .navbar {
-      transition: all 0.3s ease;
-    }
-    .navbar.scrolled {
-      background-color: rgba(0, 0, 0, 0.9) !important;
-      backdrop-filter: blur(10px);
-    }
-    .navbar-brand img {
-      height: 80px;
-    }
-
-    /* Responsive adjustments */
-    @media (max-width: 768px) {
-      .hero-carousel .carousel-caption h1 { font-size: 2.8rem; }
-      .hero-carousel .carousel-caption p { font-size: 1.3rem; }
-    }
-  </style>
-</head>
-<body>
-
-  <!-- Fixed Top Navigation Bar -->
-  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
-    <div class="container">
-      <a class="navbar-brand" href="/">
-        <img src="{{ url_for('static', filename='logo.png') }}" alt="6G Workgroup MCI Logo"> <!-- Add your logo -->
-      </a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse" id="navbarNav">
-        <ul class="navbar-nav ms-auto">
-          <li class="nav-item"><a class="nav-link active" href="/">Home</a></li>
-          <li class="nav-item"><a class="nav-link" href="/articles">Articles</a></li>
-          <li class="nav-item"><a class="nav-link" href="/videos">Videos</a></li>
-          <li class="nav-item"><a class="nav-link" href="/podcasts">Podcasts</a></li>
-          <li class="nav-item"><a class="nav-link" href="/about">About</a></li>
-        </ul>
-      </div>
-    </div>
-  </nav>
-
-  <!-- Full-Screen Hero Slider -->
-  <div id="heroCarousel" class="carousel slide hero-carousel" data-bs-ride="carousel" data-bs-interval="7000">
-    <div class="carousel-indicators">
-      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"></button>
-      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"></button>
-      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"></button>
-    </div>
-
-    <div class="carousel-inner">
-      <!-- Slide 1: Articles -->
-      <div class="carousel-item active" style="background-image: url('{{ url_for('static', filename='hero-articles.jpg') }}');">
-        <div class="carousel-caption">
-          <h1>Latest 6G Research Articles</h1>
-          <p>Explore cutting-edge papers on 6G technologies, AI-native networks, and more.</p>
-          <a href="/articles" class="btn btn-primary btn-lg">Read Articles</a>
-        </div>
-      </div>
-
-      <!-- Slide 2: Videos -->
-      <div class="carousel-item" style="background-image: url('{{ url_for('static', filename='hero-videos.jpg') }}');">
-        <div class="carousel-caption">
-          <h1>6G Explainer Videos</h1>
-          <p>Watch expert talks and demonstrations on future wireless systems.</p>
-          <a href="/videos" class="btn btn-primary btn-lg">Watch Videos</a>
-        </div>
-      </div>
-
-      <!-- Slide 3: Podcasts -->
-      <div class="carousel-item" style="background-image: url('{{ url_for('static', filename='hero-podcasts.jpg') }}');">
-        <div class="carousel-caption">
-          <h1>6G Podcasts & Discussions</h1>
-          <p>Listen to in-depth conversations with leading researchers.</p>
-          <a href="/podcasts" class="btn btn-primary btn-lg">Listen Now</a>
-        </div>
-      </div>
-    </div>
-
-    <!-- Controls -->
-    <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
-      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-      <span class="visually-hidden">Previous</span>
-    </button>
-    <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
-      <span class="carousel-control-next-icon" aria-hidden="true"></span>
-      <span class="visually-hidden">Next</span>
-    </button>
+{% extends "base.html" %}
+{% block title %}{{ app_name }} — 6G weekly signal{% endblock %}
+{% block body_class %}home{% endblock %}
+{% block main_class %}{% endblock %}
+{% block hero %}
+<div id="heroCarousel" class="carousel slide hero-carousel" data-bs-ride="carousel" data-bs-interval="7000">
+  <div class="carousel-indicators">
+    <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" aria-label="Articles"></button>
+    <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" aria-label="Videos"></button>
+    <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2" aria-label="Podcasts"></button>
   </div>
- 
+  <div class="carousel-inner">
+    <div class="carousel-item active" style="background-image: url('{{ url_for('static', filename='hero-articles.jpg') }}');">
+      <div class="carousel-caption">
+        <p class="section-kicker">Week {{ selected_week }}</p>
+        <h1 class="hero-title">The 6G research brief</h1>
+        <p>Five papers, ranked for topic fit, ideas, and freshness — then two of them turned into explainers.</p>
+        <a href="/articles" class="btn btn-primary btn-lg">Read this week's five</a>
+      </div>
+    </div>
+    <div class="carousel-item" style="background-image: url('{{ url_for('static', filename='hero-videos.jpg') }}');">
+      <div class="carousel-caption">
+        <h1 class="hero-title">See the idea, not just the PDF</h1>
+        <p>NotebookLM video briefs for the two most teachable papers of the week.</p>
+        <a href="/videos" class="btn btn-primary btn-lg">Watch videos</a>
+      </div>
+    </div>
+    <div class="carousel-item" style="background-image: url('{{ url_for('static', filename='hero-podcasts.jpg') }}');">
+      <div class="carousel-caption">
+        <h1 class="hero-title">Listen on the way to the lab</h1>
+        <p>Hosted walkthroughs of methods, limits, and why the work matters for IMT-2030.</p>
+        <a href="/podcasts" class="btn btn-primary btn-lg">Listen now</a>
+      </div>
+    </div>
+  </div>
+  <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+  </button>
+</div>
+{% endblock %}
 
-  <div class="container mt-5">
-    <!-- Videos Section -->
-    <div class="row mb-5">
-      <div class="col-12">
-        <h2>Videos</h2>
-        {% for video in videos %}
-          <div class="row mb-4">
-            <div class="col-12">
-              <div class="card">
-                <div class="card-body d-flex flex-column align-items-center">
-                  <h5 class="card-title">{{ video.title }}</h5>
-                  <p class="card-text">{{ video.summary }}</p>
-                  <div class="video-container">
-                    <video controls onplay="incrementPlay('video', '{{ video.id }}')">
-                      <source src="/videos/{{ video_week }}/{{ video.video_path }}" type="video/mp4">
-                      Your browser does not support the video tag.
-                    </video>
-                  </div>
-                  <div class="d-flex align-items-center mt-2 justify-content-center">
-                    <span class="me-3"><i class="fas fa-play text-success fa-xs"></i> {{ video.play_count }}</span>
-                    <a href="/videos/{{ video_week }}/{{ video.id }}" class="btn btn-primary me-2">Read Article</a> <!-- Internal detail -->
-                    <button class="like-btn btn btn-outline-primary me-2" data-type="video" data-id="{{ video.id }}">
-                      <i class="{{ 'fas' if video.user_liked else 'far' }} fa-thumbs-up"></i> <span class="like-count">{{ video.likes }}</span>
-                    </button>
-                  </div>
-                </div>
+{% block content %}
+<div class="container page-main">
+  <section class="mb-5">
+    <p class="section-kicker">This week</p>
+    <div class="d-flex justify-content-between align-items-end flex-wrap gap-2 mb-3">
+      <h2>Top 5 papers</h2>
+      <a href="/articles">All articles →</a>
+    </div>
+    <div class="row g-4">
+      {% for article in articles %}
+      <div class="col-md-6 col-xl-4">
+        {% include "partials/article_card.html" %}
+      </div>
+      {% else %}
+      <div class="col-12"><div class="empty-state">No articles for this week yet. Run the Sunday pipeline.</div></div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="mb-5">
+    <p class="section-kicker">Map of the field</p>
+    <h2 class="mb-3">Topics</h2>
+    <div class="row g-3">
+      {% for topic in topic_cards %}
+      <div class="col-6 col-md-4 col-lg-3">
+        <a class="card h-100 p-3 d-block" href="/topics/{{ topic.slug }}">
+          <div class="topic-chip">{{ topic.count }} papers</div>
+          <h3 class="h5 mt-2 mb-0">{{ topic.label }}</h3>
+        </a>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="mb-5">
+    <div class="d-flex justify-content-between align-items-end flex-wrap gap-2 mb-3">
+      <div>
+        <p class="section-kicker mb-1">Studio</p>
+        <h2>Videos & podcasts</h2>
+      </div>
+      <a href="/studio">Open NotebookLM studio →</a>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-7">
+        {% if videos %}
+          {% for video in videos %}
+          <div class="card mb-4">
+            <div class="card-body">
+              <h3 class="h5">{{ video.title }}</h3>
+              <p class="card-text">{{ video.summary_short or video.summary }}</p>
+              {% if video.video_path %}
+              <div class="video-container mb-3">
+                <video controls onplay="incrementPlay('video', '{{ video.id }}')">
+                  <source src="/videos/{{ video_week }}/{{ video.video_path }}" type="video/mp4">
+                </video>
               </div>
+              {% endif %}
+              <a class="btn btn-primary" href="/videos/{{ video_week }}/{{ video.id }}">Open episode</a>
             </div>
           </div>
-        {% endfor %}
+          {% endfor %}
+        {% else %}
+          <div class="empty-state">Upload the two NotebookLM videos to <code>videos/&lt;week&gt;/</code> after Sunday's run.</div>
+        {% endif %}
       </div>
-    </div>
-
-    <!-- Podcasts Section -->
-    <div class="row mb-4">
-      <div class="col-12">
-        <h2>Podcasts</h2>
-        <div class="row">
+      <div class="col-lg-5">
+        {% if podcasts %}
           {% for podcast in podcasts %}
-            <div class="col-md-6 mb-3">
-              <div class="card">
-                <div class="card-body">
-                  <h5 class="card-title">{{ podcast.title }}</h5>
-                  <p class="card-text">{{ podcast.summary }}</p>
-                  <audio controls class="w-100" onplay="incrementPlay('podcast', '{{ podcast.id }}')">
-                    <source src="/podcasts/{{ podcast_week }}/{{ podcast.path }}" type="audio/mpeg">
-                    Your browser does not support the audio tag.
-                  </audio>
-                  <div class="d-flex align-items-center mt-2 justify-content-center">
-                    <span class="me-3"><i class="fas fa-play text-success fa-xs"></i> {{ podcast.play_count }}</span>
-                    <a href="/podcasts/{{ podcast_week }}/{{ podcast.id }}" class="btn btn-primary me-2">Read Article</a> <!-- Internal detail -->
-                    <button class="like-btn btn btn-outline-primary me-2" data-type="podcast" data-id="{{ podcast.id }}">
-                      <i class="{{ 'fas' if podcast.user_liked else 'far' }} fa-thumbs-up"></i> <span class="like-count">{{ podcast.likes }}</span>
-                    </button>
-                  </div>
-                </div>
-              </div>
+          <div class="card mb-4">
+            <div class="card-body">
+              <h3 class="h5">{{ podcast.title }}</h3>
+              <p class="card-text">{{ podcast.summary_short or podcast.summary }}</p>
+              {% if podcast.path %}
+              <audio controls class="mb-3" onplay="incrementPlay('podcast', '{{ podcast.id }}')">
+                <source src="/podcasts/{{ podcast_week }}/{{ podcast.path }}" type="audio/mpeg">
+              </audio>
+              {% endif %}
+              <a class="btn btn-primary" href="/podcasts/{{ podcast_week }}/{{ podcast.id }}">Open episode</a>
             </div>
+          </div>
           {% endfor %}
-        </div>
+        {% else %}
+          <div class="empty-state">No podcasts yet. Use Studio prompts, then drop mp3 files into <code>podcasts/&lt;week&gt;/</code>.</div>
+        {% endif %}
       </div>
     </div>
-
-    <!-- Articles Section -->
-    <div class="row">
-      <div class="col-12">
-        <h2>Articles</h2>
-        <div class="row">
-          {% for article in articles %}
-            <div class="col-md-3 mb-3">
-              <div class="card h-100">
-                <div class="card-body d-flex flex-column justify-content-between">
-                  <div>
-                    <h5 class="card-title">{{ article.title }}</h5>
-                    <p class="card-text">{{ article.summary[:150] }}...</p>
-                  </div>
-                  <div class="mt-auto text-end">
-                    <a href="{{ article.link }}" target="_blank" class="btn btn-primary" onclick="incrementArticleClick(event, {{ article.title | tojson }}, this.href)">Read Article</a>
-                    <div class="d-flex align-items-center mt-2 justify-content-end">
-                      <span class="me-3"><i class="fas fa-eye text-info fa-xs"></i> <span class="click-count">{{ article.click_count }}</span></span>
-                      <button class="like-btn btn btn-outline-primary me-2" data-type="article" data-id="{{ article.title }}">
-                        <i class="{{ 'fas' if article.user_liked else 'far' }} fa-thumbs-up"></i> <span class="like-count">{{ article.likes }}</span>
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          {% endfor %}
-        </div>
-      </div>
-    </div>
-    <footer class="text-center py-4 bg-dark text-white mt-5">
-    <p>Total Site Views: {{ total_views }}</p>
-    </footer>
-  </div>
-
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script>
-	      // Navbar scroll effect
-    window.addEventListener('scroll', () => {
-      const navbar = document.querySelector('.navbar');
-      if (window.scrollY > 100) {
-        navbar.classList.add('scrolled');
-      } else {
-        navbar.classList.remove('scrolled');
-      }
-    });
-
-    function incrementPlay(type, id) {
-      fetch('/api/increment_play', {
-        method: 'POST',
-        headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({type: type, id: id})
-      }).then(r => r.json()).then(data => console.log('Play updated:', data.count));
-    }
-
-    function incrementArticleClick(event, title, url) {
-      event.preventDefault();
-      fetch('/api/increment_article_click', {
-        method: 'POST',
-        headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({title: title})
-      }).then(r => r.json()).then(data => {
-        event.target.closest('.mt-auto').querySelector('.click-count').textContent = data.count;
-        window.open(url, '_blank');
-      }).catch(err => {
-        console.error('Error:', err);
-        window.open(url, '_blank');
-      });
-    }
-
-    document.addEventListener('click', e => {
-      if (e.target.closest('.like-btn')) {
-        const btn = e.target.closest('.like-btn');
-        const type = btn.dataset.type;
-        const id = btn.dataset.id;
-        fetch('/api/toggle_like', {
-          method: 'POST',
-          headers: {'Content-Type': 'application/json'},
-          body: JSON.stringify({type: type, id: id})
-        }).then(r => r.json()).then(data => {
-          btn.querySelector('i').classList.toggle('fas', data.liked);
-          btn.querySelector('i').classList.toggle('far', !data.liked);
-          btn.querySelector('.like-count').textContent = data.total;
-        });
-      }
-    });
-  </script>
-</body>
-</html>
+  </section>
+</div>
+{% endblock %}

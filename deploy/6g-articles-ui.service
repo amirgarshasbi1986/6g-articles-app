@@ -1,0 +1,14 @@
+[Unit]
+Description=6G Workgroup MCI website
+After=network.target
+
+[Service]
+User=ubuntu
+WorkingDirectory=/home/ubuntu/6g-articles-app
+Environment=PYTHONPATH=/home/ubuntu/6g-articles-app
+EnvironmentFile=-/home/ubuntu/6g-articles-app/.env
+ExecStart=/home/ubuntu/6g-articles-app/.venv/bin/gunicorn --bind 127.0.0.1:3000 --workers 2 ui:app
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

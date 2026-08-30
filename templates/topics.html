@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Topics — {{ app_name }}{% endblock %}
+{% block hero %}
+<div class="page-banner">
+  <div class="container">
+    <p class="section-kicker">Taxonomy</p>
+    <h1>6G topic map</h1>
+  </div>
+</div>
+{% endblock %}
+{% block content %}
+<p class="lead text-muted-2">Papers are tagged from titles and abstracts: THz, ISAC, RIS, AI-native, quantum, standards, and more.</p>
+<div class="row g-3">
+  {% for topic in topic_cards %}
+  <div class="col-md-4 col-lg-3">
+    <a class="card h-100 p-4 d-block" href="/topics/{{ topic.slug }}">
+      <div class="score-pill mb-2">{{ topic.count }}</div>
+      <h2 class="h5 mb-0">{{ topic.label }}</h2>
+    </a>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,71 +1,143 @@
+"""Free summarization: Ollama Llama first, extractive fallback if Ollama is down."""
+from __future__ import annotations
+
 import json
 import logging
 import re
-from ollama import Client
-from tenacity import retry, stop_after_attempt, wait_exponential, retry_if_exception_type
+from typing import Any
 
-logging.basicConfig(level=logging.INFO)
+from tenacity import retry, retry_if_exception_type, stop_after_attempt, wait_exponential
+
+from backend.config import OLLAMA_HOST, OLLAMA_MODEL
+from backend.textutil import safe_str, sentence_split
+
 logger = logging.getLogger(__name__)
 
-client = Client(host='http://127.0.0.1:11434')
+_ollama_client = None
 
-@retry(stop=stop_after_attempt(3), wait=wait_exponential(multiplier=1, min=4, max=10), retry=retry_if_exception_type(Exception))
-def generate_summary(text):
-    """
-    Generate a summary and key points for the given text using Ollama's llama3.2 model.
-    Returns a JSON object with 'summary' (200-250 characters) and 'key_points' (list of 3-5 points).
-    """
-    if not text or len(text.strip()) < 50:
-        logger.warning("Input text is too short or empty, returning default response")
-        return {"summary": "No valid text provided for summarization.", "key_points": []}
+
+def _get_ollama():
+    global _ollama_client
+    if _ollama_client is not None:
+        return _ollama_client
+    try:
+        from ollama import Client
+        _ollama_client = Client(host=OLLAMA_HOST)
+        return _ollama_client
+    except Exception as exc:
+        logger.warning("Ollama client unavailable: %s", exc)
+        return None
+
+
+def ollama_available() -> bool:
+    client = _get_ollama()
+    if client is None:
+        return False
+    try:
+        client.list()
+        return True
+    except Exception:
+        return False
+
+
+def extractive_summary(text: str) -> dict[str, Any]:
+    """Zero-cost fallback: rank sentences by 6G keyword density."""
+    text = safe_str(text)
+    if len(text) < 50:
+        return {"summary": "No valid abstract was available for summarization.", "key_points": [], "method": "extractive"}
+
+    keywords = (
+        "6g", "terahertz", "thz", "mimo", "ris", "isac", "latency", "ai",
+        "network", "spectrum", "beamforming", "quantum", "edge", "sensing",
+        "throughput", "urllc", "security",
+    )
+    sentences = sentence_split(text)
+    if not sentences:
+        summary = text[:240].rsplit(" ", 1)[0] + "…" if len(text) > 240 else text
+        return {"summary": summary, "key_points": [summary], "method": "extractive"}
+
+    ranked = []
+    for sentence in sentences:
+        low = sentence.lower()
+        score = sum(2 if kw in low else 0 for kw in keywords) + min(len(sentence) / 80, 3)
+        ranked.append((score, sentence))
+    ranked.sort(key=lambda item: item[0], reverse=True)
+
+    summary_parts = []
+    for _, sentence in ranked:
+        if len(" ".join(summary_parts)) > 280:
+            break
+        summary_parts.append(sentence)
+    summary = " ".join(summary_parts)[:320].strip()
+    key_points = [s.rstrip(".") for _, s in ranked[:4]]
+    return {"summary": summary, "key_points": key_points, "method": "extractive"}
+
+
+def _parse_llm_json(response_text: str) -> dict[str, Any] | None:
+    match = re.search(r"\{.*\}", response_text, re.DOTALL)
+    if not match:
+        return None
+    raw = match.group(0)
+    try:
+        return json.loads(raw)
+    except json.JSONDecodeError:
+        raw = re.sub(r",\s*}", "}", raw)
+        raw = re.sub(r",\s*]", "]", raw)
+        try:
+            return json.loads(raw)
+        except json.JSONDecodeError:
+            return None
+
+
+@retry(stop=stop_after_attempt(2), wait=wait_exponential(multiplier=1, min=2, max=8),
+       retry=retry_if_exception_type(Exception))
+def _llama_summary(text: str) -> dict[str, Any]:
+    client = _get_ollama()
+    if client is None:
+        raise RuntimeError("Ollama client missing")
 
     prompt = (
-        "Summarize the following text in 200-250 characters, providing a detailed explanation of the article's content, key findings, or contributions. "
-        "Avoid repeating the title or creating a vague summary. "
-        "Return only a JSON object with 'summary' and 'key_points' fields (3-5 key points, brief and relevant). "
-        f"Text: {text[:10000]}\n\n"
-        "Example:\n"
-        '{"summary": "This article explores D-band (110-170 GHz) for 6G, highlighting high bandwidths and low absorption. It reviews hardware integration and outlines challenges and solutions for 6G systems.", '
-        '"key_points": ["High bandwidth in D-band", "Low atmospheric absorption", "Hardware integration challenges"]}'
+        "You are an editor for a 6G research newsroom. Summarize the paper abstract for a mixed audience "
+        "of engineers and curious readers. Return ONLY valid JSON with keys:\n"
+        '  "summary": 2-3 sentences, 280-420 characters, concrete (methods, results, why it matters for 6G)\n'
+        '  "key_points": array of 3 to 5 short bullets\n'
+        "Do not repeat the title. Do not invent numbers that are not in the text.\n\n"
+        f"Abstract:\n{text[:8000]}"
     )
+    response = client.chat(
+        model=OLLAMA_MODEL,
+        messages=[{"role": "user", "content": prompt}],
+        options={"temperature": 0.35, "num_predict": 500},
+    )
+    content = response["message"]["content"].strip()
+    parsed = _parse_llm_json(content)
+    if not parsed or not parsed.get("summary"):
+        raise ValueError(f"Llama returned non-JSON: {content[:200]}")
+    summary = safe_str(parsed.get("summary"))
+    key_points = parsed.get("key_points") or []
+    if isinstance(key_points, str):
+        key_points = [key_points]
+    key_points = [safe_str(p) for p in key_points if safe_str(p)][:5]
+    if len(key_points) < 3:
+        extra = extractive_summary(text)["key_points"]
+        for point in extra:
+            if point not in key_points:
+                key_points.append(point)
+            if len(key_points) >= 3:
+                break
+    return {"summary": summary, "key_points": key_points, "method": f"ollama:{OLLAMA_MODEL}"}
 
+
+def generate_summary(text: str) -> dict[str, Any]:
+    """Generate a summary. Never raises: falls back to extractive ranking."""
+    text = safe_str(text)
+    if len(text) < 50:
+        return {"summary": "No valid text provided for summarization.", "key_points": [], "method": "none"}
+    if not ollama_available():
+        logger.info("Ollama not reachable; using extractive summary")
+        return extractive_summary(text)
     try:
-        response = client.chat(
-            model='llama3.2',
-            messages=[{'role': 'user', 'content': prompt}],
-            options={'temperature': 0.5, 'max_tokens': 500}
-        )
-        response_text = response['message']['content'].strip()
-        logger.info(f"Ollama raw response: {response_text}")
-
-        # Extract JSON using regex
-        json_match = re.search(r'\{.*?\}', response_text, re.DOTALL)
-        if not json_match:
-            logger.error(f"No valid JSON found in response: {response_text}")
-            return {"summary": "Error generating summary.", "key_points": []}
-
-        json_text = json_match.group(0)
-        result = json.loads(json_text)
-        summary = result.get('summary', '')
-        key_points = result.get('key_points', [])
-
-        # Validate summary length
-        if len(summary) < 200 or len(summary) > 250:
-            logger.warning(f"Summary length {len(summary)} is outside 200-250 range, truncating/extending")
-            summary = (summary[:247] + '...') if len(summary) > 250 else summary
-            summary = summary.ljust(200, ' ') if len(summary) < 200 else summary
-
-        # Validate key points
-        if not key_points or len(key_points) < 3:
-            logger.warning("Insufficient key points, adding default")
-            key_points = key_points or ["No key points provided"]
-            key_points.extend(["Generic point"] * (3 - len(key_points)))
-
-        logger.info(f"Generated summary: {summary[:100]}... Key points: {key_points}")
-        return {"summary": summary, "key_points": key_points[:5]}
-    except json.JSONDecodeError as e:
-        logger.error(f"Failed to parse JSON: {e}, JSON text: {json_text}")
-        return {"summary": "Error generating summary.", "key_points": []}
-    except Exception as e:
-        logger.error(f"Ollama error: {e}, Response: {response_text}")
-        return {"summary": "Error generating summary.", "key_points": []}
+        return _llama_summary(text)
+    except Exception as exc:
+        logger.warning("Llama summarization failed (%s); using extractive fallback", exc)
+        return extractive_summary(text)

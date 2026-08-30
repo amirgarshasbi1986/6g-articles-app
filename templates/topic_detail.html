@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}{{ topic.label }} — {{ app_name }}{% endblock %}
+{% block hero %}
+<div class="page-banner">
+  <div class="container">
+    <p class="section-kicker">Topic</p>
+    <h1>{{ topic.label }}</h1>
+  </div>
+</div>
+{% endblock %}
+{% block content %}
+<div class="row g-4">
+  {% for article in articles %}
+  <div class="col-md-6">
+    {% set selected_week = article.week %}
+    {% include "partials/article_card.html" %}
+  </div>
+  {% else %}
+  <div class="col-12"><div class="empty-state">No tagged papers yet. They appear after the Sunday job.</div></div>
+  {% endfor %}
+</div>
+{% endblock %}

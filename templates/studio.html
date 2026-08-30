@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Studio — {{ app_name }}{% endblock %}
+{% block hero %}
+<div class="page-banner">
+  <div class="container">
+    <p class="section-kicker">Manual media step</p>
+    <h1>NotebookLM studio</h1>
+  </div>
+</div>
+{% endblock %}
+{% block content %}
+<p class="lead text-muted-2">{{ studio.notebooklm_howto }}</p>
+{% if weeks %}
+<form class="mb-4" method="get">
+  <label class="form-label">Week</label>
+  <select name="week" class="form-select w-auto d-inline-block" onchange="this.form.submit()">
+    {% for week in weeks %}
+      <option value="{{ week }}" {% if week == selected_week %}selected{% endif %}>{{ week }}</option>
+    {% endfor %}
+  </select>
+</form>
+{% endif %}
+
+{% for item in studio.get('items', []) %}
+<div class="card p-4 mb-4">
+  <div class="d-flex justify-content-between flex-wrap gap-2">
+    <h2 class="h4 mb-1">{{ item.rank }}. {{ item.title }}</h2>
+    <span class="score-pill">studio pick</span>
+  </div>
+  <p class="text-muted-2">{{ item.authors }}</p>
+  <p>{{ item.summary }}</p>
+  {% if item.link %}<p><a href="{{ item.link }}" target="_blank" rel="noopener">Open paper</a></p>{% endif %}
+
+  <h3 class="h5 mt-3">Podcast prompt</h3>
+  <button class="btn btn-outline-primary btn-sm mb-2" data-copy="#podcast-{{ loop.index }}">Copy prompt</button>
+  <pre class="prompt-box" id="podcast-{{ loop.index }}">{{ item.notebooklm_podcast_prompt }}</pre>
+
+  <h3 class="h5 mt-4">Video prompt</h3>
+  <button class="btn btn-outline-primary btn-sm mb-2" data-copy="#video-{{ loop.index }}">Copy prompt</button>
+  <pre class="prompt-box" id="video-{{ loop.index }}">{{ item.notebooklm_video_prompt }}</pre>
+
+  <h3 class="h5 mt-4">Upload checklist</h3>
+  <pre class="prompt-box">{{ item.upload_checklist }}</pre>
+</div>
+{% else %}
+<div class="empty-state">Run <code>python -m backend.app</code> on Sunday to generate two studio briefs.</div>
+{% endfor %}
+{% endblock %}

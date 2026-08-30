@@ -1,0 +1,29 @@
+<div class="card h-100">
+  <div class="card-body d-flex flex-column">
+    <div class="d-flex justify-content-between gap-2 mb-2">
+      <div>
+        {% for label in article.topic_labels[:2] %}
+          <span class="topic-chip">{{ label }}</span>
+        {% endfor %}
+      </div>
+      {% if article.relevance_score %}
+        <span class="score-pill">{{ '%.0f'|format(article.relevance_score) }}</span>
+      {% endif %}
+    </div>
+    <h3 class="card-title">{{ article.title }}</h3>
+    <p class="card-text small mb-2">{{ article.authors }}</p>
+    <p class="card-text">{{ (article.summary or '')[:180] }}{% if article.summary and article.summary|length > 180 %}…{% endif %}</p>
+    <div class="mt-auto d-flex flex-wrap align-items-center gap-2 article-actions">
+      <a class="btn btn-primary" href="/articles/{{ selected_week }}/{{ article.slug }}">Brief</a>
+      {% if article.link %}
+      <a class="btn btn-outline-primary" href="{{ article.link }}" target="_blank" rel="noopener"
+         onclick="incrementArticleClick(event, {{ article.title | tojson }}, this.href)">Paper</a>
+      {% endif %}
+      <span class="small text-muted-2"><i class="fas fa-eye"></i> <span class="click-count">{{ article.click_count or 0 }}</span></span>
+      <button class="like-btn btn btn-outline-primary btn-sm" data-type="article" data-id="{{ article.title }}">
+        <i class="{{ 'fas' if article.user_liked else 'far' }} fa-thumbs-up"></i>
+        <span class="like-count">{{ article.likes or 0 }}</span>
+      </button>
+    </div>
+  </div>
+</div>
