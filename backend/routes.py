@@ -1,15 +1,14 @@
 """HTTP API for health checks, weekly trigger, and article JSON."""
 from __future__ import annotations
 
-import os
 from functools import wraps
 
 from flask import Blueprint, jsonify, request, send_file
 
 from backend.config import ROOT_DIR, TRIGGER_TOKEN
-from backend.db import engine
 from backend.models import Article
 from backend.pipeline import run_weekly_job
+from backend.status import snapshot
 from backend.textutil import iso_week
 
 api = Blueprint("api", __name__, url_prefix="/api")
@@ -32,15 +31,9 @@ def health_api():
 
 
 def health():
-    try:
-        with engine.connect() as conn:
-            conn.exec_driver_sql("SELECT 1")
-        db_state = "connected"
-        code = 200
-    except Exception as exc:
-        db_state = f"disconnected: {exc}"
-        code = 200  # site can still serve JSON files
-    return jsonify({"status": "ok", "db": db_state, "week": iso_week()}), code
+    snap = snapshot()
+    # Website still serves JSON if the DB is down.
+    return jsonify(snap), 200
 
 
 @api.route("/trigger-search", methods=["POST"])

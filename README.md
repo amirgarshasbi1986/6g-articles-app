@@ -40,6 +40,7 @@ python -m backend.app --from-json backend/articles_week_2025-50.json --week 2026
 
 ## Docs
 
+- [Troubleshoot (Llama, website, DB)](troubleshoot.md)
 - [Deploy, domain, VPS](docs/DEPLOYMENT.md)
 - [NotebookLM (private studio)](docs/NOTEBOOKLM.md)
 - [Product notes](docs/PRODUCT.md)

@@ -21,6 +21,12 @@ bash deploy/bootstrap_vm.sh
 
 Then open **http://192.168.172.140:3000** (gunicorn binds `0.0.0.0:3000`). Health: `/health`.
 
+To check Llama and every other service: see [troubleshoot.md](../troubleshoot.md). Short form on the VM:
+
+```bash
+cd /home/amir/projects/6g_weekly && source .venv/bin/activate && PYTHONPATH=. python -m backend.check --live
+```
+
 ### Open from the HOST (the machine that runs the VM)
 
 This cloud agent sits on another network (`172.30.0.2`) and **cannot SSH into 192.168.172.140**. You must run `bootstrap_vm.sh` *inside* the guest, then:

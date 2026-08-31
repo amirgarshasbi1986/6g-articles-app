@@ -15,6 +15,7 @@ class FlaskAppTests(unittest.TestCase):
         response = self.client.get("/health")
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.get_json()["status"], "ok")
+        self.assertIn("ollama", response.get_json())
 
     def test_home_renders(self):
         response = self.client.get("/")
