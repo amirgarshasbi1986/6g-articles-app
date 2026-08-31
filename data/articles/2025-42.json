@@ -1,0 +1,212 @@
+[
+  {
+    "id": 84,
+    "title": "Cognitive Radio for Asymmetric Cellular Downlink with Multi-User MIMO",
+    "authors": "Omer Gokalp Serbetci, Lei Chu, Andreas F. Molisch",
+    "publish_date": "2025-10-10",
+    "link": "http://arxiv.org/abs/2510.08937v1",
+    "summary": "This paper investigates cognitive radio (CR) technique in 5G networks, focusing on infrastructure-based systems with multi-beam antennas. It formulates a protocol to determine interference and analyzes probabilities of catastrophic interference an...",
+    "key_points": [
+      "Interference determination protocol",
+      "Catastrophic interference probability analysis",
+      "Missed transmission opportunity probability analysis"
+    ],
+    "week": "2025-42",
+    "created_at": "2025-10-13T12:51:18.222523",
+    "topics": [],
+    "score_breakdown": {
+      "topic": 0.0,
+      "ideas": 0.15,
+      "recency": 0.08,
+      "source": 0.78,
+      "completeness": 0.6
+    },
+    "relevance_score": 19.06,
+    "slug": "cognitive-radio-for-asymmetric-cellular-downlink-with-multi-user-mimo-3355327f",
+    "category": "academic",
+    "summary_fa": "چکیده: این مقاله بررسی می‌کند cognitive radio (CR) technique in نسل پنج networks, focusing on infrastructure-based systems with multi-beam antennas. It formulates a protocol to determine interference and analyzes probabilities of catastrophic interference an...",
+    "key_points_fa": [
+      "چکیده: Interference determination protocol",
+      "چکیده: Catastrophic interference probability analysis",
+      "چکیده: Missed transmission opportunity probability analysis"
+    ],
+    "operator_takeaway_fa": ""
+  },
+  {
+    "id": 83,
+    "title": "Low Complexity Detector for XL-MIMO Uplink: A Cross Splitting Based Information Geometry Approach",
+    "authors": "Wenjun Zhang, An-An Lu, Xiqi Gao",
+    "publish_date": "2025-10-10",
+    "link": "http://arxiv.org/abs/2510.09039v1",
+    "summary": "This paper proposes a novel detector approach called CS-IGA for uplink signal recovery in XL-MIMO systems, reducing computational complexity by factorizing the natural parameter in the a posteriori distribution.",
+    "key_points": [
+      "CS-IGA reduces per iteration complexity",
+      "Seamless integration of discrete constellation constraints",
+      "Achieves comparable BER performance to Bayes optimal AMP and IGA with lower cost",
+      "Establishes CS-IGA as a practical solution for high-throughput signal detection in next generation XL-MIMO systems"
+    ],
+    "week": "2025-42",
+    "created_at": "2025-10-13T12:49:39.494990",
+    "topics": [],
+    "score_breakdown": {
+      "topic": 0.0,
+      "ideas": 0.15,
+      "recency": 0.08,
+      "source": 0.78,
+      "completeness": 0.6
+    },
+    "relevance_score": 19.06,
+    "slug": "low-complexity-detector-for-xl-mimo-uplink-a-cross-splitting-based-information-g-f03de097",
+    "category": "academic",
+    "summary_fa": "چکیده: این مقاله پیشنهاد می‌کند a novel detector approach called CS-IGA for uplink signal recovery in XL-مایمو systems, reducing computational complexity by factorizing the natural parameter in the a posteriori distribution.",
+    "key_points_fa": [
+      "چکیده: CS-IGA reduces per iteration complexity",
+      "چکیده: Seamless integration of discrete constellation constraints",
+      "چکیده: Achieves comparable BER performance to Bayes optimal AMP and IGA with lower cost",
+      "چکیده: Establishes CS-IGA as a practical solution for high-throughput signal detection in next generation XL-مایمو systems"
+    ],
+    "operator_takeaway_fa": ""
+  },
+  {
+    "id": 82,
+    "title": "Energy-Efficient Resource Allocation for PA Distortion-Aware M-MIMO OFDM System",
+    "authors": "Siddarth Marwaha, Pawel Kryszkiewicz, Eduard Jorswieck",
+    "publish_date": "2025-10-10",
+    "link": "http://arxiv.org/abs/2510.09238v1",
+    "summary": "This article proposes a resource allocation framework for massive MIMO networks, optimizing transmit power and antenna usage while accounting for nonlinear Power Amplifier (PA) distortion. The framework avoids explicit transmit power constraints a...",
+    "key_points": [
+      "Joint optimization of transmit power and antennas",
+      "Nonlinear PA distortion accounted for",
+      "Alternating optimization approach used",
+      "Improved EE performance compared to baselines"
+    ],
+    "week": "2025-42",
+    "created_at": "2025-10-13T12:47:48.636290",
+    "topics": [
+      "mimo"
+    ],
+    "score_breakdown": {
+      "topic": 0.12,
+      "ideas": 0.15,
+      "recency": 0.08,
+      "source": 0.78,
+      "completeness": 0.6
+    },
+    "relevance_score": 23.62,
+    "slug": "energy-efficient-resource-allocation-for-pa-distortion-aware-m-mimo-ofdm-system-5f18c19f",
+    "category": "academic",
+    "summary_fa": "چکیده: This article proposes a resource allocation framework for مایمو انبوه networks, optimizing transmit power and antenna usage while accounting for nonlinear Power Amplifier (PA) distortion. The framework avoids explicit transmit power constraints a...",
+    "key_points_fa": [
+      "چکیده: Joint optimization of transmit power and antennas",
+      "چکیده: Nonlinear PA distortion accounted for",
+      "چکیده: Alternating optimization approach used",
+      "چکیده: Improved EE performance compared to baselines"
+    ],
+    "operator_takeaway_fa": ""
+  },
+  {
+    "id": 80,
+    "title": "Site-Specific RIS Deployment in Cellular Networks via Calibrated Ray Tracing",
+    "authors": "Sina Beyraghi, Javad Shabanpour, Giovanni Geraci, Paul Almasan, Angel Lozano",
+    "publish_date": "2025-10-10",
+    "link": "http://arxiv.org/abs/2510.09478v1",
+    "summary": "This article proposes a fully-automated RIS deployment strategy using digital twin simulation, optimizing placement, orientation, and beamforming across 4G, 5G, and 6G frequencies.                    ",
+    "key_points": [
+      "High bandwidth in D-band",
+      "Low atmospheric absorption",
+      "Hardware integration challenges"
+    ],
+    "week": "2025-42",
+    "created_at": "2025-10-13T12:44:26.656954",
+    "topics": [
+      "6g-foundations",
+      "mimo",
+      "ris"
+    ],
+    "score_breakdown": {
+      "topic": 0.44,
+      "ideas": 0.15,
+      "recency": 0.08,
+      "source": 0.78,
+      "completeness": 0.6
+    },
+    "relevance_score": 35.78,
+    "slug": "site-specific-ris-deployment-in-cellular-networks-via-calibrated-ray-tracing-568ff970",
+    "category": "academic",
+    "summary_fa": "چکیده: This article proposes a fully-automated آرآی‌اس deployment strategy using همزاد دیجیتال simulation, optimizing placement, orientation, and شکل‌دهی پرتو across 4G, نسل پنج, and ۶جی frequencies.",
+    "key_points_fa": [
+      "چکیده: High bandwidth in D-band",
+      "چکیده: Low atmospheric absorption",
+      "چکیده: Hardware integration challenges"
+    ],
+    "operator_takeaway_fa": ""
+  },
+  {
+    "id": 77,
+    "title": "Power Cable Radiation: A Novel Approach to Underground Mining Connectivity",
+    "authors": "Siphiwe Shandu, Thabiso Moropa, Alain R. Ndjiongue",
+    "publish_date": "2025-10-10",
+    "link": "http://arxiv.org/abs/2510.09573v1",
+    "summary": "A study investigates contactless power line communications (CPLC) for underground mining by modeling long-wire antennas. The system-level framework accounts for multipath propagation and attenuation, revealing the significance of wire length on ra...",
+    "key_points": [
+      "Wire length affects radiation",
+      "CPLC transmits electromagnetic waves without electrical contact",
+      "Robust, cost-effective solution for mining power infrastructure",
+      "Enhances mobility and reduces maintenance"
+    ],
+    "week": "2025-42",
+    "created_at": "2025-10-13T12:40:09.471052",
+    "topics": [],
+    "score_breakdown": {
+      "topic": 0.0,
+      "ideas": 0.22,
+      "recency": 0.08,
+      "source": 0.78,
+      "completeness": 0.6
+    },
+    "relevance_score": 20.6,
+    "slug": "power-cable-radiation-a-novel-approach-to-underground-mining-connectivity-56790abb",
+    "category": "academic",
+    "summary_fa": "چکیده: A study investigates contactless power line communications (CPLC) for underground mining by modeling long-wire antennas. The system-level framework accounts for multipath propagation and attenuation, revealing the significance of wire length on ra...",
+    "key_points_fa": [
+      "چکیده: Wire length affects radiation",
+      "چکیده: CPLC transmits electromagnetic waves without electrical contact",
+      "چکیده: Robust, cost-effective solution for mining power infrastructure",
+      "چکیده: Enhances mobility and reduces maintenance"
+    ],
+    "operator_takeaway_fa": ""
+  },
+  {
+    "id": 75,
+    "title": "VisPile: A Visual Analytics System for Analyzing Multiple Text Documents With Large Language Models and Knowledge Graphs",
+    "authors": "Adam Coscia, Alex Endert",
+    "publish_date": "2025-10-10",
+    "link": "http://arxiv.org/abs/2510.09605v1",
+    "summary": "Researchers developed VisPile, a visual analytics system that leverages AI technologies to enhance sensemaking in intelligence analysis. The tool integrates large language models and knowledge graphs to assist analysts in grouping documents, summa...",
+    "key_points": [
+      "Visual analytics for intelligence analysis",
+      "AI-powered sensemaking",
+      "LLM and KG integration for document analysis"
+    ],
+    "week": "2025-42",
+    "created_at": "2025-10-13T12:37:24.737592",
+    "topics": [],
+    "score_breakdown": {
+      "topic": 0.0,
+      "ideas": 0.15,
+      "recency": 0.08,
+      "source": 0.78,
+      "completeness": 0.6
+    },
+    "relevance_score": 19.06,
+    "slug": "vispile-a-visual-analytics-system-for-analyzing-multiple-text-documents-with-lar-27fa3f3f",
+    "category": "academic",
+    "summary_fa": "چکیده: Researchers developed VisPile, a visual analytics system that leverages هوش مصنوعی technologies to enhance sensemaking in intelligence analysis. The tool integrates large language models and knowledge graphs to assist analysts in grouping documents, summa...",
+    "key_points_fa": [
+      "چکیده: Visual analytics for intelligence analysis",
+      "چکیده: هوش مصنوعی-powered sensemaking",
+      "چکیده: LLM and KG integration for document analysis"
+    ],
+    "operator_takeaway_fa": ""
+  }
+]

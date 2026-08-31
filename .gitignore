@@ -14,7 +14,7 @@ videos/**/*.webm
 podcasts/**/*.mp3
 podcasts/**/*.wav
 podcasts/**/*.m4a
-articles/
+/articles/
 frontend_backup/
 data/*.db
 .venv/

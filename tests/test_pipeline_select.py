@@ -1,26 +1,25 @@
 from __future__ import annotations
 
-import json
 import unittest
-from pathlib import Path
 
 from backend.pipeline import select_from_candidates
 from backend.scoring import score_article
 
 
 class PipelineSelectTests(unittest.TestCase):
-    def test_selects_five_from_week_json(self):
-        path = Path("backend/articles_week_2025-50.json")
-        raw = json.loads(path.read_text(encoding="utf-8"))
+    def test_selects_fresh_synthetic_papers(self):
+        raw = [
+            {
+                "title": f"Unique synthetic 6G RIS trial {i}",
+                "link": f"https://example.test/6g-unique-{i}",
+                "summary": "A 6G reconfigurable intelligent surface trial with ISAC sensing.",
+                "full_text": "A 6G reconfigurable intelligent surface trial with ISAC sensing and terahertz spectrum.",
+            }
+            for i in range(8)
+        ]
         for item in raw:
-            item.setdefault("full_text", item.get("summary", ""))
             score_article(item)
-        selected = select_from_candidates(raw, limit=5)
-        self.assertLessEqual(len(selected), 5)
-        self.assertGreaterEqual(len(selected), 1)
-        self.assertTrue(any(a.get("selected_for_media") for a in selected) or len(selected) == 1)
+        selected = select_from_candidates(raw, limit=5, week="2099-01")
+        self.assertEqual(len(selected), 5)
+        self.assertTrue(any(a.get("selected_for_media") for a in selected))
         self.assertTrue(all(a.get("slug") for a in selected))
-
-
-if __name__ == "__main__":
-    unittest.main()

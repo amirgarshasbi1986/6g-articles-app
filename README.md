@@ -11,7 +11,7 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install -r backend/requirements.txt
 cp .env.example .env
-mkdir -p data videos/main podcasts/main
+mkdir -p data/articles data/news data videos/main podcasts/main
 export PYTHONPATH=.
 python ui.py
 ```
@@ -35,8 +35,10 @@ python -m backend.app
 Dry-run without live APIs:
 
 ```bash
-python -m backend.app --from-json backend/articles_week_2025-50.json --week 2026-35
+python -m backend.app --from-json data/articles/2025-50.json --week 2026-36
 ```
+
+Weekly lists and summaries are stored in **`data/articles/`** (papers) and **`data/news/`** (industry). A paper that already appeared in an earlier week is not listed again.
 
 ## Docs
 

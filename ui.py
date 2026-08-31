@@ -1,7 +1,6 @@
 """Public website for 6G Telecom."""
 from __future__ import annotations
 
-import glob
 import json
 import logging
 import os
@@ -24,6 +23,7 @@ from flask import (
 
 from backend.config import ADMIN_PASSWORD, APP_NAME, ROOT_DIR, SECRET_KEY, SITE_URL, TOPICS
 from backend.db import ensure_schema, session as db_session
+from backend.fa_brief import ensure_persian
 from backend.glossary import TERMS, get_term
 from backend.i18n import current_lang, is_rtl, t
 from backend.imt2030 import SCENARIOS, match_scenarios
@@ -31,6 +31,7 @@ from backend.models import ArticleClick, PodcastPlay, VideoPlay, Vote, WebsiteVi
 from backend.routes import api, health
 from backend.scoring import infer_topics, score_article
 from backend.scheduler import init_scheduler
+from backend.store import display_weeks, list_weeks as store_list_weeks, load_week
 from backend.textutil import article_slug, iso_week
 
 logging.basicConfig(level=logging.INFO)
@@ -146,15 +147,9 @@ def get_current_week() -> str:
 
 def get_latest_week(folder: str = "backend") -> str:
     if folder == "backend":
-        weeks = [
-            os.path.basename(path).split("articles_week_")[-1].replace(".json", "")
-            for path in glob.glob(os.path.join(BASE_DIR, "backend/articles_week_*.json"))
-        ]
+        weeks = store_list_weeks("academic")
     elif folder == "news":
-        weeks = [
-            os.path.basename(path).split("news_week_")[-1].replace(".json", "")
-            for path in glob.glob(os.path.join(BASE_DIR, "backend/news_week_*.json"))
-        ]
+        weeks = store_list_weeks("industry")
     else:
         weeks = [w for w in get_weeks_from_folder(folder) if w != "main"]
     if weeks:
@@ -164,21 +159,11 @@ def get_latest_week(folder: str = "backend") -> str:
 
 
 def article_weeks() -> list[str]:
-    weeks = [
-        os.path.basename(path).split("articles_week_")[-1].replace(".json", "")
-        for path in glob.glob(os.path.join(BASE_DIR, "backend/articles_week_*.json"))
-    ]
-    weeks.sort(reverse=True)
-    return weeks
+    return display_weeks("academic")
 
 
 def news_weeks() -> list[str]:
-    weeks = [
-        os.path.basename(path).split("news_week_")[-1].replace(".json", "")
-        for path in glob.glob(os.path.join(BASE_DIR, "backend/news_week_*.json"))
-    ]
-    weeks.sort(reverse=True)
-    return weeks
+    return display_weeks("industry")
 
 
 def _topic_labels(item: dict) -> list[str]:
@@ -220,6 +205,7 @@ def enrich_item(item: dict, kind: str = "article") -> dict:
     item.setdefault("operator_takeaway", "")
     if not item["operator_takeaway"] and item.get("summary"):
         item["operator_takeaway"] = "For operators: " + str(item["summary"])[:280]
+    item = ensure_persian(item)
     item["display_summary"] = _localized_text(item, "summary", "summary_fa")
     item["display_takeaway"] = _localized_text(item, "operator_takeaway", "operator_takeaway_fa")
     points_fa = item.get("key_points_fa") or []
@@ -247,13 +233,8 @@ def enrich_item(item: dict, kind: str = "article") -> dict:
 
 
 def load_articles(week: str, category: str = "academic") -> list[dict]:
-    if category == "industry":
-        path = os.path.join(BASE_DIR, f"backend/news_week_{week}.json")
-    else:
-        path = os.path.join(BASE_DIR, f"backend/articles_week_{week}.json")
-    articles = load_json(path, [])
-    if not isinstance(articles, list):
-        articles = []
+    kind = "industry" if category == "industry" else "academic"
+    articles = load_week(week, kind)
     enriched = [enrich_item(a, "article") for a in articles]
     if category == "industry":
         return [a for a in enriched if a.get("category") == "industry"] or enriched
@@ -311,7 +292,7 @@ def inject_globals():
         "app_name": t("brand"),
         "tagline": t("tagline"),
         "total_views": total_views(),
-        "current_week": get_latest_week("backend"),
+        "current_week": get_current_week(),
         "topics_catalog": TOPICS,
         "t": t,
         "lang": lang,
@@ -348,9 +329,9 @@ def admin_logout():
 @app.route("/")
 @increment_website_view
 def dashboard():
-    week = request.args.get("week", get_latest_week("backend"))
+    week = request.args.get("week", get_current_week())
     papers = load_articles(week, "academic")[:5]
-    news = load_articles(get_latest_week("news") if news_weeks() else week, "industry")[:5]
+    news = load_articles(week, "industry")[:5]
     videos, video_week = load_media("video", "main")
     podcasts, podcast_week = load_media("podcast", "main")
     return render_template(
@@ -369,10 +350,10 @@ def dashboard():
 
 def _list_items(category: str):
     if category == "industry":
-        week = request.args.get("week", get_latest_week("news") if news_weeks() else get_latest_week("backend"))
-        weeks = news_weeks() or article_weeks()
+        week = request.args.get("week", get_current_week())
+        weeks = news_weeks()
     else:
-        week = request.args.get("week", get_latest_week("backend"))
+        week = request.args.get("week", get_current_week())
         weeks = article_weeks()
     search_term = request.args.get("search", "").lower().strip()
     topic = request.args.get("topic", "").strip()
@@ -470,8 +451,8 @@ def topic_detail(slug):
 
 def _topic_counts() -> list[dict]:
     counts = defaultdict(int)
-    for week in article_weeks()[:12]:
-        for article in load_json(os.path.join(BASE_DIR, f"backend/articles_week_{week}.json"), []):
+    for week in store_list_weeks("academic")[:12]:
+        for article in load_week(week, "academic"):
             topics = article.get("topics") or infer_topics(article)
             for slug in topics:
                 counts[slug] += 1
@@ -546,7 +527,7 @@ def about():
 @app.route("/studio")
 @require_admin
 def studio():
-    week = request.args.get("week", get_latest_week("backend"))
+    week = request.args.get("week", get_current_week())
     payload = load_studio(week)
     return render_template("studio.html", studio=payload, selected_week=week, weeks=article_weeks())
 
@@ -595,7 +576,7 @@ def serve_podcast_file(week, filename):
 
 @app.route("/feed.xml")
 def feed():
-    week = get_latest_week("backend")
+    week = get_current_week()
     items = load_articles(week)[:20]
     entries = []
     for article in items:

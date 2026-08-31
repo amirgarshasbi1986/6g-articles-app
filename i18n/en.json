@@ -49,13 +49,11 @@
   },
   "glossary": {
     "kicker": "Field language",
-    "title": "6G glossary",
-    "lead": "Short definitions for researchers, operators, and students. New terms can be added without redesigning the site."
+    "title": "6G glossary"
   },
   "imt": {
     "kicker": "ITU vision",
-    "title": "IMT-2030 tracker",
-    "lead": "The six usage scenarios of IMT-2030, mapped to papers this newsroom has already covered."
+    "title": "IMT-2030 tracker"
   },
   "about": {
     "kicker": "Who this is for",

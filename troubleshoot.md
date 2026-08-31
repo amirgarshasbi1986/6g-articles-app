@@ -209,7 +209,7 @@ ls -l data/app.db
 ```
 
 **Good:** `"db": "connected"`.  
-If disconnected, the UI still serves `backend/articles_week_*.json` and `backend/news_week_*.json`. Reads / likes / plays need the DB.
+If disconnected, the UI still serves `data/articles/*.json` and `data/news/*.json`. Reads / likes / plays need the DB.
 
 Postgres (optional): check `DATABASE_URL` in `.env`, then `psql "$DATABASE_URL" -c 'SELECT 1'`.
 
@@ -220,10 +220,10 @@ Postgres (optional): check `DATABASE_URL` in `.env`, then `psql "$DATABASE_URL" 
 Dry-run (no live APIs):
 
 ```bash
-python -m backend.app --from-json backend/articles_week_2025-50.json --week 2026-35
+python -m backend.app --from-json data/articles/2025-50.json --week 2026-36
 ```
 
-**Good:** writes `backend/articles_week_2026-35.json` and `backend/media_briefs_2026-35.json`. Log lines mention `extractive` or `ollama:…`.
+**Good:** writes `data/articles/2026-36.json` and `backend/media_briefs_2026-36.json`. Log lines mention `extractive` or `ollama:…`. Duplicate papers from earlier weeks are skipped.
 
 Live Sunday job (needs network):
 

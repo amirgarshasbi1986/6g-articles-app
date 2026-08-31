@@ -1,0 +1,240 @@
+[
+  {
+    "title": "Terahertz Topological Insulators: Breaking Barriers for Future On-Chip Wireless Communication",
+    "authors": "Maryam Khodadadi, Gabriele Gradoni, Mohsen Khalily",
+    "publish_date": "2025-01-01",
+    "link": "https://doi.org/10.1109/MCOMSTD.2025.3588089",
+    "summary": "PTIs offer a transformative approach to THz on-chip communication, enabling backscatter-free signal transport with intrinsic robustness. They address scalability and performance limitations of conventional platforms.",
+    "key_points": [
+      "Intrinsic robustness to fabrication imperfections",
+      "Low-loss routing and thermally optimized transmission",
+      "Scalable and low-cost deployment for adaptive NoC architectures"
+    ],
+    "week": "2025-50",
+    "topics": [
+      "terahertz"
+    ],
+    "score_breakdown": {
+      "topic": 0.2,
+      "ideas": 0.15,
+      "recency": 0.02,
+      "source": 0.65,
+      "completeness": 0.65
+    },
+    "relevance_score": 24.3,
+    "slug": "terahertz-topological-insulators-breaking-barriers-for-future-on-chip-wireless-c-8705d025",
+    "category": "academic",
+    "summary_fa": "چکیده: PTIs offer a transformative approach to تراهرتز on-chip communication, enabling backscatter-free signal transport with intrinsic robustness. They address scalability and performance limitations of conventional platforms.",
+    "key_points_fa": [
+      "چکیده: Intrinsic robustness to fabrication imperfections",
+      "چکیده: Low-loss routing and thermally optimized transmission",
+      "چکیده: Scalable and low-cost deployment for adaptive NoC architectures"
+    ],
+    "operator_takeaway_fa": ""
+  },
+  {
+    "title": "Impact of Atmospheric Gases on Terahertz Channel Propagation for 6G Wireless Networks",
+    "authors": "Chilakala Sudhamani, Mardeni Roslee, Idris Olalekan Adeoye, Azmi Ismail, Yasir Ullah, Fardin Kabir",
+    "publish_date": "2025-01-01",
+    "link": "https://doi.org/10.1109/MICC66164.2025.11211016",
+    "summary": "This paper investigates the impact of atmospheric gases on Terahertz (THz) channel performance, using simulation results to compare three path models: Close-In (CI), Close-In Frequency (CIF), and Alpha-Beta-Gamma (ABG). The study finds that atmosp...",
+    "key_points": [
+      "Atmospheric gases impact THz channel performance",
+      "CI and CIF models show higher path loss than ABG model",
+      "THz channel propagation is influenced by dry air and water vapor"
+    ],
+    "week": "2025-50",
+    "topics": [
+      "6g-foundations",
+      "terahertz"
+    ],
+    "score_breakdown": {
+      "topic": 0.85,
+      "ideas": 0.15,
+      "recency": 0.02,
+      "source": 0.65,
+      "completeness": 0.65
+    },
+    "relevance_score": 49.0,
+    "slug": "impact-of-atmospheric-gases-on-terahertz-channel-propagation-for-6g-wireless-net-1a3a865e",
+    "category": "academic",
+    "summary_fa": "چکیده: این مقاله بررسی می‌کند the impact of atmospheric gases on تراهرتز (تراهرتز) channel performance, using simulation results to compare three path models: Close-In (CI), Close-In Frequency (CIF), and Alpha-Beta-Gamma (ABG). The study finds that atmosp...",
+    "key_points_fa": [
+      "چکیده: Atmospheric gases impact تراهرتز channel performance",
+      "چکیده: CI and CIF models show higher path loss than ABG model",
+      "چکیده: تراهرتز channel propagation is influenced by dry air and water vapor"
+    ],
+    "operator_takeaway_fa": ""
+  },
+  {
+    "title": "Review on 6G Wireless Communication",
+    "authors": "Bharti Parmar, Rahul Kumar Chaurasiya, Mohit Choubey",
+    "publish_date": "2025-01-01",
+    "link": "https://doi.org/10.1109/SCEECS64059.2025.10940493",
+    "summary": "The article discusses the capabilities of 6G communication technology, which will integrate machine learning and AI to improve urban living experiences, address environmental challenges, and provide efficient solutions across industries.",
+    "key_points": [
+      "Faster data rates exceeding 100 GB/s",
+      "High-quality imaging and precise localization",
+      "Advanced sensing and smart city applications"
+    ],
+    "week": "2025-50",
+    "topics": [
+      "6g-foundations",
+      "ai-native"
+    ],
+    "score_breakdown": {
+      "topic": 0.77,
+      "ideas": 0.02,
+      "recency": 0.02,
+      "source": 0.65,
+      "completeness": 0.65
+    },
+    "relevance_score": 43.1,
+    "slug": "review-on-6g-wireless-communication-2eb97737",
+    "category": "academic",
+    "summary_fa": "چکیده: The article discusses the capabilities of ۶جی communication technology, which will integrate یادگیری ماشین and هوش مصنوعی to improve urban living experiences, address environmental challenges, and provide efficient solutions across industries.",
+    "key_points_fa": [
+      "چکیده: Faster data rates exceeding 100 GB/s",
+      "چکیده: High-quality imaging and precise localization",
+      "چکیده: Advanced sensing and smart city applications"
+    ],
+    "operator_takeaway_fa": ""
+  },
+  {
+    "title": "AI-Augmented Cybersecurity Protocols for Secure Multi-Hop Wireless Communication in 6G Networks",
+    "authors": "Keshav Kaushik, Renu Kumawat, Deepak Kejriwal, Shubhi Gupta, Anil Kumar, Swarnima Gupta",
+    "publish_date": "2025-01-01",
+    "link": "https://doi.org/10.1109/ICCSAI64074.2025.11063901",
+    "summary": "The article proposes a holistic AI-augmented cybersecurity protocol for 6G networks, combining Deep Learning, Federated Learning, and Reinforcement Learning to ensure secure multi-hop wireless communication.",
+    "key_points": [
+      "AI-driven threat detection",
+      "Flexible security control management",
+      "Improved performance in detection accuracy and latency",
+      "Cost-effective resource utilization",
+      "Holistic solution for future wireless systems"
+    ],
+    "week": "2025-50",
+    "topics": [
+      "6g-foundations",
+      "ai-native",
+      "quantum"
+    ],
+    "score_breakdown": {
+      "topic": 0.97,
+      "ideas": 0.15,
+      "recency": 0.02,
+      "source": 0.65,
+      "completeness": 0.65
+    },
+    "relevance_score": 53.56,
+    "slug": "ai-augmented-cybersecurity-protocols-for-secure-multi-hop-wireless-communication-8f2a69ef",
+    "category": "academic",
+    "summary_fa": "چکیده: این مقاله پیشنهاد می‌کند a holistic هوش مصنوعی-augmented امنیت سایبری protocol for ۶جی networks, combining یادگیری عمیق, یادگیری فدرال, and یادگیری تقویتی to ensure secure multi-hop ارتباط بی‌سیم.",
+    "key_points_fa": [
+      "چکیده: هوش مصنوعی-driven threat detection",
+      "چکیده: Flexible security control management",
+      "چکیده: Improved performance in detection accuracy and latency",
+      "چکیده: Cost-effective resource utilization",
+      "چکیده: Holistic solution for future wireless systems"
+    ],
+    "operator_takeaway_fa": ""
+  },
+  {
+    "title": "mmWave Dual-Coverage RIS-Aided 6G Wireless Communications: Experimental Demonstration",
+    "authors": "Randy Verdecia-Peña, Daniel Martinez-de-Rioja, José I. Alonso, Eduardo Carrasco",
+    "publish_date": "2025-01-01",
+    "link": "https://doi.org/10.1109/LWC.2025.3599727",
+    "summary": "Researchers integrated a 27 GHz millimeter wave reconfigurable intelligent surface (RIS) into a custom-built 5G NR platform, demonstrating significant improvements in key performance indicators for 6G communication.",
+    "key_points": [
+      "Dual-coverage RIS design",
+      "Improved RSRP, SINR, and EVM",
+      "Field measurements compared to end-to-end mmWave scenarios",
+      "27 GHz frequency band used",
+      "Enhanced mmWave 6G communication reliability"
+    ],
+    "week": "2025-50",
+    "topics": [
+      "6g-foundations",
+      "ris"
+    ],
+    "score_breakdown": {
+      "topic": 0.85,
+      "ideas": 0.29,
+      "recency": 0.02,
+      "source": 0.65,
+      "completeness": 0.65
+    },
+    "relevance_score": 52.08,
+    "slug": "mmwave-dual-coverage-ris-aided-6g-wireless-communications-experimental-demonstra-10552259",
+    "category": "academic",
+    "summary_fa": "چکیده: پژوهشگران یکپارچه کردند a 27 GHz موج میلی‌متری سطح هوشمند بازپیکربندی‌پذیر (آرآی‌اس) into a custom-built نسل پنج ان‌آر platform, demonstrating significant improvements in شاخص‌های کلیدی عملکرد for ۶جی communication.",
+    "key_points_fa": [
+      "چکیده: Dual-coverage آرآی‌اس design",
+      "چکیده: Improved RSRP, SINR, and EVM",
+      "چکیده: Field measurements compared to end-to-end موج میلی‌متری scenarios",
+      "چکیده: 27 GHz frequency band used",
+      "چکیده: Enhanced موج میلی‌متری ۶جی communication reliability"
+    ],
+    "operator_takeaway_fa": ""
+  },
+  {
+    "title": "Impact of Rain Attenuation on the Performance of 6G Terahertz Communication System",
+    "authors": "Israt Jahan, Md. Jahedul Islam",
+    "publish_date": "2025-01-01",
+    "link": "https://doi.org/10.1109/QPAIN66474.2025.11171880",
+    "summary": "This article analyzes the effect of rain on THz communication systems using QPSK modulation, highlighting key factors influencing Bit Error Rate (BER).                                                 ",
+    "key_points": [
+      "Rain attenuation affects THz link reliability",
+      "Frequency-dependent decay is considered using Mie theory",
+      "Wide aperture and proper frequency selection reduce BER degradation"
+    ],
+    "week": "2025-50",
+    "topics": [
+      "6g-foundations",
+      "terahertz"
+    ],
+    "score_breakdown": {
+      "topic": 0.85,
+      "ideas": 0.15,
+      "recency": 0.02,
+      "source": 0.65,
+      "completeness": 0.65
+    },
+    "relevance_score": 49.0,
+    "slug": "impact-of-rain-attenuation-on-the-performance-of-6g-terahertz-communication-syst-187ca525",
+    "category": "academic",
+    "summary_fa": "چکیده: This article analyzes the effect of rain on تراهرتز communication systems using QPSK modulation, highlighting key factors influencing Bit Error Rate (BER).",
+    "key_points_fa": [
+      "چکیده: Rain attenuation affects تراهرتز link reliability",
+      "چکیده: Frequency-dependent decay is considered using Mie theory",
+      "چکیده: Wide aperture and proper frequency selection reduce BER degradation"
+    ],
+    "operator_takeaway_fa": ""
+  },
+  {
+    "title": "Design and Analysis of THz Antenna for 6G Applications Using CSRR-Based Technology to Enhance Return Loss and Gain in HFSS",
+    "authors": "N. Srinivasulu, T. Vineeth Yadav, S. Venkata Sai Hemanth, R. Vishnu Priya, T. Udhay Kumar",
+    "publish_date": "2025-01-01",
+    "link": "https://doi.org/10.1109/RMKMATE64874.2025.11042546",
+    "summary": "Error generating summary.",
+    "key_points": [],
+    "week": "2025-50",
+    "topics": [
+      "6g-foundations",
+      "terahertz"
+    ],
+    "score_breakdown": {
+      "topic": 0.85,
+      "ideas": 0.15,
+      "recency": 0.02,
+      "source": 0.65,
+      "completeness": 0.65
+    },
+    "relevance_score": 49.0,
+    "slug": "design-and-analysis-of-thz-antenna-for-6g-applications-using-csrr-based-technolo-6b22f297",
+    "category": "academic",
+    "summary_fa": "چکیده: Error generating summary.",
+    "key_points_fa": [],
+    "operator_takeaway_fa": ""
+  }
+]

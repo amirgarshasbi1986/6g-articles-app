@@ -33,7 +33,7 @@ source .venv/bin/activate
 pip install --upgrade pip
 pip install -r backend/requirements.txt
 
-mkdir -p data videos/main podcasts/main
+mkdir -p data/articles data/news data videos/main podcasts/main
 if [[ ! -f .env ]]; then
   cp .env.example .env
   python3 - <<'PY'

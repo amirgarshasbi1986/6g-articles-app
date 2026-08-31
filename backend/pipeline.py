@@ -8,40 +8,20 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any, Optional
 
-from backend.config import MEDIA_COUNT, NEWS_COUNT, ROOT_DIR, SELECTED_COUNT
+from backend.config import MEDIA_COUNT, NEWS_COUNT, SELECTED_COUNT
 from backend.db import ensure_schema, session
+from backend.fa_brief import ensure_persian
 from backend.media import write_briefs
 from backend.models import Article
 from backend.scoring import pick_media_candidates, score_article, select_diverse
 from backend.searcher import industry_search, weekly_search
 from backend.social import announce_week
+from backend.store import known_identities, save_week, unique_only
 from backend.summarizer import generate_summary
 from backend.textutil import article_slug, iso_week, safe_str
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 logger = logging.getLogger(__name__)
-
-
-def _json_path(week: str) -> Path:
-    return ROOT_DIR / "backend" / f"articles_week_{week}.json"
-
-
-def _known_links() -> set[str]:
-    links: set[str] = set()
-    try:
-        for article in session.query(Article).all():
-            if article.link:
-                links.add(article.link)
-    except Exception as exc:
-        logger.warning("Could not read DB for duplicates: %s", exc)
-    for path in (ROOT_DIR / "backend").glob("articles_week_*.json"):
-        try:
-            for item in json.loads(path.read_text(encoding="utf-8")):
-                if item.get("link"):
-                    links.add(item["link"])
-        except Exception:
-            continue
-    return links
 
 
 def _persist(articles: list[dict[str, Any]], week: str) -> None:
@@ -86,18 +66,12 @@ def _persist(articles: list[dict[str, Any]], week: str) -> None:
 
 
 def _export_json(articles: list[dict[str, Any]], week: str) -> Path:
-    path = _json_path(week)
-    serializable = []
+    stamped = []
     for article in articles:
         item = dict(article)
-        if item.get("publish_date"):
-            item["publish_date"] = str(item["publish_date"])
-        item["week"] = week
         item.setdefault("created_at", datetime.now().isoformat())
-        serializable.append(item)
-    path.write_text(json.dumps(serializable, indent=2, ensure_ascii=False, default=str), encoding="utf-8")
-    logger.info("Exported %s articles to %s", len(serializable), path)
-    return path
+        stamped.append(item)
+    return save_week(stamped, week, "academic")
 
 
 def summarize_selected(articles: list[dict[str, Any]]) -> list[dict[str, Any]]:
@@ -112,21 +86,25 @@ def summarize_selected(articles: list[dict[str, Any]]) -> list[dict[str, Any]]:
         article["key_points_fa"] = result.get("key_points_fa") or []
         article["summary_method"] = result.get("method")
         article["slug"] = article.get("slug") or article_slug(article.get("title", ""), article.get("link", ""))
+        article.update(ensure_persian(article))
     return articles
 
 
-def select_from_candidates(candidates: list[dict[str, Any]], limit: int = SELECTED_COUNT) -> list[dict[str, Any]]:
-    known = _known_links()
-    fresh = []
+def select_from_candidates(
+    candidates: list[dict[str, Any]],
+    limit: int = SELECTED_COUNT,
+    week: Optional[str] = None,
+    kind: str = "academic",
+) -> list[dict[str, Any]]:
+    known = known_identities(exclude_week=week, kind=kind)  # type: ignore[arg-type]
+    scored = []
     for article in candidates:
-        score_article(article)
-        if article.get("link") and article["link"] in known:
-            continue
         if not article.get("title"):
             continue
-        fresh.append(article)
-    pool = fresh or candidates
-    selected = select_diverse(pool, limit=limit)
+        score_article(article)
+        scored.append(article)
+    fresh = unique_only(scored, known)
+    selected = select_diverse(fresh, limit=limit)
     media = {id(a) for a in pick_media_candidates(selected, limit=MEDIA_COUNT)}
     for article in selected:
         article["selected_for_media"] = id(article) in media
@@ -145,22 +123,22 @@ def run_weekly_job(
     if live:
         candidates = weekly_search()
     logger.info("Ranking %s candidates; selecting %s", len(candidates), limit)
-    selected = select_from_candidates(candidates, limit=limit)
+    selected = select_from_candidates(candidates, limit=limit, week=week, kind="academic")
     selected = summarize_selected(selected)
     for article in selected:
         article.setdefault("category", "academic")
     news: list[dict[str, Any]] = []
     if live:
-        news = select_from_candidates(industry_search(), limit=NEWS_COUNT)
+        news = select_from_candidates(industry_search(), limit=NEWS_COUNT, week=week, kind="industry")
         for item in news:
             item["category"] = "industry"
             item["selected_for_media"] = False
         news = summarize_selected(news)
     _persist(selected + news, week)
     _export_json(selected, week)
-    news_path = ROOT_DIR / "backend" / f"news_week_{week}.json"
-    news_path.write_text(json.dumps(news, indent=2, ensure_ascii=False, default=str), encoding="utf-8")
-    logger.info("Exported %s industry items to %s", len(news), news_path)
+    if live:
+        save_week(news, week, "industry")
+        logger.info("Exported %s industry items for week %s", len(news), week)
     media_articles = [a for a in selected if a.get("selected_for_media")]
     if len(media_articles) < MEDIA_COUNT:
         media_articles = pick_media_candidates(selected, limit=MEDIA_COUNT)

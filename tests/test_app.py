@@ -25,6 +25,9 @@ class FlaskAppTests(unittest.TestCase):
         self.assertNotIn(b"Five research papers and a separate industry desk", response.data)
         self.assertNotIn(b"spectrum-bar", response.data)
         self.assertNotIn(b"fonts.googleapis.com", response.data)
+        from backend.textutil import iso_week
+        self.assertIn(iso_week().encode(), response.data)
+        self.assertNotIn(b"2026-35", response.data)
 
     def test_public_pages(self):
         for path in ("/articles", "/news", "/topics", "/about", "/videos", "/podcasts", "/glossary", "/imt-2030"):
@@ -45,9 +48,24 @@ class FlaskAppTests(unittest.TestCase):
         self.assertIn(b"Terahertz", response.data)
 
     def test_industry_desk_has_sample_news(self):
-        response = self.client.get("/news")
+        response = self.client.get("/news?week=2026-35")
         self.assertEqual(response.status_code, 200)
         self.assertIn(b"3GPP", response.data)
+
+    def test_section_pages_omit_goal_leads(self):
+        glossary = self.client.get("/glossary").data
+        self.assertNotIn(b"Short definitions for researchers", glossary)
+        imt = self.client.get("/imt-2030").data
+        self.assertNotIn(b"six usage scenarios", imt)
+        topics = self.client.get("/topics").data
+        self.assertNotIn(b"Papers are tagged from titles", topics)
+
+    def test_persian_brief_label_and_copy(self):
+        self.client.get("/set-lang/fa")
+        response = self.client.get("/articles?week=2025-50")
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("چکیده".encode("utf-8"), response.data)
+        self.assertNotIn(b">Brief<", response.data)
 
     def test_glossary_terms(self):
         response = self.client.get("/glossary")

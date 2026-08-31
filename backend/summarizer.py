@@ -9,6 +9,7 @@ from typing import Any
 from tenacity import retry, retry_if_exception_type, stop_after_attempt, wait_exponential
 
 from backend.config import OLLAMA_HOST, OLLAMA_MODEL
+from backend.fa_brief import ensure_persian
 from backend.textutil import safe_str, sentence_split
 
 logger = logging.getLogger(__name__)
@@ -53,7 +54,7 @@ def extractive_summary(text: str) -> dict[str, Any]:
         "method": "extractive",
     }
     if len(text) < 50:
-        return empty
+        return ensure_persian(empty)
 
     keywords = (
         "6g", "terahertz", "thz", "mimo", "ris", "isac", "latency", "ai",
@@ -64,7 +65,7 @@ def extractive_summary(text: str) -> dict[str, Any]:
     if not sentences:
         summary = text[:240].rsplit(" ", 1)[0] + "…" if len(text) > 240 else text
         takeaway = f"For operators: {summary}"
-        return {
+        return ensure_persian({
             "summary": summary,
             "key_points": [summary],
             "operator_takeaway": takeaway,
@@ -72,7 +73,7 @@ def extractive_summary(text: str) -> dict[str, Any]:
             "operator_takeaway_fa": "",
             "key_points_fa": [],
             "method": "extractive",
-        }
+        })
 
     ranked = []
     for sentence in sentences:
@@ -93,7 +94,7 @@ def extractive_summary(text: str) -> dict[str, Any]:
         + " ".join(s for _, s in ranked[:2])
         + " Ask what this changes for spectrum, RAN cost, and 3GPP timing before you trial it."
     )
-    return {
+    return ensure_persian({
         "summary": summary,
         "key_points": key_points,
         "operator_takeaway": takeaway[:900],
@@ -101,7 +102,7 @@ def extractive_summary(text: str) -> dict[str, Any]:
         "operator_takeaway_fa": "",
         "key_points_fa": [],
         "method": "extractive",
-    }
+    })
 
 
 def _parse_llm_json(response_text: str) -> dict[str, Any] | None:
@@ -155,7 +156,7 @@ def _llama_summary(text: str) -> dict[str, Any]:
         key_points = [key_points]
     key_points = [safe_str(p) for p in key_points if safe_str(p)][:5]
     fallback = extractive_summary(text)
-    return {
+    filled = {
         "summary": summary,
         "key_points": key_points,
         "operator_takeaway": safe_str(parsed.get("operator_takeaway")) or fallback["operator_takeaway"],
@@ -164,13 +165,14 @@ def _llama_summary(text: str) -> dict[str, Any]:
         "key_points_fa": [safe_str(p) for p in (parsed.get("key_points_fa") or []) if safe_str(p)][:5],
         "method": f"ollama:{OLLAMA_MODEL}",
     }
+    return ensure_persian(filled)
 
 
 def generate_summary(text: str) -> dict[str, Any]:
     """Generate a summary. Never raises: falls back to extractive ranking."""
     text = safe_str(text)
     if len(text) < 50:
-        return {
+        return ensure_persian({
             "summary": "No valid text provided for summarization.",
             "key_points": [],
             "operator_takeaway": "",
@@ -178,7 +180,7 @@ def generate_summary(text: str) -> dict[str, Any]:
             "operator_takeaway_fa": "",
             "key_points_fa": [],
             "method": "none",
-        }
+        })
     if not ollama_available():
         logger.info("Ollama not reachable; using extractive summary")
         return extractive_summary(text)

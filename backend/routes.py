@@ -9,6 +9,7 @@ from backend.config import ROOT_DIR, TRIGGER_TOKEN
 from backend.models import Article
 from backend.pipeline import run_weekly_job
 from backend.status import snapshot
+from backend.store import week_path
 from backend.textutil import iso_week
 
 api = Blueprint("api", __name__, url_prefix="/api")
@@ -55,7 +56,7 @@ def get_articles():
             return jsonify([a.to_dict() for a in articles])
     except Exception:
         pass
-    json_file = ROOT_DIR / "backend" / f"articles_week_{week}.json"
+    json_file = week_path(week, "academic")
     if json_file.exists():
         return send_file(json_file, mimetype="application/json")
     return jsonify({"status": "error", "message": f"No articles for week {week}"}), 404
@@ -64,7 +65,7 @@ def get_articles():
 @api.route("/articles/json")
 def get_articles_json():
     week = request.args.get("week") or iso_week()
-    json_file = ROOT_DIR / "backend" / f"articles_week_{week}.json"
+    json_file = week_path(week, "academic")
     if json_file.exists():
         return send_file(json_file, mimetype="application/json")
     return jsonify({"status": "error", "message": f"No JSON file found for week {week}"}), 404

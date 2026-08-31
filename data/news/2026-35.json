@@ -21,7 +21,11 @@
     "week": "2026-35",
     "source": "3gpp",
     "category": "industry",
-    "topics": ["standards", "6g-foundations", "isac"],
+    "topics": [
+      "standards",
+      "6g-foundations",
+      "isac"
+    ],
     "relevance_score": 78,
     "selected_for_media": false,
     "slug": "3gpp-ran-6g-study-item-release-20-fr3"
@@ -43,10 +47,18 @@
     "week": "2026-35",
     "source": "itu",
     "category": "industry",
-    "topics": ["standards", "urllc"],
+    "topics": [
+      "standards",
+      "urllc"
+    ],
     "relevance_score": 74,
     "selected_for_media": false,
-    "slug": "itu-imt-2030-evaluation-templates"
+    "slug": "itu-imt-2030-evaluation-templates",
+    "key_points_fa": [
+      "چکیده: The six scenarios are now the scoring grid, not only a vision poster.",
+      "ان‌تی‌ان is inside ubiquitous connectivity, so satellite teams should sit in the same ۶جی steering meeting as RAN.",
+      "Hyper-reliable / low-latency targets are tighter than نسل پنج یوآرال‌ال‌سی."
+    ]
   },
   {
     "title": "IEEE Spectrum: RIS walls leave the lab — coverage fill without a new macro site",
@@ -65,10 +77,19 @@
     "week": "2026-35",
     "source": "ieee-spectrum",
     "category": "industry",
-    "topics": ["ris", "mimo", "standards"],
+    "topics": [
+      "ris",
+      "mimo",
+      "standards"
+    ],
     "relevance_score": 71,
     "selected_for_media": false,
-    "slug": "ieee-spectrum-ris-walls-leave-the-lab"
+    "slug": "ieee-spectrum-ris-walls-leave-the-lab",
+    "key_points_fa": [
+      "آرآی‌اس is being sold as a coverage tool, not only a research antenna.",
+      "چکیده: The operational question is who owns the controller: RAN vendor, building owner, or operator RIC.",
+      "موج میلی‌متری indoor loss is the first business case; تراهرتز comes later."
+    ]
   },
   {
     "title": "O-RAN Alliance: AI-native RIC use cases queued for 6G-era energy and beam control",
@@ -87,9 +108,18 @@
     "week": "2026-35",
     "source": "rss",
     "category": "industry",
-    "topics": ["ai-native", "standards", "edge"],
+    "topics": [
+      "ai-native",
+      "standards",
+      "edge"
+    ],
     "relevance_score": 68,
     "selected_for_media": false,
-    "slug": "o-ran-ai-native-ric-energy-beam-control"
+    "slug": "o-ran-ai-native-ric-energy-beam-control",
+    "key_points_fa": [
+      "Reuse the RIC rather than a second هوش مصنوعی box for ۶جی.",
+      "چکیده: Energy use cases are the near-term operator ROI story.",
+      "Sensing-assisted mobility is the bridge from آی‌سک papers to RAN software."
+    ]
   }
 ]
