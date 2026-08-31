@@ -1,4 +1,4 @@
-"""Public website for 6G Newsroom."""
+"""Public website for 6G Telecom."""
 from __future__ import annotations
 
 import glob

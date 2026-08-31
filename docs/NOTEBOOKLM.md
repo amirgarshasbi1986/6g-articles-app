@@ -25,6 +25,6 @@ Paste the prompt as a **custom instruction** / chat message **before** you click
 - Define RIS, ISAC, THz, URLLC, UM-MIMO the first time they appear
 - Include a **60-second operator desk**
 - No invented numbers
-- Close with the site name (6G Newsroom)
+- Close with the site name (6G Telecom)
 
 The exact prompts are generated in `backend/media.py` and stored in `backend/media_briefs_YYYY-WW.json`. Do not publish that file on a public route.

@@ -19,7 +19,7 @@ class FlaskAppTests(unittest.TestCase):
     def test_home_renders(self):
         response = self.client.get("/")
         self.assertEqual(response.status_code, 200)
-        self.assertIn(b"6G", response.data)
+        self.assertIn(b"6G Telecom", response.data)
         self.assertNotIn(b'href="/studio"', response.data)
 
     def test_public_pages(self):
@@ -58,7 +58,7 @@ class FlaskAppTests(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertIn(b'lang="fa"', response.data)
         self.assertIn(b'dir="rtl"', response.data)
-        self.assertIn("اتاق خبر".encode("utf-8"), response.data)
+        self.assertIn("۶جی تلکام".encode("utf-8"), response.data)
 
     def test_feed(self):
         response = self.client.get("/feed.xml")

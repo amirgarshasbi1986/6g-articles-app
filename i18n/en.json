@@ -1,5 +1,5 @@
 {
-  "brand": "6G Newsroom",
+  "brand": "6G Telecom",
   "tagline": "Weekly papers, industry news, and explainers for researchers, operators, and students.",
   "nav": {
     "home": "Home",
@@ -60,8 +60,8 @@
   },
   "about": {
     "kicker": "Who this is for",
-    "title": "About 6G Newsroom",
-    "lead": "A Sunday newsroom for next-generation wireless: academic papers in one desk, industry news in another, plus short video and audio explainers.",
+    "title": "About 6G Telecom",
+    "lead": "A Sunday brief for next-generation wireless: academic papers in one desk, industry news in another, plus short video and audio explainers.",
     "mission": "Mission",
     "mission_body": "Make 6G research readable for three audiences at once — labs, operators, and students — without mixing press releases into the paper list.",
     "how": "How a week works",

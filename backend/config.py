@@ -11,7 +11,7 @@ load_dotenv(ROOT_DIR / ".env")
 load_dotenv(Path(__file__).resolve().parent / ".env")
 
 CONTACT_EMAIL = os.getenv("CONTACT_EMAIL", "garshasbi.amir86@gmail.com")
-APP_NAME = os.getenv("APP_NAME", "6G Newsroom")
+APP_NAME = os.getenv("APP_NAME", "6G Telecom")
 SITE_URL = os.getenv("SITE_URL", "http://localhost:3000")
 TAGLINE = os.getenv(
     "TAGLINE",
@@ -56,7 +56,7 @@ ENABLE_SCHEDULER = os.getenv("ENABLE_SCHEDULER", "false").lower() in {"1", "true
 SCHEDULER_DAY = os.getenv("SCHEDULER_DAY", "sun")
 SCHEDULER_HOUR = int(os.getenv("SCHEDULER_HOUR", "6"))
 
-USER_AGENT = f"6G-Newsroom/2.1 (mailto:{CONTACT_EMAIL})"
+USER_AGENT = f"6G-Telecom/2.2 (mailto:{CONTACT_EMAIL})"
 
 TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "")
 TELEGRAM_CHAT_ID = os.getenv("TELEGRAM_CHAT_ID", "")

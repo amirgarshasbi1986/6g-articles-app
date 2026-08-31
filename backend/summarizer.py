@@ -128,7 +128,7 @@ def _llama_summary(text: str) -> dict[str, Any]:
         raise RuntimeError("Ollama client missing")
 
     prompt = (
-        "You are an editor for 6G Newsroom. Audience: researchers, mobile operators, and students.\n"
+        "You are an editor for 6G Telecom. Audience: researchers, mobile operators, and students.\n"
         "Return ONLY valid JSON with keys:\n"
         '  "summary": 2-3 English sentences, 280-420 characters, concrete\n'
         '  "key_points": 3 to 5 short English bullets\n'

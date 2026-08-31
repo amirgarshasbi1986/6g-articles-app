@@ -2,12 +2,10 @@
 {% block title %}{{ article.title }} — {{ app_name }}{% endblock %}
 {% block description %}{{ article.display_summary or article.summary }}{% endblock %}
 {% block hero %}
-<div class="page-banner">
-  <div class="container">
-    <p class="section-kicker">{{ selected_week }} · {{ t('article.academic') if article.category != 'industry' else t('article.industry') }}</p>
-    <h1>{{ article.title }}</h1>
-  </div>
-</div>
+{% set banner_image = 'photo-noc-operators.png' if article.category == 'industry' else 'photo-lab-anechoic.png' %}
+{% set banner_kicker = selected_week ~ ' · ' ~ (t('article.academic') if article.category != 'industry' else t('article.industry')) %}
+{% set banner_title = article.title %}
+{% include "partials/page_banner.html" %}
 {% endblock %}
 {% block content %}
 <div class="row g-4">

@@ -1,12 +1,10 @@
 {% extends "base.html" %}
 {% block title %}{{ video.title }} — {{ app_name }}{% endblock %}
 {% block hero %}
-<div class="page-banner" style="background-image:url('{{ url_for('static', filename='hero-videos.jpg') }}')">
-  <div class="container">
-    <p class="section-kicker">Video</p>
-    <h1>{{ video.title }}</h1>
-  </div>
-</div>
+{% set banner_image = 'photo-studio-media.png' %}
+{% set banner_kicker = 'Video' %}
+{% set banner_title = video.title %}
+{% include "partials/page_banner.html" %}
 {% endblock %}
 {% block content %}
 <div class="row g-4">

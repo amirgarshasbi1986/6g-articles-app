@@ -1,12 +1,10 @@
 {% extends "base.html" %}
 {% block title %}{{ t('glossary.title') }} — {{ app_name }}{% endblock %}
 {% block hero %}
-<div class="page-banner">
-  <div class="container">
-    <p class="section-kicker">{{ t('glossary.kicker') }}</p>
-    <h1>{{ t('glossary.title') }}</h1>
-  </div>
-</div>
+{% set banner_image = 'photo-ris-facade.png' %}
+{% set banner_kicker = t('glossary.kicker') %}
+{% set banner_title = t('glossary.title') %}
+{% include "partials/page_banner.html" %}
 {% endblock %}
 {% block content %}
 <p class="lead text-muted-2">{{ t('glossary.lead') }}</p>

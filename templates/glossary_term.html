@@ -1,12 +1,10 @@
 {% extends "base.html" %}
 {% block title %}{{ term.term }} — {{ app_name }}{% endblock %}
 {% block hero %}
-<div class="page-banner">
-  <div class="container">
-    <p class="section-kicker">{{ t('glossary.kicker') }}</p>
-    <h1>{{ term.term }}{% if lang == 'fa' %} · {{ term.term_fa }}{% endif %}</h1>
-  </div>
-</div>
+{% set banner_image = 'photo-ris-facade.png' %}
+{% set banner_kicker = t('glossary.kicker') %}
+{% set banner_title = term.term ~ (' · ' ~ term.term_fa if lang == 'fa' else '') %}
+{% include "partials/page_banner.html" %}
 {% endblock %}
 {% block content %}
 <p class="text-muted-2">{{ term.expand }}</p>

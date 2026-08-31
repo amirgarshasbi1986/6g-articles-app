@@ -1,12 +1,10 @@
 {% extends "base.html" %}
 {% block title %}{{ t('about.title') }}{% endblock %}
 {% block hero %}
-<div class="page-banner">
-  <div class="container">
-    <p class="section-kicker">{{ t('about.kicker') }}</p>
-    <h1>{{ t('about.title') }}</h1>
-  </div>
-</div>
+{% set banner_image = 'photo-hero-city-antennas.png' %}
+{% set banner_kicker = t('about.kicker') %}
+{% set banner_title = t('about.title') %}
+{% include "partials/page_banner.html" %}
 {% endblock %}
 {% block content %}
 <div class="row justify-content-center">

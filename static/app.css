@@ -70,10 +70,13 @@ body.is-rtl {
   padding-bottom: 8px;
 }
 
-.navbar-brand img {
-  width: 34px;
-  height: 34px;
+.navbar-brand img,
+.brand-logo {
+  width: 40px;
+  height: 40px;
   object-fit: contain;
+  border-radius: 10px;
+  background: #05070d;
 }
 
 .brand-mark {
@@ -225,13 +228,25 @@ body.is-rtl h1, body.is-rtl h2, body.is-rtl h3 {
 .page-banner {
   position: relative;
   overflow: hidden;
-  padding: 42px 0 28px;
-  background:
-    linear-gradient(180deg, rgba(5, 7, 13, 0.2), rgba(5, 7, 13, 0.92)),
-    radial-gradient(ellipse at 80% 0%, rgba(167, 139, 250, 0.18), transparent 50%);
+  padding: 56px 0 36px;
+  min-height: 200px;
+  background-color: #061018;
   background-size: cover;
   background-position: center;
   border-bottom: 1px solid var(--line);
+}
+
+.page-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, rgba(5, 7, 13, 0.82) 0%, rgba(5, 7, 13, 0.55) 55%, rgba(5, 7, 13, 0.28) 100%);
+  z-index: 0;
+}
+
+.page-banner .container {
+  position: relative;
+  z-index: 1;
 }
 
 .page-banner h1 {
@@ -436,6 +451,44 @@ audio {
 
 .lead {
   color: #c5d6ea;
+}
+
+.photo-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.photo-strip figure {
+  margin: 0;
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  min-height: 140px;
+}
+
+.photo-strip img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  display: block;
+  filter: saturate(1.05);
+}
+
+.photo-strip figcaption {
+  position: absolute;
+  left: 10px;
+  bottom: 8px;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #e8f4ff;
+  text-shadow: 0 1px 8px #000;
+}
+
+@media (max-width: 800px) {
+  .photo-strip { grid-template-columns: 1fr 1fr; }
 }
 
 @media (max-width: 991px) {

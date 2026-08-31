@@ -4,7 +4,7 @@
 {% block main_class %}{% endblock %}
 {% block hero %}
 <section class="hero-stage">
-  <div class="hero-photo" style="background-image:url('{{ url_for('static', filename='hero-6g-mesh.png') }}')"></div>
+  <div class="hero-photo" style="background-image:url('{{ url_for('static', filename='photo-hero-city-antennas.png') }}')"></div>
   <div class="hero-shade"></div>
   <div class="container hero-copy">
     <p class="section-kicker">{{ t('hero.kicker').replace('{week}', selected_week) }}</p>
@@ -23,6 +23,24 @@
 
 {% block content %}
 <div class="container page-main">
+  <section class="photo-strip mb-5" aria-hidden="true">
+    <figure>
+      <img src="{{ url_for('static', filename='photo-lab-anechoic.png') }}" alt="Anechoic chamber and mmWave horn antenna">
+      <figcaption>Lab</figcaption>
+    </figure>
+    <figure>
+      <img src="{{ url_for('static', filename='photo-ris-facade.png') }}" alt="Reconfigurable intelligent surface on a building facade">
+      <figcaption>RIS</figcaption>
+    </figure>
+    <figure>
+      <img src="{{ url_for('static', filename='photo-noc-operators.png') }}" alt="Network operations centre coverage wall">
+      <figcaption>Operators</figcaption>
+    </figure>
+    <figure>
+      <img src="{{ url_for('static', filename='photo-ntn-satellite.png') }}" alt="Non-terrestrial 6G satellite over Earth">
+      <figcaption>NTN</figcaption>
+    </figure>
+  </section>
   <section class="mb-5">
     <p class="section-kicker">{{ t('home.papers') }}</p>
     <div class="d-flex justify-content-between align-items-end flex-wrap gap-2 mb-3">

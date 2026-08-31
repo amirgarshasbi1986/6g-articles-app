@@ -19,7 +19,7 @@ logger = logging.getLogger(__name__)
 
 
 def _paper_lines(articles: list[dict[str, Any]], kind: str) -> str:
-    lines = [f"6G Newsroom — this week's {kind}:"]
+    lines = [f"6G Telecom — this week's {kind}:"]
     for article in articles[:5]:
         title = article.get("title") or "Untitled"
         link = article.get("link") or SITE_URL
