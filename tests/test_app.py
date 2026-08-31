@@ -22,6 +22,9 @@ class FlaskAppTests(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertIn(b"6G Telecom", response.data)
         self.assertNotIn(b'href="/studio"', response.data)
+        self.assertNotIn(b"Five research papers and a separate industry desk", response.data)
+        self.assertNotIn(b"spectrum-bar", response.data)
+        self.assertNotIn(b"fonts.googleapis.com", response.data)
 
     def test_public_pages(self):
         for path in ("/articles", "/news", "/topics", "/about", "/videos", "/podcasts", "/glossary", "/imt-2030"):

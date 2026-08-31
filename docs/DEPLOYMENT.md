@@ -21,6 +21,22 @@ bash deploy/bootstrap_vm.sh
 
 Then open **http://192.168.172.140:3000** (gunicorn binds `0.0.0.0:3000`). Health: `/health`.
 
+### Pull this branch again (fonts + home-page cleanup)
+
+If the site is already installed on the VM:
+
+```bash
+cd /home/amir/projects/6g_weekly
+git fetch origin
+git checkout cursor/6g-site-weekly-pipeline-01fc
+git pull --ff-only origin cursor/6g-site-weekly-pipeline-01fc
+pkill -f "gunicorn .*ui:app" || true
+pkill -f "python3 ui.py" || true
+bash deploy/bootstrap_vm.sh
+```
+
+Hard-refresh the host browser (`Ctrl+Shift+R` / `Cmd+Shift+R`) so the new self-hosted fonts load. Check `http://192.168.172.140:3000/static/fonts/source-sans-3-400.woff2` returns a file, not 404.
+
 To check Llama and every other service: see [troubleshoot.md](../troubleshoot.md). Short form on the VM:
 
 ```bash

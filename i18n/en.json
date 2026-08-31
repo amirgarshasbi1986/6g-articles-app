@@ -15,7 +15,6 @@
   "hero": {
     "kicker": "Week {week}",
     "title": "The Sunday 6G brief",
-    "lead": "Five research papers and a separate industry desk — ranked for ideas, then explained for the lab, the RAN, and the classroom.",
     "cta_papers": "This week's papers",
     "cta_news": "Industry desk"
   },
