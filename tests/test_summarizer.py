@@ -17,6 +17,7 @@ class SummarizerTests(unittest.TestCase):
         blob = (result["summary"] + " " + " ".join(result["key_points"])).lower()
         self.assertIn("6g", blob)
         self.assertGreaterEqual(len(result["key_points"]), 1)
+        self.assertFalse(result.get("summary_fa"))
 
     def test_generate_summary_never_raises_on_short_text(self):
         result = generate_summary("too short")

@@ -86,8 +86,18 @@ def _replace_terms(text: str) -> str:
     return result
 
 
+def looks_persian(text: str, min_fa: int = 30) -> bool:
+    """True when the text is actually written in Persian, not English with a few Farsi words."""
+    text = safe_str(text)
+    fa = len(re.findall(r"[\u0600-\u06FF]", text))
+    latin = len(re.findall(r"[A-Za-z]", text))
+    if fa < min_fa:
+        return False
+    return fa >= latin
+
+
 def translate_brief(text: str) -> str:
-    """Turn an English brief into readable Persian technical copy."""
+    """Glossary fallback only. Production Persian briefs come from Llama."""
     text = safe_str(text)
     if not text:
         return ""

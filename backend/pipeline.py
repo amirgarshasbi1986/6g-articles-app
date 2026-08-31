@@ -10,13 +10,12 @@ from typing import Any, Optional
 
 from backend.config import MEDIA_COUNT, NEWS_COUNT, SELECTED_COUNT
 from backend.db import ensure_schema, session
-from backend.fa_brief import ensure_persian
 from backend.media import write_briefs
 from backend.models import Article
 from backend.scoring import pick_media_candidates, score_article, select_diverse
 from backend.searcher import industry_search, weekly_search
 from backend.social import announce_week
-from backend.store import known_identities, save_week, unique_only
+from backend.store import known_identities, load_week, save_week, unique_only
 from backend.summarizer import generate_summary
 from backend.textutil import article_slug, iso_week, safe_str
 
@@ -74,10 +73,15 @@ def _export_json(articles: list[dict[str, Any]], week: str) -> Path:
     return save_week(stamped, week, "academic")
 
 
-def summarize_selected(articles: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    for article in articles:
+def summarize_selected(
+    articles: list[dict[str, Any]],
+    require_ollama: bool = False,
+) -> list[dict[str, Any]]:
+    total = len(articles)
+    for index, article in enumerate(articles, start=1):
         source_text = article.get("full_text") or article.get("summary") or ""
-        result = generate_summary(source_text)
+        logger.info("Summarizing %s/%s with Llama: %s", index, total, (article.get("title") or "")[:90])
+        result = generate_summary(source_text, require_ollama=require_ollama)
         article["summary"] = result["summary"]
         article["key_points"] = result["key_points"]
         article["operator_takeaway"] = result.get("operator_takeaway") or ""
@@ -86,7 +90,7 @@ def summarize_selected(articles: list[dict[str, Any]]) -> list[dict[str, Any]]:
         article["key_points_fa"] = result.get("key_points_fa") or []
         article["summary_method"] = result.get("method")
         article["slug"] = article.get("slug") or article_slug(article.get("title", ""), article.get("link", ""))
-        article.update(ensure_persian(article))
+        logger.info("  method=%s persian=%s", result.get("method"), bool(result.get("summary_fa")))
     return articles
 
 
@@ -116,6 +120,8 @@ def run_weekly_job(
     candidates: Optional[list[dict[str, Any]]] = None,
     week: Optional[str] = None,
     limit: int = SELECTED_COUNT,
+    require_ollama: bool = False,
+    skip_announce: bool = False,
 ) -> list[dict[str, Any]]:
     logger.info("Starting weekly 6G curation job")
     week = week or iso_week()
@@ -124,7 +130,7 @@ def run_weekly_job(
         candidates = weekly_search()
     logger.info("Ranking %s candidates; selecting %s", len(candidates), limit)
     selected = select_from_candidates(candidates, limit=limit, week=week, kind="academic")
-    selected = summarize_selected(selected)
+    selected = summarize_selected(selected, require_ollama=require_ollama)
     for article in selected:
         article.setdefault("category", "academic")
     news: list[dict[str, Any]] = []
@@ -133,7 +139,7 @@ def run_weekly_job(
         for item in news:
             item["category"] = "industry"
             item["selected_for_media"] = False
-        news = summarize_selected(news)
+        news = summarize_selected(news, require_ollama=require_ollama)
     _persist(selected + news, week)
     _export_json(selected, week)
     if live:
@@ -145,12 +151,24 @@ def run_weekly_job(
         for article in selected:
             article["selected_for_media"] = article in media_articles
     write_briefs(media_articles, week)
-    try:
-        announce_week(selected, news)
-    except Exception as exc:
-        logger.warning("Social announce skipped: %s", exc)
+    if not skip_announce:
+        try:
+            announce_week(selected, news)
+        except Exception as exc:
+            logger.warning("Social announce skipped: %s", exc)
     logger.info("Week %s ready: %s papers, %s news, %s media briefs", week, len(selected), len(news), len(media_articles))
     return selected
+
+
+def resummarize_week(week: str, require_ollama: bool = True) -> dict[str, int]:
+    """Re-run Llama English+Persian briefs on an already stored week (no new search)."""
+    papers = load_week(week, "academic")
+    news = load_week(week, "industry")
+    if papers:
+        save_week(summarize_selected(papers, require_ollama=require_ollama), week, "academic")
+    if news:
+        save_week(summarize_selected(news, require_ollama=require_ollama), week, "industry")
+    return {"papers": len(papers), "news": len(news)}
 
 
 def main(argv: Optional[list[str]] = None) -> None:
@@ -158,6 +176,8 @@ def main(argv: Optional[list[str]] = None) -> None:
     parser.add_argument("--from-json", help="Rank an existing JSON file instead of calling APIs")
     parser.add_argument("--week", help="ISO week label, default is current week")
     parser.add_argument("--limit", type=int, default=SELECTED_COUNT)
+    parser.add_argument("--require-ollama", action="store_true", help="Fail if Llama is not available (needed for Persian)")
+    parser.add_argument("--skip-announce", action="store_true", help="Do not post to Telegram/LinkedIn")
     args = parser.parse_args(argv)
     candidates = None
     if args.from_json:
@@ -167,7 +187,13 @@ def main(argv: Optional[list[str]] = None) -> None:
             item = dict(item)
             item.setdefault("full_text", item.get("summary", ""))
             candidates.append(item)
-    run_weekly_job(candidates=candidates, week=args.week, limit=args.limit)
+    run_weekly_job(
+        candidates=candidates,
+        week=args.week,
+        limit=args.limit,
+        require_ollama=args.require_ollama,
+        skip_announce=args.skip_announce,
+    )
 
 
 if __name__ == "__main__":

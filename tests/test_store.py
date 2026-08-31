@@ -4,7 +4,7 @@ import json
 import unittest
 from pathlib import Path
 
-from backend.fa_brief import translate_brief
+from backend.fa_brief import looks_persian, translate_brief
 from backend.pipeline import select_from_candidates
 from backend.store import extra_identities, is_duplicate, list_weeks, load_week, unique_only
 from backend.textutil import iso_week
@@ -35,6 +35,12 @@ class StoreTests(unittest.TestCase):
         fa = translate_brief("The article proposes a 6G RIS protocol for wireless communication.")
         self.assertRegex(fa, r"[\u0600-\u06FF]")
         self.assertIn("۶جی", fa)
+
+    def test_looks_persian_rejects_glossary_mix(self):
+        mixed = "چکیده: The article proposes a holistic AI-augmented cybersecurity protocol for 6G networks."
+        real = "گروه دسترسی رادیویی ۳جی‌پی‌پی مطالعه ۶جی را برای ریلیز ۲۰ آغاز کرده است. تمرکز اولیه روی باند نامزد ۷ تا ۲۴ گیگاهرتز است."
+        self.assertFalse(looks_persian(mixed))
+        self.assertTrue(looks_persian(real))
 
     def test_unique_only_drops_second_copy(self):
         items = [

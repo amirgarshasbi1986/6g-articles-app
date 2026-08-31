@@ -49,7 +49,41 @@ curl -s http://192.168.172.140:3000/health
 | `telegram_configured` | `true` only if tokens set | Auto-post will try |
 | `linkedin_configured` | `true` only if opt-in + tokens | LinkedIn will try |
 
-If the site is up but `ollama` is `false`, **summaries still work** via the extractive fallback. Persian operator takeaways will stay empty until Llama is up.
+If the site is up but `ollama` is `false`, **English extractive summaries still work**. Persian briefs stay empty until Llama is up — the site will not show mixed glossary Farsi.
+
+### Install Ollama on the VM (for real Persian)
+
+```bash
+cd /home/amir/projects/6g_weekly
+git pull --ff-only origin cursor/6g-site-weekly-pipeline-01fc
+bash deploy/install_ollama.sh
+source .venv/bin/activate
+export PYTHONPATH=.
+python -m backend.check --live
+```
+
+Need **~4 GB RAM minimum** (8 GB is more comfortable) for `llama3.2`. If `ollama.com` is blocked, download the Linux binary from [Ollama releases](https://github.com/ollama/ollama/releases) and copy the model folder from another machine into `~/.ollama`.
+
+Optional: a stronger Farsi model, if you have RAM:
+
+```bash
+ollama pull qwen2.5:7b
+# then in .env:
+# OLLAMA_MODEL=qwen2.5:7b
+```
+
+### Fetch week 36 and check summary quality
+
+```bash
+bash deploy/run_week.sh 2026-36
+```
+
+That searches new unique papers, writes `data/articles/2026-36.json`, and prints each English brief next to its Persian brief. CPU Llama can take 15–40 minutes.
+
+```bash
+python -m backend.week --week 2026-36 --preview      # read stored briefs again
+python -m backend.week --week 2026-36 --resummarize  # Llama again, no new search
+```
 
 ---
 
@@ -169,6 +203,7 @@ result = generate_summary(text)
 print("method", result["method"])
 print("summary", (result["summary"] or "")[:240])
 print("has_fa", bool(result.get("summary_fa")))
+print("persian_ok", result.get("summary_fa", "")[:80])
 PY
 ```
 
@@ -217,18 +252,20 @@ Postgres (optional): check `DATABASE_URL` in `.env`, then `psql "$DATABASE_URL" 
 
 ## 5. Weekly pipeline (papers + news + briefs)
 
-Dry-run (no live APIs):
+Live fetch for the current week (needs network + Ollama for Persian):
 
 ```bash
-python -m backend.app --from-json data/articles/2025-50.json --week 2026-36
+bash deploy/run_week.sh 2026-36
 ```
 
-**Good:** writes `data/articles/2026-36.json` and `backend/media_briefs_2026-36.json`. Log lines mention `extractive` or `ollama:…`. Duplicate papers from earlier weeks are skipped.
+**Good:** writes `data/articles/2026-36.json` with **new unique** papers (not last week's list) and prints English vs Persian. Log lines mention `ollama:llama3.2`. Duplicate papers from earlier weeks are skipped.
 
-Live Sunday job (needs network):
+Do **not** feed last week's JSON into `--week 2026-36` — uniqueness will drop every paper that already ran.
+
+Or the generic Sunday job:
 
 ```bash
-python -m backend.app
+python -m backend.app --week 2026-36 --require-ollama --skip-announce
 ```
 
 Cron (if installed):

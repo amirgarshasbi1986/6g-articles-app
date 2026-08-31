@@ -23,7 +23,7 @@ from flask import (
 
 from backend.config import ADMIN_PASSWORD, APP_NAME, ROOT_DIR, SECRET_KEY, SITE_URL, TOPICS
 from backend.db import ensure_schema, session as db_session
-from backend.fa_brief import ensure_persian
+from backend.fa_brief import looks_persian
 from backend.glossary import TERMS, get_term
 from backend.i18n import current_lang, is_rtl, t
 from backend.imt2030 import SCENARIOS, match_scenarios
@@ -178,8 +178,9 @@ def _topic_labels(item: dict) -> list[str]:
 
 
 def _localized_text(item: dict, en_key: str, fa_key: str) -> str:
-    if current_lang() == "fa" and item.get(fa_key):
-        return item[fa_key]
+    fa_value = item.get(fa_key) or ""
+    if current_lang() == "fa" and looks_persian(fa_value if isinstance(fa_value, str) else " ".join(fa_value)):
+        return fa_value
     return item.get(en_key) or ""
 
 
@@ -205,7 +206,6 @@ def enrich_item(item: dict, kind: str = "article") -> dict:
     item.setdefault("operator_takeaway", "")
     if not item["operator_takeaway"] and item.get("summary"):
         item["operator_takeaway"] = "For operators: " + str(item["summary"])[:280]
-    item = ensure_persian(item)
     item["display_summary"] = _localized_text(item, "summary", "summary_fa")
     item["display_takeaway"] = _localized_text(item, "operator_takeaway", "operator_takeaway_fa")
     points_fa = item.get("key_points_fa") or []
@@ -221,7 +221,7 @@ def enrich_item(item: dict, kind: str = "article") -> dict:
         except json.JSONDecodeError:
             points = [points]
     item["key_points"] = points
-    item["display_points"] = points_fa if current_lang() == "fa" and points_fa else points
+    item["display_points"] = points_fa if current_lang() == "fa" and points_fa and looks_persian(" ".join(str(p) for p in points_fa)) else points
     item["imt_scenarios"] = match_scenarios(item.get("topics") or [])
     title = item.get("title", "")
     uid = user_id()
