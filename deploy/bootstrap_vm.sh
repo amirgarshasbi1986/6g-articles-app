@@ -53,13 +53,24 @@ pkill -f "gunicorn .*ui:app" 2>/dev/null || true
 pkill -f "python3 ui.py" 2>/dev/null || true
 sleep 1
 
+# Allow the host browser to reach the guest (ignore if no firewall tool).
+if command -v ufw >/dev/null 2>&1; then
+  sudo ufw allow 3000/tcp || true
+fi
+if command -v firewall-cmd >/dev/null 2>&1; then
+  sudo firewall-cmd --add-port=3000/tcp --permanent || true
+  sudo firewall-cmd --reload || true
+fi
+
 export PYTHONPATH="${APP_DIR}"
 nohup .venv/bin/gunicorn --bind "${BIND}" --workers 2 --chdir "${APP_DIR}" ui:app \
   >> /tmp/6gtelecom.log 2>&1 &
 echo $! > /tmp/6gtelecom.pid
 sleep 2
 if curl -fsS "http://127.0.0.1:${PORT}/health" >/dev/null; then
-  echo "==> Site is up: http://127.0.0.1:${PORT}  (LAN: http://192.168.172.140:${PORT})"
+  echo "==> Site is up inside the VM: http://127.0.0.1:${PORT}"
+  echo "==> From the HOST browser:   http://192.168.172.140:${PORT}"
+  echo "==> Health check:            http://192.168.172.140:${PORT}/health"
 else
   echo "==> Gunicorn started but /health did not answer yet. Log: /tmp/6gtelecom.log"
   tail -n 40 /tmp/6gtelecom.log || true

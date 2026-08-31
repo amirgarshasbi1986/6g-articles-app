@@ -21,7 +21,26 @@ bash deploy/bootstrap_vm.sh
 
 Then open **http://192.168.172.140:3000** (gunicorn binds `0.0.0.0:3000`). Health: `/health`.
 
-This cloud agent cannot reach `192.168.172.140` (private LAN). Run the script on the VM or from a host on that network.
+### Open from the HOST (the machine that runs the VM)
+
+This cloud agent sits on another network (`172.30.0.2`) and **cannot SSH into 192.168.172.140**. You must run `bootstrap_vm.sh` *inside* the guest, then:
+
+1. **Guest NIC mode**
+   - Prefer **Bridged** so the VM really has `192.168.172.140` on the same LAN as the host.
+   - If the VM uses **NAT**, the host cannot use that IP. Add a port forward instead: host `3000` → guest `3000`, then open `http://127.0.0.1:3000`.
+2. **Guest firewall** — the bootstrap script opens TCP **3000** in ufw/firewalld. Manual: `sudo ufw allow 3000/tcp`.
+3. **Bind address** — already `0.0.0.0:3000` (not `127.0.0.1`). If you still only get it inside the VM, the process is bound to localhost; restart with the script.
+4. **From the host**
+   ```bash
+   ping 192.168.172.140
+   curl http://192.168.172.140:3000/health
+   ```
+   Browser: **http://192.168.172.140:3000**
+5. **Optional name** — on the host, add to `/etc/hosts` (Linux/macOS) or `C:\Windows\System32\drivers\etc\hosts` (Windows):
+   ```
+   192.168.172.140  6gtelecom.local
+   ```
+   Then open **http://6gtelecom.local:3000**
 
 ## Domain
 
