@@ -16,7 +16,7 @@ from backend.scoring import pick_media_candidates, score_article, select_diverse
 from backend.searcher import industry_search, weekly_search
 from backend.social import announce_week
 from backend.store import known_identities, load_week, save_week, unique_only
-from backend.summarizer import generate_summary
+from backend.summarizer import extractive_summary, generate_summary
 from backend.textutil import article_slug, iso_week, safe_str
 from backend.translate import fill_persian
 
@@ -77,12 +77,28 @@ def _export_json(articles: list[dict[str, Any]], week: str) -> Path:
 def summarize_selected(
     articles: list[dict[str, Any]],
     require_ollama: bool = False,
+    week: Optional[str] = None,
+    kind: str = "academic",
 ) -> list[dict[str, Any]]:
     total = len(articles)
     for index, article in enumerate(articles, start=1):
         source_text = article.get("full_text") or article.get("summary") or ""
         logger.info("Summarizing %s/%s with Llama: %s", index, total, (article.get("title") or "")[:90])
-        result = generate_summary(source_text, require_ollama=require_ollama)
+        try:
+            result = generate_summary(source_text, require_ollama=require_ollama)
+        except Exception as exc:
+            logger.warning("Summary crashed for %s (%s); extractive fallback", article.get("title"), exc)
+            fallback_text = safe_str(source_text)
+            result = extractive_summary(fallback_text) if len(fallback_text) >= 50 else {
+                "summary": "No valid abstract was available for summarization.",
+                "key_points": [],
+                "operator_takeaway": "",
+                "summary_fa": "",
+                "operator_takeaway_fa": "",
+                "key_points_fa": [],
+                "method": "extractive",
+            }
+            fill_persian(result, force=True)
         article["summary"] = result["summary"]
         article["key_points"] = result["key_points"]
         article["operator_takeaway"] = result.get("operator_takeaway") or ""
@@ -98,6 +114,11 @@ def summarize_selected(
             result.get("translate_method"),
             bool(result.get("summary_fa")),
         )
+        if week:
+            try:
+                save_week(articles[:index], week, kind)  # type: ignore[arg-type]
+            except Exception as exc:
+                logger.warning("Incremental save skipped: %s", exc)
     return articles
 
 
@@ -137,7 +158,7 @@ def run_weekly_job(
         candidates = weekly_search()
     logger.info("Ranking %s candidates; selecting %s", len(candidates), limit)
     selected = select_from_candidates(candidates, limit=limit, week=week, kind="academic")
-    selected = summarize_selected(selected, require_ollama=require_ollama)
+    selected = summarize_selected(selected, require_ollama=require_ollama, week=week, kind="academic")
     for article in selected:
         article.setdefault("category", "academic")
     news: list[dict[str, Any]] = []
@@ -146,7 +167,7 @@ def run_weekly_job(
         for item in news:
             item["category"] = "industry"
             item["selected_for_media"] = False
-        news = summarize_selected(news, require_ollama=require_ollama)
+        news = summarize_selected(news, require_ollama=require_ollama, week=week, kind="industry")
     _persist(selected + news, week)
     _export_json(selected, week)
     if live:
@@ -172,9 +193,9 @@ def resummarize_week(week: str, require_ollama: bool = True) -> dict[str, int]:
     papers = load_week(week, "academic")
     news = load_week(week, "industry")
     if papers:
-        save_week(summarize_selected(papers, require_ollama=require_ollama), week, "academic")
+        save_week(summarize_selected(papers, require_ollama=require_ollama, week=week, kind="academic"), week, "academic")
     if news:
-        save_week(summarize_selected(news, require_ollama=require_ollama), week, "industry")
+        save_week(summarize_selected(news, require_ollama=require_ollama, week=week, kind="industry"), week, "industry")
     return {"papers": len(papers), "news": len(news)}
 
 
