@@ -20,6 +20,8 @@ from backend.fa_brief import looks_persian
 from backend.textutil import safe_str
 
 logger = logging.getLogger(__name__)
+logging.getLogger("argostranslate.utils").setLevel(logging.WARNING)
+logging.getLogger("stanza").setLevel(logging.ERROR)
 
 _ACRONYMS = (
     "UM-MIMO", "O-RAN", "3GPP", "URLLC", "ISAC", "JCAS", "MIMO", "NTN",
