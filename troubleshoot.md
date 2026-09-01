@@ -220,7 +220,7 @@ After a weekly job, open a paper brief: if Llama ran, you should see a 60-second
 | Symptom | Likely cause | Fix |
 | --- | --- | --- |
 | `connection refused` on `:11434` | Daemon not running | `sudo systemctl start ollama` |
-| `ollama list` empty | Model not pulled | `ollama pull llama3.2` |
+| `404 ... /api/generate` | `.env` has `llama3.2` but `ollama list` shows `llama3.2:3b` | Pull latest code (auto-resolves the tag) **or** set `OLLAMA_MODEL=llama3.2:3b` in `.env` |
 | generate killed / Killed | Out of RAM | 4–8 GB box, or `llama3.2:1b` |
 | `method` stays `extractive` | Host in `.env` wrong | `OLLAMA_HOST=http://127.0.0.1:11434` then restart gunicorn |
 | Slow first token | Cold model on CPU | Wait; later calls are faster |

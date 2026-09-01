@@ -13,6 +13,7 @@ from tenacity import retry, retry_if_exception_type, stop_after_attempt, wait_ex
 
 from backend.config import OLLAMA_HOST, OLLAMA_MODEL
 from backend.fa_brief import looks_persian
+from backend.status import resolve_ollama_model
 from backend.textutil import safe_str, sentence_split
 
 logger = logging.getLogger(__name__)
@@ -132,8 +133,9 @@ def _llama_chat(prompt: str, num_predict: int = 900) -> str:
     client = _get_ollama()
     if client is None:
         raise RuntimeError("Ollama client missing")
+    model = resolve_ollama_model() or OLLAMA_MODEL
     response = client.chat(
-        model=OLLAMA_MODEL,
+        model=model,
         messages=[{"role": "user", "content": prompt}],
         options={"temperature": 0.25, "num_predict": num_predict},
     )
@@ -164,7 +166,7 @@ def _llama_english(text: str) -> dict[str, Any]:
         "summary": safe_str(parsed.get("summary")),
         "key_points": key_points,
         "operator_takeaway": safe_str(parsed.get("operator_takeaway")) or fallback["operator_takeaway"],
-        "method": f"ollama:{OLLAMA_MODEL}",
+        "method": f"ollama:{resolve_ollama_model() or OLLAMA_MODEL}",
     }
 
 
@@ -229,6 +231,7 @@ def generate_summary(text: str, require_ollama: bool = False) -> dict[str, Any]:
     if require_ollama and not ollama_available():
         raise RuntimeError(
             f"Ollama is required for Persian briefs. Start the daemon and pull {OLLAMA_MODEL} "
+            f"(installed tag is resolved automatically, e.g. llama3.2 → llama3.2:3b). "
             f"(OLLAMA_HOST={OLLAMA_HOST})."
         )
     if not ollama_available():

@@ -13,7 +13,7 @@ import re
 import sys
 import textwrap
 
-from backend.config import OLLAMA_MODEL, SELECTED_COUNT
+from backend.config import SELECTED_COUNT
 from backend.fa_brief import looks_persian
 from backend.pipeline import resummarize_week, run_weekly_job
 from backend.status import print_report, snapshot
@@ -83,10 +83,10 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     week = args.week or iso_week()
     require = not args.allow_without_ollama
+    snap = snapshot()
 
     print(f"Target week     {week}  (calendar now {iso_week()})")
-    print(f"Ollama model    {OLLAMA_MODEL}")
-    snap = snapshot()
+    print(f"Ollama model    {snap.get('ollama_model_configured')} → {snap.get('ollama_model')}")
     print(f"Ollama daemon   {'OK' if snap['ollama'] else 'DOWN'}")
     print(f"Model pulled    {'OK' if snap['ollama_has_model'] else 'MISSING'}")
 

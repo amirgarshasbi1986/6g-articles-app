@@ -26,6 +26,7 @@ SECRET_KEY = os.getenv("SECRET_KEY", "change-me-in-production")
 TRIGGER_TOKEN = os.getenv("TRIGGER_TOKEN", "")
 ADMIN_PASSWORD = os.getenv("ADMIN_PASSWORD", "")
 OLLAMA_HOST = os.getenv("OLLAMA_HOST", "http://127.0.0.1:11434")
+# Bare name llama3.2 is resolved to an installed tag (e.g. llama3.2:3b) at runtime.
 OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "llama3.2")
 
 CORE_API_KEY = os.getenv("CORE_API_KEY", "")
