@@ -3,8 +3,10 @@ from __future__ import annotations
 import unittest
 from unittest.mock import patch
 
+from backend.fa_brief import looks_persian
 from backend.store import load_week, reset_week, save_week, week_path
 from backend.translate import (
+    _argos_installed,
     _protect,
     _restore,
     backend_name,
@@ -20,7 +22,7 @@ class TranslateTests(unittest.TestCase):
         protected, table = _protect(text)
         self.assertNotIn("6G", protected)
         self.assertNotIn("RIS", protected)
-        self.assertTrue(table)
+        self.assertTrue(any(token.startswith("AA") for token in table))
         restored = _restore(protected, table)
         self.assertIn("6G", restored)
         self.assertIn("RIS", restored)
@@ -36,6 +38,16 @@ class TranslateTests(unittest.TestCase):
 
     def test_empty_english_stays_empty(self):
         self.assertEqual(translate_en_to_fa(""), "")
+
+    def test_argos_keeps_latin_acronyms(self):
+        if not _argos_installed():
+            self.skipTest("Argos en→fa not installed")
+        fa = translate_en_to_fa("This paper studies 6G RIS and ISAC in the THz band.")
+        self.assertTrue(looks_persian(fa, min_fa=15))
+        self.assertIn("6G", fa)
+        self.assertIn("RIS", fa)
+        self.assertNotIn("ZXC", fa)
+        self.assertNotIn("HPC12", fa)
 
     def test_fill_persian_force_rewrites_fa(self):
         article = {

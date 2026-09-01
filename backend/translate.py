@@ -32,10 +32,14 @@ _marian = None
 
 
 def _protect(text: str) -> tuple[str, dict[str, str]]:
+    """Swap Latin telecom acronyms for tokens that Marian/Ollama tend to leave alone.
+
+    Argos SentencePiece splits tokens like ZXC12ZXC, so the Argos path skips this.
+    """
     table: dict[str, str] = {}
     out = text
     for index, term in enumerate(_ACRONYMS):
-        token = f"ZXC{index}ZXC"
+        token = f"AA{index}AA"
         pattern = re.compile(rf"(?<![A-Za-z0-9]){re.escape(term)}(?![A-Za-z0-9])", re.IGNORECASE)
         if pattern.search(out):
             table[token] = term
@@ -113,7 +117,7 @@ def _ollama_translate(text: str) -> str:
     from backend.summarizer import _llama_chat
     prompt = (
         "Translate the following English into fluent Persian (فارسی).\n"
-        "Write complete Persian sentences. Keep tokens like ZXC0ZXC unchanged.\n"
+        "Write complete Persian sentences. Keep tokens like AA0AA unchanged.\n"
         "Keep Latin acronyms that appear as placeholders. Do not add extra facts.\n"
         "Reply with the Persian only, no quotes and no English commentary.\n\n"
         f"{text}"
@@ -151,7 +155,9 @@ def translator_available() -> bool:
 
 
 def _translate_chunk(text: str) -> str:
-    protected, table = _protect(text)
+    # Argos already keeps 6G/RIS/ISAC/THz in Latin. Placeholders make it worse.
+    use_protect = not _argos_installed()
+    protected, table = _protect(text) if use_protect else (text, {})
     translated = ""
     try:
         if _argos_installed():
@@ -166,7 +172,7 @@ def _translate_chunk(text: str) -> str:
     except Exception as exc:
         logger.warning("Persian translation failed (%s)", exc)
         return ""
-    return _restore(translated, table)
+    return _restore(translated, table) if table else safe_str(translated)
 
 
 def translate_en_to_fa(text: str) -> str:
