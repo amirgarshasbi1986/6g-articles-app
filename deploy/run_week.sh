@@ -1,9 +1,11 @@
 #!/usr/bin/env bash
-# Fetch unique papers for one ISO week and summarize them with Llama (English + Persian).
+# Fetch unique papers for one ISO week: Llama English + Argos Persian.
 # Usage:
 #   bash deploy/run_week.sh              # current calendar week
 #   bash deploy/run_week.sh 2026-36      # specific week
 #   bash deploy/run_week.sh 2026-36 preview
+#   bash deploy/run_week.sh 2026-36 reset
+#   bash deploy/run_week.sh 2026-36 retranslate
 #   bash deploy/run_week.sh 2026-36 resummarize
 set -euo pipefail
 
@@ -22,10 +24,17 @@ fi
 
 echo "==> Week ${WEEK}  mode=${MODE}"
 python -m backend.check
+python -m backend.translate || true
 
 case "${MODE}" in
   preview)
     python -m backend.week --week "${WEEK}" --preview
+    ;;
+  reset)
+    python -m backend.week --week "${WEEK}" --reset
+    ;;
+  retranslate)
+    python -m backend.week --week "${WEEK}" --retranslate
     ;;
   resummarize)
     python -m backend.week --week "${WEEK}" --resummarize

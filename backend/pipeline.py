@@ -18,6 +18,7 @@ from backend.social import announce_week
 from backend.store import known_identities, load_week, save_week, unique_only
 from backend.summarizer import generate_summary
 from backend.textutil import article_slug, iso_week, safe_str
+from backend.translate import fill_persian
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 logger = logging.getLogger(__name__)
@@ -89,8 +90,14 @@ def summarize_selected(
         article["operator_takeaway_fa"] = result.get("operator_takeaway_fa") or ""
         article["key_points_fa"] = result.get("key_points_fa") or []
         article["summary_method"] = result.get("method")
+        article["translate_method"] = result.get("translate_method") or ""
         article["slug"] = article.get("slug") or article_slug(article.get("title", ""), article.get("link", ""))
-        logger.info("  method=%s persian=%s", result.get("method"), bool(result.get("summary_fa")))
+        logger.info(
+            "  method=%s translate=%s persian=%s",
+            result.get("method"),
+            result.get("translate_method"),
+            bool(result.get("summary_fa")),
+        )
     return articles
 
 
@@ -161,7 +168,7 @@ def run_weekly_job(
 
 
 def resummarize_week(week: str, require_ollama: bool = True) -> dict[str, int]:
-    """Re-run Llama English+Persian briefs on an already stored week (no new search)."""
+    """Re-run Llama English briefs and Argos Persian on an already stored week (no new search)."""
     papers = load_week(week, "academic")
     news = load_week(week, "industry")
     if papers:
@@ -171,12 +178,29 @@ def resummarize_week(week: str, require_ollama: bool = True) -> dict[str, int]:
     return {"papers": len(papers), "news": len(news)}
 
 
+def retranslate_week(week: str) -> dict[str, Any]:
+    """Keep English briefs; replace fa with machine translation (Argos / Helsinki / Llama)."""
+    papers = load_week(week, "academic")
+    news = load_week(week, "industry")
+    if not papers and not news:
+        logger.warning("No saved week %s — run a full search first.", week)
+        return {"papers": 0, "news": 0, "error": "missing"}
+    for item in papers + news:
+        fill_persian(item, force=True)
+    if papers:
+        save_week(papers, week, "academic")
+    if news:
+        save_week(news, week, "industry")
+    logger.info("Retranslated fa for %s (%s papers, %s news)", week, len(papers), len(news))
+    return {"papers": len(papers), "news": len(news)}
+
+
 def main(argv: Optional[list[str]] = None) -> None:
     parser = argparse.ArgumentParser(description="Run the Sunday 6G article pipeline")
     parser.add_argument("--from-json", help="Rank an existing JSON file instead of calling APIs")
     parser.add_argument("--week", help="ISO week label, default is current week")
     parser.add_argument("--limit", type=int, default=SELECTED_COUNT)
-    parser.add_argument("--require-ollama", action="store_true", help="Fail if Llama is not available (needed for Persian)")
+    parser.add_argument("--require-ollama", action="store_true", help="Fail if Llama is not available (needed for English briefs)")
     parser.add_argument("--skip-announce", action="store_true", help="Do not post to Telegram/LinkedIn")
     args = parser.parse_args(argv)
     candidates = None

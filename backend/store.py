@@ -72,6 +72,21 @@ def load_week(week: str, kind: Kind = "academic") -> list[dict[str, Any]]:
     return [item for item in payload if isinstance(item, dict)]
 
 
+def reset_week(week: str) -> list[str]:
+    """Delete stored lists for one ISO week so it can be fetched/translated again."""
+    removed: list[str] = []
+    for kind in ("academic", "industry"):
+        path = week_path(week, kind)
+        if path.exists():
+            path.unlink()
+            removed.append(str(path))
+    media = ROOT_DIR / "backend" / f"media_briefs_{week}.json"
+    if media.exists():
+        media.unlink()
+        removed.append(str(media))
+    return removed
+
+
 def save_week(articles: list[dict[str, Any]], week: str, kind: Kind = "academic") -> Path:
     path = week_path(week, kind)
     path.parent.mkdir(parents=True, exist_ok=True)

@@ -1,6 +1,6 @@
-"""Free summarization: Ollama Llama first, extractive fallback if Ollama is down.
+"""Free summarization: Ollama Llama writes English; Argos/Helsinki translates to Persian.
 
-Persian briefs are a second Llama pass (natural Farsi), not glossary substitution.
+llama3.2 is not used as a Farsi author. See backend.translate.
 """
 from __future__ import annotations
 
@@ -12,9 +12,9 @@ from typing import Any
 from tenacity import retry, retry_if_exception_type, stop_after_attempt, wait_exponential
 
 from backend.config import OLLAMA_HOST, OLLAMA_MODEL
-from backend.fa_brief import looks_persian
 from backend.status import resolve_ollama_model
 from backend.textutil import safe_str, sentence_split
+from backend.translate import fill_persian
 
 logger = logging.getLogger(__name__)
 
@@ -170,77 +170,29 @@ def _llama_english(text: str) -> dict[str, Any]:
     }
 
 
-def _persian_prompt(english: dict[str, Any], strict: bool = False) -> str:
-    points = "\n".join(f"- {p}" for p in english.get("key_points") or [])
-    extra = (
-        "\nThe previous attempt still contained English sentences. "
-        "Every sentence MUST be Persian this time.\n"
-        if strict else ""
-    )
-    return (
-        "You are a professional Persian (Farsi) translator for wireless/6G research.\n"
-        "Write natural, fluent فارسی that an Iranian researcher or operator would actually read.\n"
-        "Rules:\n"
-        "- Full Persian sentences. Do NOT mix English grammar with a few Persian words.\n"
-        "- You MAY keep Latin acronyms that telecom people already use: 6G, 5G, RIS, ISAC, MIMO, THz, O-RAN, 3GPP, ITU, NR, FR3, AI.\n"
-        "- Translate the explanation around those acronyms into Persian.\n"
-        "- Do not add facts that are not in the English brief.\n"
-        f"{extra}"
-        "Return ONLY valid JSON with keys summary_fa, key_points_fa, operator_takeaway_fa.\n\n"
-        f"English summary:\n{english.get('summary')}\n\n"
-        f"English key points:\n{points}\n\n"
-        f"English operator takeaway:\n{english.get('operator_takeaway')}"
-    )
-
-
-def _llama_persian(english: dict[str, Any]) -> dict[str, Any]:
-    content = _llama_chat(_persian_prompt(english, strict=False), num_predict=1100)
-    parsed = _parse_llm_json(content) or {}
-    fa = {
-        "summary_fa": safe_str(parsed.get("summary_fa")),
-        "operator_takeaway_fa": safe_str(parsed.get("operator_takeaway_fa")),
-        "key_points_fa": [safe_str(p) for p in (parsed.get("key_points_fa") or []) if safe_str(p)][:5],
-    }
-    if looks_persian(fa["summary_fa"]):
-        return fa
-    logger.info("Persian brief looked too English; retrying a stricter translation")
-    content = _llama_chat(_persian_prompt(english, strict=True), num_predict=1100)
-    parsed = _parse_llm_json(content) or {}
-    retry = {
-        "summary_fa": safe_str(parsed.get("summary_fa")) or fa["summary_fa"],
-        "operator_takeaway_fa": safe_str(parsed.get("operator_takeaway_fa")) or fa["operator_takeaway_fa"],
-        "key_points_fa": [safe_str(p) for p in (parsed.get("key_points_fa") or []) if safe_str(p)][:5] or fa["key_points_fa"],
-    }
-    return retry
-
-
-def _llama_summary(text: str) -> dict[str, Any]:
-    english = _llama_english(text)
-    persian = _llama_persian(english)
-    return {
-        **english,
-        **persian,
-    }
+def _with_persian(english: dict[str, Any]) -> dict[str, Any]:
+    fill_persian(english, force=True)
+    return english
 
 
 def generate_summary(text: str, require_ollama: bool = False) -> dict[str, Any]:
-    """Generate a summary. Never raises unless require_ollama=True and Llama is down."""
+    """English brief from Llama (or extractive), then machine-translated Persian."""
     text = safe_str(text)
     if len(text) < 50:
         return _empty_result("No valid text provided for summarization.", "none")
     if require_ollama and not ollama_available():
         raise RuntimeError(
-            f"Ollama is required for Persian briefs. Start the daemon and pull {OLLAMA_MODEL} "
+            f"Ollama is required for English briefs. Start the daemon and pull {OLLAMA_MODEL} "
             f"(installed tag is resolved automatically, e.g. llama3.2 → llama3.2:3b). "
             f"(OLLAMA_HOST={OLLAMA_HOST})."
         )
     if not ollama_available():
-        logger.info("Ollama not reachable; using extractive English summary (no Persian)")
-        return extractive_summary(text)
+        logger.info("Ollama not reachable; using extractive English, then translating to Persian")
+        return _with_persian(extractive_summary(text))
     try:
-        return _llama_summary(text)
+        return _with_persian(_llama_english(text))
     except Exception as exc:
         if require_ollama:
             raise
         logger.warning("Llama summarization failed (%s); using extractive fallback", exc)
-        return extractive_summary(text)
+        return _with_persian(extractive_summary(text))

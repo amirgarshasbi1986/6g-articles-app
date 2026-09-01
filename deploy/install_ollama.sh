@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Install Ollama and pull the model used for English + Persian briefs.
+# Install Ollama and pull the model used for English briefs.
 # Run on the VM: bash deploy/install_ollama.sh
 set -euo pipefail
 

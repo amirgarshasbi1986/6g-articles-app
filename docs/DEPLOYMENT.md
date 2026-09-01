@@ -37,10 +37,12 @@ bash deploy/bootstrap_vm.sh
 
 Hard-refresh the host browser (`Ctrl+Shift+R` / `Cmd+Shift+R`) so the new self-hosted fonts load. Check `http://192.168.172.140:3000/static/fonts/source-sans-3-400.woff2` returns a file, not 404.
 
-To check Llama and every other service: see [troubleshoot.md](../troubleshoot.md). Short form on the VM:
+To check Llama, Argos, and every other service: see [troubleshoot.md](../troubleshoot.md). Short form on the VM:
 
 ```bash
 cd /home/amir/projects/6g_weekly && source .venv/bin/activate && PYTHONPATH=. python -m backend.check --live
+bash deploy/install_translate.sh
+python -m backend.translate
 ```
 
 ### Open from the HOST (the machine that runs the VM)

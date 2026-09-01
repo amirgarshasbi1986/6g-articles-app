@@ -1,4 +1,8 @@
-"""Fill Persian brief fields for stored papers and news items."""
+"""Fill Persian brief fields for stored papers and news items.
+
+Glossary substitution is a last-resort fallback for old JSON.
+Live weeks use backend.translate (Argos en→fa).
+"""
 from __future__ import annotations
 
 import re
@@ -97,7 +101,7 @@ def looks_persian(text: str, min_fa: int = 30) -> bool:
 
 
 def translate_brief(text: str) -> str:
-    """Glossary fallback only. Production Persian briefs come from Llama."""
+    """Glossary fallback only. Production Persian briefs come from Argos Translate."""
     text = safe_str(text)
     if not text:
         return ""

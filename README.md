@@ -40,14 +40,17 @@ python -m backend.app --from-json data/articles/2025-50.json --week 2025-50 --li
 
 Weekly lists and summaries are stored in **`data/articles/`** (papers) and **`data/news/`** (industry). A paper that already appeared in an earlier week is not listed again.
 
-Persian briefs need **Ollama + Llama** on the VM (the glossary fallback is not used for the public site). Install and run week 36:
+Persian briefs: **Llama writes English**, then **Argos Translate** (en→fa) fills Farsi. Do not ask llama3.2 to author Persian.
 
 ```bash
 bash deploy/install_ollama.sh
-bash deploy/run_week.sh 2026-36
+bash deploy/install_translate.sh
+python -m backend.week --week 2026-36 --reset          # wipe that week
+python -m backend.week --week 2026-36                  # search + English + Argos FA
+# If English is already good and you only need new Farsi:
+# python -m backend.week --week 2026-36 --retranslate
+python -m backend.week --week 2026-36 --preview
 ```
-
-Then `python -m backend.week --week 2026-36 --preview` to read English vs Persian side by side. Details: [troubleshoot.md](troubleshoot.md).
 
 ## Docs
 

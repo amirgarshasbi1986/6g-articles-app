@@ -49,9 +49,28 @@ curl -s http://192.168.172.140:3000/health
 | `telegram_configured` | `true` only if tokens set | Auto-post will try |
 | `linkedin_configured` | `true` only if opt-in + tokens | LinkedIn will try |
 
-If the site is up but `ollama` is `false`, **English extractive summaries still work**. Persian briefs stay empty until Llama is up — the site will not show mixed glossary Farsi.
+If the site is up but `ollama` is `false`, **English extractive summaries still work**. Persian needs **Argos Translate** (`bash deploy/install_translate.sh`). The site will not show mixed glossary Farsi.
 
-### Install Ollama on the VM (for real Persian)
+### Install Argos (real English→Persian)
+
+llama3.2 is a weak Farsi writer. Production Persian comes from Argos Translate (en→fa), with Helsinki-NLP `opus-mt-en-fa` as an optional fallback.
+
+```bash
+cd /home/amir/projects/6g_weekly
+git pull --ff-only origin cursor/6g-site-weekly-pipeline-01fc
+source .venv/bin/activate
+export PYTHONPATH=.
+bash deploy/install_translate.sh
+python -m backend.translate --test "This paper studies 6G RIS and ISAC in the THz band."
+```
+
+If the Argos package index is blocked, copy `translate-en_fa.argosmodel` onto the VM and:
+
+```bash
+python -m backend.translate --install-from /path/to/translate-en_fa.argosmodel
+```
+
+### Install Ollama on the VM (English briefs)
 
 ```bash
 cd /home/amir/projects/6g_weekly
@@ -64,7 +83,7 @@ python -m backend.check --live
 
 Need **~4 GB RAM minimum** (8 GB is more comfortable) for `llama3.2`. If `ollama.com` is blocked, download the Linux binary from [Ollama releases](https://github.com/ollama/ollama/releases) and copy the model folder from another machine into `~/.ollama`.
 
-Optional: a stronger Farsi model, if you have RAM:
+Optional: a stronger **English** writer if you have RAM. Persian still goes through Argos.
 
 ```bash
 ollama pull qwen2.5:7b
@@ -72,17 +91,29 @@ ollama pull qwen2.5:7b
 # OLLAMA_MODEL=qwen2.5:7b
 ```
 
-### Fetch week 36 and check summary quality
+### Fetch week 36, wipe bad Persian, and check quality
+
+llama3.2 mixed English into Farsi. Wipe week 36 and refill with Argos:
 
 ```bash
+cd /home/amir/projects/6g_weekly
+source .venv/bin/activate
+export PYTHONPATH=.
+bash deploy/install_translate.sh
+
+# Keep the same papers; only redo Farsi (fast, recommended if English is already good)
+python -m backend.week --week 2026-36 --retranslate
+
+# Or delete the week and search again (slow: Llama English + Argos FA)
+python -m backend.week --week 2026-36 --reset
 bash deploy/run_week.sh 2026-36
 ```
 
-That searches new unique papers, writes `data/articles/2026-36.json`, and prints each English brief next to its Persian brief. CPU Llama can take 15–40 minutes.
+`--preview` prints each English brief next to its Persian brief. CPU Llama can take 15–40 minutes; Argos retranslate is usually a few minutes.
 
 ```bash
-python -m backend.week --week 2026-36 --preview      # read stored briefs again
-python -m backend.week --week 2026-36 --resummarize  # Llama again, no new search
+python -m backend.week --week 2026-36 --preview         # read stored briefs again
+python -m backend.week --week 2026-36 --resummarize     # Llama English again, then Argos FA
 ```
 
 ---
@@ -204,16 +235,24 @@ print("method", result["method"])
 print("summary", (result["summary"] or "")[:240])
 print("has_fa", bool(result.get("summary_fa")))
 print("persian_ok", result.get("summary_fa", "")[:80])
+print("translate", result.get("translate_method"))
 PY
 ```
 
 | `method` | Meaning |
 | --- | --- |
-| `ollama:llama3.2` (or your model name) | Llama worked |
+| `ollama:llama3.2` (or your model name) | Llama wrote the English brief |
 | `extractive` | Ollama down or generate failed; keyword fallback |
 | `none` | Input text too short |
 
-After a weekly job, open a paper brief: if Llama ran, you should see a 60-second operator takeaway and often a Persian block. Extractive English takeaways start with “For operators” and leave Persian empty.
+| `translate_method` | Meaning |
+| --- | --- |
+| `argos-en-fa` | Argos Translate (this is the good path) |
+| `marian-en-fa` | Helsinki opus-mt-en-fa |
+| `ollama-translate` | Llama used as a translator — weak Farsi, install Argos |
+| `none` | No translator installed |
+
+After a weekly job, open a paper brief: English from Llama, Persian from Argos. Extractive English takeaways start with “For operators”. The site hides Farsi that still looks like English.
 
 ### 3.5 Common Llama failures
 
@@ -252,13 +291,23 @@ Postgres (optional): check `DATABASE_URL` in `.env`, then `psql "$DATABASE_URL" 
 
 ## 5. Weekly pipeline (papers + news + briefs)
 
-Live fetch for the current week (needs network + Ollama for Persian):
+Live fetch for the current week (needs network + Ollama for English + Argos for Persian):
 
 ```bash
+bash deploy/install_translate.sh
 bash deploy/run_week.sh 2026-36
 ```
 
-**Good:** writes `data/articles/2026-36.json` with **new unique** papers (not last week's list) and prints English vs Persian. Log lines mention `ollama:llama3.2`. Duplicate papers from earlier weeks are skipped.
+**Good:** writes `data/articles/2026-36.json` with **new unique** papers (not last week's list) and prints English vs Persian. Log lines mention `argos-en-fa`. Duplicate papers from earlier weeks are skipped.
+
+To throw away a bad week-36 run and refill Farsi:
+
+```bash
+python -m backend.week --week 2026-36 --reset
+python -m backend.week --week 2026-36
+# faster if JSON is already there:
+python -m backend.week --week 2026-36 --retranslate
+```
 
 Do **not** feed last week's JSON into `--week 2026-36` — uniqueness will drop every paper that already ran.
 
@@ -322,7 +371,7 @@ All tests should be `OK`. They do **not** require Ollama (summarizer falls back)
 | What you see | Check |
 | --- | --- |
 | Host browser cannot open the site | §2 + bridged/NAT in [DEPLOYMENT.md](docs/DEPLOYMENT.md) |
-| Site OK, summaries generic / no Persian | §3 Llama |
+| Site OK, summaries generic / no Persian | §1 Argos + §3 Llama |
 | `/health` db disconnected | §4 |
 | Empty Papers/News after Sunday | §5 pipeline + API keys in `.env` |
 | Studio visible to everyone | `ADMIN_PASSWORD` + restart; nav must not link `/studio` |
