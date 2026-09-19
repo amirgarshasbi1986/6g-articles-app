@@ -54,6 +54,7 @@ python -m backend.week --week 2026-36 --preview
 
 ## Docs
 
+- **[Runbook: install, run, check results, fix](RUNBOOK.md)** ← start here
 - [Troubleshoot (Llama, website, DB)](troubleshoot.md)
 - [Deploy, domain, VPS](docs/DEPLOYMENT.md)
 - [NotebookLM (private studio)](docs/NOTEBOOKLM.md)
