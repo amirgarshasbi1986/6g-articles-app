@@ -1,0 +1,11 @@
+{
+  "id": "episode-id",
+  "title": "Paper title",
+  "summary": "Short card text",
+  "summary_short": "Short card text",
+  "summary_long": "Longer episode page text",
+  "article_link": "https://arxiv.org/abs/xxxx.xxxxx",
+  "video_path": "episode-id.mp4",
+  "path": "episode-id.mp3",
+  "pdf_path": "episode-id.pdf"
+}

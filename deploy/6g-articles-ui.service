@@ -1,0 +1,14 @@
+[Unit]
+Description=6G Telecom website
+After=network.target
+
+[Service]
+User=amir
+WorkingDirectory=/home/amir/projects/6g_weekly
+Environment=PYTHONPATH=/home/amir/projects/6g_weekly
+EnvironmentFile=-/home/amir/projects/6g_weekly/.env
+ExecStart=/home/amir/projects/6g_weekly/.venv/bin/gunicorn --bind 0.0.0.0:3000 --workers 2 ui:app
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}{{ t('imt.title') }} — {{ app_name }}{% endblock %}
+{% block hero %}
+{% set banner_image = 'photo-ntn-satellite.png' %}
+{% set banner_kicker = t('imt.kicker') %}
+{% set banner_title = t('imt.title') %}
+{% include "partials/page_banner.html" %}
+{% endblock %}
+{% block content %}
+{% for block in coverage %}
+<section class="mb-5">
+  <div class="card p-4">
+    <div class="topic-chip">{{ block.scenario.slug }} · {{ block.count }}</div>
+    <h2 class="h4 mt-2">{% if lang == 'fa' %}{{ block.scenario.name_fa }}{% else %}{{ block.scenario.name }}{% endif %}</h2>
+    <p>{% if lang == 'fa' %}{{ block.scenario.fa }}{% else %}{{ block.scenario.en }}{% endif %}</p>
+    <ul class="mb-0">
+      {% for paper in block.papers %}
+        <li class="mb-2"><a href="/articles/{{ paper.week }}/{{ paper.slug }}">{{ paper.title }}</a></li>
+      {% else %}
+        <li class="text-muted-2">{{ t('home.empty_papers') }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endfor %}
+{% endblock %}

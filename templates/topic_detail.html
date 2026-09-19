@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}{{ topic.label }} — {{ app_name }}{% endblock %}
+{% block hero %}
+{% set banner_image = 'photo-lab-anechoic.png' %}
+{% set banner_kicker = 'Topic' %}
+{% set banner_title = topic.label %}
+{% include "partials/page_banner.html" %}
+{% endblock %}
+{% block content %}
+<div class="row g-4">
+  {% for article in articles %}
+  <div class="col-md-6">
+    {% set selected_week = article.week %}
+    {% include "partials/article_card.html" %}
+  </div>
+  {% else %}
+  <div class="col-12"><div class="empty-state">No tagged papers yet. They appear after the Sunday job.</div></div>
+  {% endfor %}
+</div>
+{% endblock %}

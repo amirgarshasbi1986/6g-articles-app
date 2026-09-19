@@ -1,0 +1,252 @@
+[
+  {
+    "title": "Sharing Intelligent Reflecting Surfaces in Multi-Operator Communication Systems for Sustainable 6G Networks",
+    "authors": "Hiroaki Hashida, Yuichi Kawamoto, Nei Kato",
+    "publish_date": "2025-11-07",
+    "link": "http://arxiv.org/abs/2511.04969v1",
+    "summary": "This study proposes an IRS sharing system to address efficiency and interference issues in multi-operator 6G networks. It demonstrates that sharing a common IRS infrastructure among multiple operators can balance performance and fairness.",
+    "key_points": [
+      "IRS sharing for efficient resource management",
+      "Minimizing interoperator interference",
+      "Balancing performance among MNOs",
+      "Enhancing network flexibility and reducing costs",
+      "Supporting sustainable 6G networks"
+    ],
+    "week": "2025-47",
+    "topics": [
+      "6g-foundations",
+      "ris"
+    ],
+    "score_breakdown": {
+      "topic": 0.85,
+      "ideas": 0.15,
+      "recency": 0.08,
+      "source": 0.78,
+      "completeness": 0.6
+    },
+    "relevance_score": 51.36,
+    "slug": "sharing-intelligent-reflecting-surfaces-in-multi-operator-communication-systems--4041e91b",
+    "category": "academic",
+    "summary_fa": "چکیده: This study proposes an IRS sharing system to address efficiency and interference issues in multi-operator ۶جی networks. It demonstrates that sharing a common IRS infrastructure among multiple operators can balance performance and fairness.",
+    "key_points_fa": [
+      "چکیده: IRS sharing for efficient resource management",
+      "چکیده: Minimizing interoperator interference",
+      "چکیده: Balancing performance among MNOs",
+      "چکیده: Enhancing network flexibility and reducing costs",
+      "چکیده: Supporting sustainable ۶جی networks"
+    ],
+    "operator_takeaway_fa": ""
+  },
+  {
+    "title": "Distributed Intelligent Sensing and Communications for 6G: Architecture and Use Cases",
+    "authors": "Kyriakos Stylianopoulos, Giyyarpuram Madhusudan, Guillaume Jornod, Sami Mekki, Francesca Costanzo, Hui Chen, Placido Mursia, Maurizio Crozzoli, Emilio Calvanese Strinati, George C. Alexandropoulos, Henk Wymeersch",
+    "publish_date": "2025-04-17",
+    "link": "http://arxiv.org/abs/2504.12765v1",
+    "summary": "DISAC framework redefines ISAC for 6G by leveraging distributed architectures for scalability, adaptability, and resource efficiency.                                                                   ",
+    "key_points": [
+      "Advanced data representation",
+      "Seamless target handover support",
+      "Heterogeneous device compatibility",
+      "Improved precision and safety in smart factory shop floors and VRU protection"
+    ],
+    "week": "2025-47",
+    "topics": [
+      "6g-foundations",
+      "isac"
+    ],
+    "score_breakdown": {
+      "topic": 0.77,
+      "ideas": 0.22,
+      "recency": 0.02,
+      "source": 0.78,
+      "completeness": 0.6
+    },
+    "relevance_score": 48.66,
+    "slug": "distributed-intelligent-sensing-and-communications-for-6g-architecture-and-use-c-45e0ae90",
+    "category": "academic",
+    "summary_fa": "چکیده: DISAC framework redefines آی‌سک for ۶جی by leveraging distributed architectures for scalability, adaptability, and resource efficiency.",
+    "key_points_fa": [
+      "چکیده: Advanced data representation",
+      "چکیده: Seamless target handover support",
+      "چکیده: Heterogeneous device compatibility",
+      "چکیده: Improved precision and safety in smart factory shop floors and VRU protection"
+    ],
+    "operator_takeaway_fa": ""
+  },
+  {
+    "title": "Towards 6G Intelligence: The Role of Generative AI in Future Wireless Networks",
+    "authors": "Muhammad Ahmed Mohsin, Junaid Ahmad, Muhammad Hamza Nawaz, Muhammad Ali Jamshed",
+    "publish_date": "2025-08-27",
+    "link": "http://arxiv.org/abs/2508.19495v1",
+    "summary": "Error generating summary.",
+    "key_points": [],
+    "week": "2025-47",
+    "topics": [
+      "6g-foundations"
+    ],
+    "score_breakdown": {
+      "topic": 0.65,
+      "ideas": 0.15,
+      "recency": 0.02,
+      "source": 0.78,
+      "completeness": 0.6
+    },
+    "relevance_score": 42.56,
+    "slug": "towards-6g-intelligence-the-role-of-generative-ai-in-future-wireless-networks-2a131ece",
+    "category": "academic",
+    "summary_fa": "چکیده: Error generating summary.",
+    "key_points_fa": [],
+    "operator_takeaway_fa": ""
+  },
+  {
+    "title": "Strengthening Multi-Robot Systems for SAR: Co-Designing Robotics and Communication Towards 6G",
+    "authors": "Juan Bravo-Arrabal, Ricardo Vázquez-Martín, J. J. Fernández-Lozano, Alfonso García-Cerezo",
+    "publish_date": "2025-04-02",
+    "link": "http://arxiv.org/abs/2504.01940v1",
+    "summary": "This paper presents field-tested use cases for mobile robots and communication systems in Search and Rescue missions, highlighting the importance of Edge-Cloud architectures based on 5G Standalone for effective cooperation between multiple robots ...",
+    "key_points": [
+      "Co-design of mobile robots and communication systems",
+      "Use of Hybrid Wireless Sensor Networks (H-WSNs) for risk detection",
+      "Real-time SLAM via Multi-Access Edge Computing (MEC)",
+      "Importance of network slicing for emergency services",
+      "Challenges to be addressed by 6G technologies for enhanced emergency response capabilities"
+    ],
+    "week": "2025-47",
+    "topics": [
+      "6g-foundations"
+    ],
+    "score_breakdown": {
+      "topic": 0.65,
+      "ideas": 0.15,
+      "recency": 0.02,
+      "source": 0.78,
+      "completeness": 0.6
+    },
+    "relevance_score": 42.56,
+    "slug": "strengthening-multi-robot-systems-for-sar-co-designing-robotics-and-communicatio-3f41e9f3",
+    "category": "academic",
+    "summary_fa": "چکیده: این مقاله ارائه می‌کند field-tested use cases for mobile robots and communication systems in Search and Rescue missions, highlighting the importance of Edge-Cloud architectures based on نسل پنج Standalone for effective cooperation between multiple robots ...",
+    "key_points_fa": [
+      "چکیده: Co-design of mobile robots and communication systems",
+      "چکیده: Use of Hybrid Wireless Sensor Networks (H-WSNs) for risk detection",
+      "چکیده: Real-time SLAM via Multi-Access Edge Computing (MEC)",
+      "چکیده: Importance of network slicing for emergency services",
+      "چکیده: Challenges to be addressed by ۶جی technologies for enhanced emergency response capabilities"
+    ],
+    "operator_takeaway_fa": ""
+  },
+  {
+    "title": "Empowering AI-Native 6G Wireless Networks with Quantum Federated Learning",
+    "authors": "Shaba Shaon, Md Raihan Uddin, Dinh C. Nguyen, Seyyedali Hosseinalipour, Dusit Niyato, Octavia A. Dobre",
+    "publish_date": "2025-09-09",
+    "link": "http://arxiv.org/abs/2509.10559v1",
+    "summary": "This article investigates the integration of quantum federated learning (QFL) into AI-native 6G networks, overcoming classical FL's limitations with quantum techniques. It presents a case study demonstrating QFL's superiority and outlines practica...",
+    "key_points": [
+      "Quantum Federated Learning (QFL)",
+      "Overcoming classical FL limitations",
+      "Case study: QFL outperforms classical methods in model convergence",
+      "Challenges: Quantum state fragility, hardware constraints"
+    ],
+    "week": "2025-47",
+    "topics": [
+      "6g-foundations",
+      "ai-native",
+      "quantum"
+    ],
+    "score_breakdown": {
+      "topic": 1.0,
+      "ideas": 0.15,
+      "recency": 0.08,
+      "source": 0.78,
+      "completeness": 0.6
+    },
+    "relevance_score": 57.06,
+    "slug": "empowering-ai-native-6g-wireless-networks-with-quantum-federated-learning-d0d05907",
+    "category": "academic",
+    "summary_fa": "چکیده: This article investigates the integration of quantum یادگیری فدرال (QFL) into بومی هوش مصنوعی ۶جی networks, overcoming classical FL's limitations with quantum techniques. It presents a case study demonstrating QFL's superiority and outlines practica...",
+    "key_points_fa": [
+      "چکیده: Quantum یادگیری فدرال (QFL)",
+      "چکیده: Overcoming classical FL limitations",
+      "چکیده: Case study: QFL outperforms classical methods in model convergence",
+      "چکیده: Challenges: Quantum state fragility, hardware constraints"
+    ],
+    "operator_takeaway_fa": ""
+  },
+  {
+    "title": "Millimeter wave and terahertz communication",
+    "authors": "Karthikeyan V., Subbulakshmi K.",
+    "publish_date": "2025-01-01",
+    "link": "https://doi.org/10.1016/b978-0-443-27434-3.00004-0",
+    "summary": "No valid text provided for summarization.",
+    "key_points": [],
+    "week": "2025-47",
+    "topics": [
+      "terahertz"
+    ],
+    "score_breakdown": {
+      "topic": 0.2,
+      "ideas": 0.15,
+      "recency": 0.02,
+      "source": 0.65,
+      "completeness": 0.65
+    },
+    "relevance_score": 24.3,
+    "slug": "millimeter-wave-and-terahertz-communication-6f22f85b",
+    "category": "academic",
+    "summary_fa": "چکیده: متن معتبری برای خلاصه‌سازی داده نشد.",
+    "key_points_fa": [],
+    "operator_takeaway_fa": ""
+  },
+  {
+    "title": "Polarization-Insensitive Triple-Band Millimeter-Wave Absorber for 6G Radar Communication",
+    "authors": "Chattapadhyay Debojyoti, Ghosh Soumendu, Yadav Satyendra Singh, Sarkhel Abhishek",
+    "publish_date": "2025-01-01",
+    "link": "https://doi.org/10.1007/978-3-031-78802-4_23",
+    "summary": "No valid text provided for summarization.",
+    "key_points": [],
+    "week": "2025-47",
+    "topics": [
+      "6g-foundations",
+      "isac"
+    ],
+    "score_breakdown": {
+      "topic": 0.85,
+      "ideas": 0.15,
+      "recency": 0.02,
+      "source": 0.65,
+      "completeness": 0.65
+    },
+    "relevance_score": 49.0,
+    "slug": "polarization-insensitive-triple-band-millimeter-wave-absorber-for-6g-radar-commu-ccb3f129",
+    "category": "academic",
+    "summary_fa": "چکیده: متن معتبری برای خلاصه‌سازی داده نشد.",
+    "key_points_fa": [],
+    "operator_takeaway_fa": ""
+  },
+  {
+    "title": "Context Aware Spectrum Allocation for Indoor TeraHertz Communication in 6G",
+    "authors": "Patro Sumanta, Sumiti Sumiti, Rath Hemant Kumar",
+    "publish_date": "2025-01-01",
+    "link": "https://doi.org/10.1109/ncc63735.2025.10983887",
+    "summary": "No valid text provided for summarization.",
+    "key_points": [],
+    "week": "2025-47",
+    "topics": [
+      "6g-foundations",
+      "terahertz"
+    ],
+    "score_breakdown": {
+      "topic": 0.85,
+      "ideas": 0.15,
+      "recency": 0.02,
+      "source": 0.65,
+      "completeness": 0.65
+    },
+    "relevance_score": 49.0,
+    "slug": "context-aware-spectrum-allocation-for-indoor-terahertz-communication-in-6g-e9f4861e",
+    "category": "academic",
+    "summary_fa": "چکیده: متن معتبری برای خلاصه‌سازی داده نشد.",
+    "key_points_fa": [],
+    "operator_takeaway_fa": ""
+  }
+]

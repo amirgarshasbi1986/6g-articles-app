@@ -1,0 +1,242 @@
+[
+  {
+    "title": "Pilot Vector Perturbation Precoding for Scalable and Efficient Transmission in Ultra-Dense Massive MIMO 6G Networks",
+    "authors": "Yuvaraj N., Veerappan Kousik Nalliyanna Goundar, Raja R. Arshath",
+    "publish_date": "2025-01-01",
+    "link": "https://doi.org/10.1109/indiscon66021.2025.11254415",
+    "summary": "No valid text provided for summarization.",
+    "key_points": [],
+    "week": "2025-49",
+    "topics": [
+      "6g-foundations",
+      "mimo"
+    ],
+    "score_breakdown": {
+      "topic": 0.85,
+      "ideas": 0.15,
+      "recency": 0.02,
+      "source": 0.65,
+      "completeness": 0.65
+    },
+    "relevance_score": 49.0,
+    "slug": "pilot-vector-perturbation-precoding-for-scalable-and-efficient-transmission-in-u-05e15fb5",
+    "category": "academic",
+    "summary_fa": "چکیده: متن معتبری برای خلاصه‌سازی داده نشد.",
+    "key_points_fa": [],
+    "operator_takeaway_fa": ""
+  },
+  {
+    "title": "Digital Twin Assisted Beamforming Design for Integrated Sensing and Communication Systems",
+    "authors": "Shuaifeng Jiang, Ahmed Alkhateeb",
+    "publish_date": "2024-12-10",
+    "link": "http://arxiv.org/abs/2412.07180v1",
+    "summary": "This paper proposes a digital twin-based beamforming design for integrated sensing and communication (ISAC) systems, utilizing electromagnetic 3D models and ray tracing to optimize joint sensing and communication beamforming.",
+    "key_points": [
+      "Near-optimal target sensing SNR in both LoS and NLoS dominant areas",
+      "Ensures required SINR for communication user",
+      "Potential of leveraging digital twins for ISAC systems"
+    ],
+    "week": "2025-49",
+    "topics": [
+      "isac",
+      "mimo"
+    ],
+    "score_breakdown": {
+      "topic": 0.4,
+      "ideas": 0.22,
+      "recency": 0.02,
+      "source": 0.78,
+      "completeness": 0.6
+    },
+    "relevance_score": 34.6,
+    "slug": "digital-twin-assisted-beamforming-design-for-integrated-sensing-and-communicatio-bcbc78b0",
+    "category": "academic",
+    "summary_fa": "چکیده: این مقاله پیشنهاد می‌کند a همزاد دیجیتال-based شکل‌دهی پرتو design for حسگری و ارتباط یکپارچه (آی‌سک) systems, utilizing electromagnetic 3D models and ray tracing to optimize joint sensing and communication شکل‌دهی پرتو.",
+    "key_points_fa": [
+      "چکیده: Near-optimal target sensing SNR in both LoS and NLoS dominant areas",
+      "چکیده: Ensures required SINR for communication user",
+      "چکیده: Potential of leveraging digital twins for آی‌سک systems"
+    ],
+    "operator_takeaway_fa": ""
+  },
+  {
+    "title": "Beyond Diagonal Intelligent Reflecting Surface Aided Integrated Sensing and Communication",
+    "authors": "Shuo Zheng, Shuowen Zhang",
+    "publish_date": "2025-05-22",
+    "link": "http://arxiv.org/abs/2505.16230v2",
+    "summary": "This paper proposes a new IRS architecture called BD-IRS for uplink integrated sensing and communication (ISAC) systems. It aims to estimate the location of an active target while minimizing mutual interference between sensing and communication.",
+    "key_points": [
+      "Posterior Cram\\u00e9r-Rao bound derivation",
+      "BD-IRS reflection matrix constraints",
+      "Sensing performance metric characterization"
+    ],
+    "week": "2025-49",
+    "topics": [
+      "isac",
+      "ris"
+    ],
+    "score_breakdown": {
+      "topic": 0.4,
+      "ideas": 0.15,
+      "recency": 0.02,
+      "source": 0.78,
+      "completeness": 0.6
+    },
+    "relevance_score": 33.06,
+    "slug": "beyond-diagonal-intelligent-reflecting-surface-aided-integrated-sensing-and-comm-4e3dd827",
+    "category": "academic",
+    "summary_fa": "چکیده: این مقاله پیشنهاد می‌کند a new IRS architecture called BD-IRS for uplink حسگری و ارتباط یکپارچه (آی‌سک) systems. It aims to estimate the location of an active target while minimizing mutual interference between sensing and communication.",
+    "key_points_fa": [
+      "چکیده: Posterior Cram\\u00e9r-Rao bound derivation",
+      "چکیده: BD-IRS reflection matrix constraints",
+      "چکیده: Sensing performance metric characterization"
+    ],
+    "operator_takeaway_fa": ""
+  },
+  {
+    "title": "Securing Integrated Sensing and Communication Against a Mobile Adversary: A Stackelberg Game with Deep Reinforcement Learning",
+    "authors": "Milad Tatar Mamaghani, Xiangyun Zhou, Nan Yang, A. Lee Swindlehurst",
+    "publish_date": "2025-01-04",
+    "link": "http://arxiv.org/abs/2501.02271v2",
+    "summary": "This article proposes a game-theoretic model to enhance secure integrated sensing and communication system against M-UAVs. It uses non-cooperative Stackelberg games and low-complexity successive convex approximation with deep reinforcement learnin...",
+    "key_points": [
+      "Game-theoretic model for ISAC",
+      "Non-cooperative Stackelberg game approach",
+      "Low-complexity SCA combined with DRL for M-UAV trajectory planning"
+    ],
+    "week": "2025-49",
+    "topics": [
+      "isac"
+    ],
+    "score_breakdown": {
+      "topic": 0.2,
+      "ideas": 0.15,
+      "recency": 0.02,
+      "source": 0.78,
+      "completeness": 0.6
+    },
+    "relevance_score": 25.46,
+    "slug": "securing-integrated-sensing-and-communication-against-a-mobile-adversary-a-stack-691e7492",
+    "category": "academic",
+    "summary_fa": "چکیده: This article proposes a game-theoretic model to enhance secure حسگری و ارتباط یکپارچه system against M-UAVs. It uses non-cooperative Stackelberg games and low-complexity successive convex approximation with deep reinforcement learnin...",
+    "key_points_fa": [
+      "چکیده: Game-theoretic model for آی‌سک",
+      "چکیده: Non-cooperative Stackelberg game approach",
+      "چکیده: Low-complexity SCA combined with DRL for M-UAV trajectory planning"
+    ],
+    "operator_takeaway_fa": ""
+  },
+  {
+    "title": "Integrating Sensing and Communications in 6G? Not Until It Is Secure to Do So",
+    "authors": "Nanchi Su, Fan Liu, Jiaqi Zou, Christos Masouros, George C. Alexandropoulos, Alain Mourad, Javier Lorca Hernando, Qinyu Zhang, Tse-Tin Chan",
+    "publish_date": "2025-03-19",
+    "link": "http://arxiv.org/abs/2503.15243v1",
+    "summary": "ISAC enhances spectrum and energy efficiency but faces security, privacy, and trustworthiness challenges. This article reviews physical-layer strategies to address these concerns, including AN injection, cooperative jamming, and CI.",
+    "key_points": [
+      "Mitigating eavesdropping risks",
+      "Safeguarding communication data and sensing information",
+      "Unique privacy issues in ISAC",
+      "Cooperative jamming for enhanced security"
+    ],
+    "week": "2025-49",
+    "topics": [
+      "6g-foundations",
+      "isac"
+    ],
+    "score_breakdown": {
+      "topic": 0.77,
+      "ideas": 0.15,
+      "recency": 0.02,
+      "source": 0.78,
+      "completeness": 0.6
+    },
+    "relevance_score": 47.12,
+    "slug": "integrating-sensing-and-communications-in-6g-not-until-it-is-secure-to-do-so-1102326f",
+    "category": "academic",
+    "summary_fa": "چکیده: آی‌سک enhances spectrum and energy efficiency but faces security, privacy, and trustworthiness challenges. This article reviews physical-layer strategies to address these concerns, including AN injection, cooperative jamming, and CI.",
+    "key_points_fa": [
+      "چکیده: Mitigating eavesdropping risks",
+      "چکیده: Safeguarding communication data and sensing information",
+      "چکیده: Unique privacy issues in آی‌سک",
+      "چکیده: Cooperative jamming for enhanced security"
+    ],
+    "operator_takeaway_fa": ""
+  },
+  {
+    "title": "Waveform Design Aspects for 6G-Integrated Communication and Sensing",
+    "authors": "Winkler Volker",
+    "publish_date": "2025-01-01",
+    "link": "https://doi.org/10.23919/irs64527.2025.11046149",
+    "summary": "No valid text provided for summarization.",
+    "key_points": [],
+    "week": "2025-49",
+    "topics": [
+      "6g-foundations"
+    ],
+    "score_breakdown": {
+      "topic": 0.65,
+      "ideas": 0.22,
+      "recency": 0.02,
+      "source": 0.65,
+      "completeness": 0.65
+    },
+    "relevance_score": 42.94,
+    "slug": "waveform-design-aspects-for-6g-integrated-communication-and-sensing-cedfe0ca",
+    "category": "academic",
+    "summary_fa": "چکیده: متن معتبری برای خلاصه‌سازی داده نشد.",
+    "key_points_fa": [],
+    "operator_takeaway_fa": ""
+  },
+  {
+    "title": "RSMA-enabled RIS-assisted Integrated Sensing and Communication for 6G: A Comprehensive Survey",
+    "authors": "Adams Abdul-Manan Zakari, Abdelhadi Ahmed",
+    "publish_date": "2025-01-01",
+    "link": "https://doi.org/10.36227/techrxiv.176463782.21843700/v1",
+    "summary": "No valid text provided for summarization.",
+    "key_points": [],
+    "week": "2025-49",
+    "topics": [
+      "6g-foundations",
+      "isac",
+      "ris"
+    ],
+    "score_breakdown": {
+      "topic": 1.0,
+      "ideas": 0.27,
+      "recency": 0.02,
+      "source": 0.65,
+      "completeness": 0.65
+    },
+    "relevance_score": 57.34,
+    "slug": "rsma-enabled-ris-assisted-integrated-sensing-and-communication-for-6g-a-comprehe-8da97168",
+    "category": "academic",
+    "summary_fa": "چکیده: متن معتبری برای خلاصه‌سازی داده نشد.",
+    "key_points_fa": [],
+    "operator_takeaway_fa": ""
+  },
+  {
+    "title": "Ran Slicing Design Policy for Integrated Sensing, Communication, and Computation",
+    "authors": "Wang Ranyin, Friderikos Vasilis",
+    "publish_date": "2025-01-01",
+    "link": "https://doi.org/10.1109/eucnc/6gsummit63408.2025.11036910",
+    "summary": "No valid text provided for summarization.",
+    "key_points": [],
+    "week": "2025-49",
+    "topics": [
+      "isac"
+    ],
+    "score_breakdown": {
+      "topic": 0.2,
+      "ideas": 0.15,
+      "recency": 0.02,
+      "source": 0.65,
+      "completeness": 0.65
+    },
+    "relevance_score": 24.3,
+    "slug": "ran-slicing-design-policy-for-integrated-sensing-communication-and-computation-cddabf36",
+    "category": "academic",
+    "summary_fa": "چکیده: متن معتبری برای خلاصه‌سازی داده نشد.",
+    "key_points_fa": [],
+    "operator_takeaway_fa": ""
+  }
+]

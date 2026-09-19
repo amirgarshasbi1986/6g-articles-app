@@ -1,0 +1,125 @@
+[
+  {
+    "title": "3GPP RAN starts the 6G study item: what operators should watch in Release 20",
+    "authors": "3GPP",
+    "publish_date": "2026-08-18",
+    "link": "https://www.3gpp.org/",
+    "summary": "The 3GPP radio-access group has opened the 6G study that will feed Release 20. Early work focuses on the 7–24 GHz (FR3) candidate range, AI-native RAN control, and how ISAC would sit next to existing NR carriers rather than as a separate radio.",
+    "summary_fa": "گروه دسترسی رادیویی ۳جی‌پی‌پی مطالعه ۶جی را برای ریلیز ۲۰ آغاز کرده است. تمرکز اولیه روی باند نامزد ۷ تا ۲۴ گیگاهرتز (اف‌آر۳)، کنترل بومی هوش مصنوعی در رن، و جایگاه آی‌سک کنار حامل‌های ان‌آر موجود است.",
+    "key_points": [
+      "Release 20 is the first 3GPP vehicle that can carry 6G study conclusions into specs.",
+      "FR3 (upper mid-band) is the spectrum item operators can plan against before THz hardware is ready.",
+      "ISAC is being treated as a usage scenario, not a bolt-on radar box."
+    ],
+    "key_points_fa": [
+      "ریلیز ۲۰ نخستین وسیله ۳جی‌پی‌پی برای تبدیل نتیجه مطالعه ۶جی به مشخصات است.",
+      "اف‌آر۳ طیفی است که اپراتور می‌تواند پیش از سخت‌افزار تراهرتز برای آن برنامه بریزد.",
+      "آی‌سک به‌عنوان سناریوی کاربری دیده می‌شود، نه یک رادار جدا."
+    ],
+    "operator_takeaway": "For operators: freeze a 2027–2028 FR3 optioneering note (site density, indoor loss, existing C-band overlay) before buying THz trial kits. Track the RAN1 ISAC study for whether sensing shares the NR carrier or needs a dedicated slot.",
+    "operator_takeaway_fa": "برای اپراتور: پیش از خرید کیت آزمایش تراهرتز، یک یادداشت گزینه‌سنجی اف‌آر۳ برای ۲۰۲۷–۲۰۲۸ بنویسید (تراکم سایت، افت داخلی، همپوشانی سی-بند). مطالعه آی‌سک ران۱ را دنبال کنید که حسگری روی همان حامل ان‌آر است یا شکاف جدا می‌خواهد.",
+    "week": "2026-35",
+    "source": "3gpp",
+    "category": "industry",
+    "topics": [
+      "standards",
+      "6g-foundations",
+      "isac"
+    ],
+    "relevance_score": 78,
+    "selected_for_media": false,
+    "slug": "3gpp-ran-6g-study-item-release-20-fr3"
+  },
+  {
+    "title": "ITU IMT-2030 usage scenarios move from vision slides to evaluation templates",
+    "authors": "ITU-R",
+    "publish_date": "2026-08-12",
+    "link": "https://www.itu.int/en/ITU-R/",
+    "summary": "ITU-R working groups are turning the six IMT-2030 usage scenarios into evaluation templates vendors and operators will use in the next capability submission round. Immersive communication and integrated sensing now have draft KPI tables; ubiquitous connectivity explicitly includes non-terrestrial layers.",
+    "summary_fa": "گروه‌های کاری آی‌تی‌یوآر شش سناریوی کاربری آی‌ام‌تی-۲۰۳۰ را به قالب ارزیابی تبدیل می‌کنند. ارتباط غوطه‌ور و حس یکپارچه جدول پیش‌نویس شاخص دارند؛ اتصال همه‌جا لایه غیرزمینی را صریح شامل می‌شود.",
+    "key_points": [
+      "The six scenarios are now the scoring grid, not only a vision poster.",
+      "NTN is inside ubiquitous connectivity, so satellite teams should sit in the same 6G steering meeting as RAN.",
+      "Hyper-reliable / low-latency targets are tighter than 5G URLLC."
+    ],
+    "operator_takeaway": "For operators: map each IMT-2030 scenario to one live product line (FWA, factory URLLC, maritime NTN, campus XR). Gaps in that map are where RFP language will change first.",
+    "operator_takeaway_fa": "برای اپراتور: هر سناریوی آی‌ام‌تی-۲۰۳۰ را به یک خط محصول زنده وصل کنید (اکسس بی‌سیم ثابت، یوآرال‌ال‌سی کارخانه، ان‌تی‌ان دریایی، واقعیت گسترش‌یافته پردیس). جاهای خالی همان‌جاهایی است که زبان مناقصه زودتر عوض می‌شود.",
+    "week": "2026-35",
+    "source": "itu",
+    "category": "industry",
+    "topics": [
+      "standards",
+      "urllc"
+    ],
+    "relevance_score": 74,
+    "selected_for_media": false,
+    "slug": "itu-imt-2030-evaluation-templates",
+    "key_points_fa": [
+      "چکیده: The six scenarios are now the scoring grid, not only a vision poster.",
+      "ان‌تی‌ان is inside ubiquitous connectivity, so satellite teams should sit in the same ۶جی steering meeting as RAN.",
+      "Hyper-reliable / low-latency targets are tighter than نسل پنج یوآرال‌ال‌سی."
+    ]
+  },
+  {
+    "title": "IEEE Spectrum: RIS walls leave the lab — coverage fill without a new macro site",
+    "authors": "IEEE Spectrum",
+    "publish_date": "2026-08-08",
+    "link": "https://spectrum.ieee.org/",
+    "summary": "Field trials of reconfigurable intelligent surfaces at millimetre-wave are moving from anechoic chambers onto building façades. Early operator pilots report filling indoor dead zones that would otherwise need a small cell, at the cost of extra control signalling and a new site-acquisition category (passive panel, not a base station).",
+    "summary_fa": "آزمایش میدانی سطح هوشمند بازپیکربندی‌پذیر در موج میلی‌متری از اتاق بدون پژواک به نمای ساختمان رسیده است. خلبان‌های اولیه اپراتور می‌گویند نقاط کور داخلی را بدون سلول کوچک پر می‌کنند، با هزینه نشانه‌دهی کنترل اضافه و دسته جدید تملک سایت.",
+    "key_points": [
+      "RIS is being sold as a coverage tool, not only a research antenna.",
+      "The operational question is who owns the controller: RAN vendor, building owner, or operator RIC.",
+      "mmWave indoor loss is the first business case; THz comes later."
+    ],
+    "operator_takeaway": "For operators: add a RIS line-item to the 2027 RAN capex model (panel + controller + power + façade lease). Do not treat it as free coverage. Ask vendors whether the controller speaks O-RAN E2 or a proprietary socket.",
+    "operator_takeaway_fa": "برای اپراتور: یک ردیف RIS در مدل سرمایه‌گذاری رن ۲۰۲۷ بگذارید (پنل + کنترل‌کننده + برق + اجاره نما). آن را پوشش رایگان ندانید. از فروشنده بپرسید کنترل‌کننده به ای۲ او-رن حرف می‌زند یا سوکت اختصاصی.",
+    "week": "2026-35",
+    "source": "ieee-spectrum",
+    "category": "industry",
+    "topics": [
+      "ris",
+      "mimo",
+      "standards"
+    ],
+    "relevance_score": 71,
+    "selected_for_media": false,
+    "slug": "ieee-spectrum-ris-walls-leave-the-lab",
+    "key_points_fa": [
+      "آرآی‌اس is being sold as a coverage tool, not only a research antenna.",
+      "چکیده: The operational question is who owns the controller: RAN vendor, building owner, or operator RIC.",
+      "موج میلی‌متری indoor loss is the first business case; تراهرتز comes later."
+    ]
+  },
+  {
+    "title": "O-RAN Alliance: AI-native RIC use cases queued for 6G-era energy and beam control",
+    "authors": "O-RAN Alliance",
+    "publish_date": "2026-08-05",
+    "link": "https://www.o-ran.org/",
+    "summary": "The O-RAN Alliance published a work item list that puts energy saving, massive-MIMO beam management, and sensing-assisted mobility into the near-real-time RIC. The intent is that 6G AI-native loops land in the same controller operators already trialled for 5G.",
+    "summary_fa": "ائتلاف او-رن فهرست کاری منتشر کرده که صرفه‌جویی انرژی، مدیریت پرتو مایمو انبوه و تحرک کمک‌گرفته از حسگری را در آرآی‌سی نزدیک به بلادرنگ می‌گذارد. هدف این است که حلقه‌های بومی هوش مصنوعی ۶جی روی همان کنترل‌کننده‌ای بنشیند که اپراتور برای نسل پنج آزموده است.",
+    "key_points": [
+      "Reuse the RIC rather than a second AI box for 6G.",
+      "Energy use cases are the near-term operator ROI story.",
+      "Sensing-assisted mobility is the bridge from ISAC papers to RAN software."
+    ],
+    "operator_takeaway": "For operators: if you already have a near-RT RIC lab, put a 6G energy + beam use-case on that backlog instead of a new platform. Ask whether xApps can consume a sensing object, not only KPI counters.",
+    "operator_takeaway_fa": "برای اپراتور: اگر آزمایشگاه آرآی‌سی نزدیک به بلادرنگ دارید، مورد کاربرد انرژی و پرتو ۶جی را همان‌جا بگذارید، نه روی سکوی تازه. بپرسید آیا ایکس‌اپ می‌تواند شیء حسگری مصرف کند، نه فقط شمارنده شاخص.",
+    "week": "2026-35",
+    "source": "rss",
+    "category": "industry",
+    "topics": [
+      "ai-native",
+      "standards",
+      "edge"
+    ],
+    "relevance_score": 68,
+    "selected_for_media": false,
+    "slug": "o-ran-ai-native-ric-energy-beam-control",
+    "key_points_fa": [
+      "Reuse the RIC rather than a second هوش مصنوعی box for ۶جی.",
+      "چکیده: Energy use cases are the near-term operator ROI story.",
+      "Sensing-assisted mobility is the bridge from آی‌سک papers to RAN software."
+    ]
+  }
+]

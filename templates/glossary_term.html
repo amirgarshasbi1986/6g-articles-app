@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}{{ term.term }} — {{ app_name }}{% endblock %}
+{% block hero %}
+{% set banner_image = 'photo-ris-facade.png' %}
+{% set banner_kicker = t('glossary.kicker') %}
+{% set banner_title = term.term ~ (' · ' ~ term.term_fa if lang == 'fa' else '') %}
+{% include "partials/page_banner.html" %}
+{% endblock %}
+{% block content %}
+<p class="text-muted-2">{{ term.expand }}</p>
+<div class="card p-4 mb-4">
+  <p class="lead mb-0">{% if lang == 'fa' %}{{ term.fa }}{% else %}{{ term.en }}{% endif %}</p>
+</div>
+{% if lang == 'en' %}
+<div class="card p-4 mb-4"><p class="mb-0">{{ term.fa }}</p></div>
+{% else %}
+<div class="card p-4 mb-4"><p class="mb-0">{{ term.en }}</p></div>
+{% endif %}
+<h2 class="h4">{{ t('home.papers') }}</h2>
+<div class="row g-4">
+  {% for article in articles %}
+  <div class="col-md-6">
+    {% set selected_week = article.week %}
+    {% include "partials/article_card.html" %}
+  </div>
+  {% else %}
+  <div class="col-12"><div class="empty-state">{{ t('home.empty_papers') }}</div></div>
+  {% endfor %}
+</div>
+{% endblock %}

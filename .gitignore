@@ -8,11 +8,18 @@ __pycache__/
 *.pyo
 # Database (if SQLite)
 *.db
-# Large media folders (if you don't want to version videos/podcasts - they're large; use external storage if needed)
-videos/
-podcasts/
-articles/
+# Large media binaries (JSON metadata stays in git)
+videos/**/*.mp4
+videos/**/*.webm
+podcasts/**/*.mp3
+podcasts/**/*.wav
+podcasts/**/*.m4a
+/articles/
 frontend_backup/
+data/*.db
+.venv/
+.env
+.secret_key
 # Logs/temp
 *.log
 *.tmp

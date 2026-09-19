@@ -1,0 +1,7 @@
+{% set _banner = banner_image|default('photo-hero-city-antennas.png') %}
+<div class="page-banner" style="background-image:url('{{ url_for('static', filename=_banner) }}')">
+  <div class="container">
+    <p class="section-kicker">{{ banner_kicker }}</p>
+    <h1>{{ banner_title }}</h1>
+  </div>
+</div>

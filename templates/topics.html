@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Topics — {{ app_name }}{% endblock %}
+{% block hero %}
+{% set banner_image = 'photo-lab-anechoic.png' %}
+{% set banner_kicker = t('nav.topics') %}
+{% set banner_title = t('home.topics') %}
+{% include "partials/page_banner.html" %}
+{% endblock %}
+{% block content %}
+<div class="row g-3">
+  {% for topic in topic_cards %}
+  <div class="col-md-4 col-lg-3">
+    <a class="card h-100 p-4 d-block" href="/topics/{{ topic.slug }}">
+      <div class="score-pill mb-2">{{ topic.count }}</div>
+      <h2 class="h5 mb-0">{{ topic.label }}</h2>
+    </a>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

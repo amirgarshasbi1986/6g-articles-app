@@ -1,0 +1,79 @@
+{
+  "brand": "6G Telecom",
+  "tagline": "Weekly papers, industry news, and explainers for researchers, operators, and students.",
+  "nav": {
+    "home": "Home",
+    "papers": "Papers",
+    "news": "Industry news",
+    "imt": "IMT-2030",
+    "glossary": "Glossary",
+    "topics": "Topics",
+    "videos": "Videos",
+    "podcasts": "Podcasts",
+    "about": "About"
+  },
+  "hero": {
+    "kicker": "Week {week}",
+    "title": "The Sunday 6G brief",
+    "cta_papers": "This week's papers",
+    "cta_news": "Industry desk"
+  },
+  "home": {
+    "papers": "Academic papers",
+    "news": "Industry news",
+    "topics": "Topic map",
+    "media": "Videos & podcasts",
+    "operators": "For operators",
+    "all_papers": "All papers",
+    "all_news": "All news",
+    "empty_papers": "No papers for this week yet.",
+    "empty_news": "No industry items for this week yet.",
+    "empty_media": "Episodes publish after the Sunday brief."
+  },
+  "article": {
+    "brief": "Brief",
+    "paper": "Paper",
+    "reads": "reads",
+    "plays": "plays",
+    "key_points": "Key points",
+    "operator": "60 seconds for operators",
+    "also": "Also this week",
+    "academic": "Academic",
+    "industry": "Industry",
+    "source": "Source"
+  },
+  "media": {
+    "episode": "Episode",
+    "like": "Like",
+    "dislike": "Dislike"
+  },
+  "glossary": {
+    "kicker": "Field language",
+    "title": "6G glossary"
+  },
+  "imt": {
+    "kicker": "ITU vision",
+    "title": "IMT-2030 tracker"
+  },
+  "about": {
+    "kicker": "Who this is for",
+    "title": "About 6G Telecom",
+    "lead": "A Sunday brief for next-generation wireless: academic papers in one desk, industry news in another, plus short video and audio explainers.",
+    "mission": "Mission",
+    "mission_body": "Make 6G research readable for three audiences at once — labs, operators, and students — without mixing press releases into the paper list.",
+    "how": "How a week works",
+    "how_1": "Academic APIs plus a separate industry RSS desk",
+    "how_2": "Five papers, five news items, and a 60-second operator takeaway",
+    "how_3": "Local Llama summaries in English and Persian",
+    "how_4": "Two NotebookLM episodes (~12 min audio, ~5 min video)"
+  },
+  "admin": {
+    "login": "Editor login",
+    "password": "Password",
+    "submit": "Enter studio"
+  },
+  "footer": {
+    "rss": "RSS",
+    "views": "Views"
+  }
+}

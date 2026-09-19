@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}{{ t('glossary.title') }} — {{ app_name }}{% endblock %}
+{% block hero %}
+{% set banner_image = 'photo-ris-facade.png' %}
+{% set banner_kicker = t('glossary.kicker') %}
+{% set banner_title = t('glossary.title') %}
+{% include "partials/page_banner.html" %}
+{% endblock %}
+{% block content %}
+<div class="row g-3">
+  {% for term in terms %}
+  <div class="col-md-6 col-lg-4">
+    <a class="card h-100 p-4 d-block glossary-card" href="/glossary/{{ term.slug }}">
+      <div class="topic-chip">{{ term.expand }}</div>
+      <h2 class="h4 mt-2">{{ term.term }}</h2>
+      <p class="mb-0 card-text">{% if lang == 'fa' %}{{ term.fa }}{% else %}{{ term.en }}{% endif %}</p>
+    </a>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

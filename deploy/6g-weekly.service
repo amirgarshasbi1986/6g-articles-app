@@ -1,0 +1,11 @@
+[Unit]
+Description=6G weekly article pipeline
+After=network.target ollama.service
+
+[Service]
+Type=oneshot
+User=ubuntu
+WorkingDirectory=/home/ubuntu/6g-articles-app
+Environment=PYTHONPATH=/home/ubuntu/6g-articles-app
+EnvironmentFile=-/home/ubuntu/6g-articles-app/.env
+ExecStart=/home/ubuntu/6g-articles-app/.venv/bin/python -m backend.app
